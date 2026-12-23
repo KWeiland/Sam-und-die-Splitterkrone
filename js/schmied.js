@@ -50,11 +50,14 @@
       ['Ich arbeite nicht langsam. Ich arbeite dramatisch.', 'Sehr dramatisch. Ich steh hier seit Stunden.'],
       ['Starr mich nicht so an, sonst triff ich noch besser.', 'Dann starr ich weiter.'],
     ],
+    wunsch: [['Ich schau, was sich machen lässt. Das heißt nein. Vielleicht.'], ['Schreib leserlich. Ich bin Schmied, kein Hellseher.'], ['Du hast bezahlt, also muss ich zuhören. So sind die Regeln.']],
+    korken: [['Ohne Kronkorken kein Wunsch. Ich hab die Regeln nicht gemacht. Doch, hab ich.'], ['Knöpfe zählen nicht. Ich hab nachgesehen.']],
+    eingeloest: [['Ist notiert. Lieferzeit: irgendwas zwischen morgen und nie.'], ['Angenommen. Beschwerden bitte in den Amboss sprechen.']],
     tschuess: [['Mach mich stolz. Oder mach wenigstens nichts kaputt.'], ['Pass auf Dich auf, Kleiner. Den Amboss trägt sonst keiner für mich.']],
   });
   const lastTalk = {};
   /* nie zweimal hintereinander derselbe Spruch */
-  const line = (k) => { const T = TALK[k]; let i = Math.floor(Math.random() * T.length); if (i === lastTalk[k] && T.length > 1) i = (i + 1) % T.length; lastTalk[k] = i; return T[i]; };
+  const line = (k) => { const T = TALK[k]; let i = Math.floor(Math.random() * T.length); if (i === lastTalk[k] && T.length > 1) i = (i + 1) % T.length; lastTalk[k] = i; return T[i]; }; AB.smithLine = line;
 
   /* ───────── Kim als Schmied. Füße bei (0,0), Blick nach rechts ───────── */
   const SKIN = '#eab48e', SKD = '#c98a68', HAIR = '#33251f', HAIL = '#5f473b', FADE = '#8d6a56', SHIRT = '#36558f', SHD = '#22365f', LEA = '#9a6236', LED = '#6a3f22', GLOVE = '#5b3a28', STEEL = '#d6e0e8';
@@ -179,9 +182,9 @@
         const N = 3, gap = 620; for (let k = 0; k < N; k++) { later(150 + k * gap, () => { S.pose = 'hoch'; }); later(150 + k * gap + 330, () => { S.pose = 'tief'; S.jolt = 1; S.hot = (k + 1) / N; S.sparks(calm() ? 6 : 16 + k * 10); Au.play('forge'); }); }
         later(150 + N * gap + 250, () => { const good = r.neu[1] > r.old[1]; S.pose = 'ruhe'; S.hot = 0; S.mood = good ? 1 : 2; busy = false; res = { i, old: r.old, good }; panel(); Au.play(good ? 'star2' : 'drop'); const e = $('.sgo'); if (e && !matchMedia('(pointer:coarse)').matches) e.focus({ preventScroll: true }); say(good ? 'gut' : 'schlecht'); });
       }, calm = () => !!M.set.calm || matchMedia('(prefers-reduced-motion:reduce)').matches;
-      modal('<div class="win smith"><header><h2>Schmiede</h2><div class="cts"></div><span class="gsc" title="Splitter"></span><button class="btn" data-back>Zurück</button><button class="btn" data-bye>Schließen</button><button data-close hidden></button></header><div class="bd"><div class="sst"><canvas aria-hidden="true"></canvas><button class="stk1" data-talk aria-label="Mit Kim reden" title="Mit Kim reden"></button><div class="sb kim" aria-live="polite"><b>Kim</b><span></span></div><div class="sb sam" aria-live="polite"><b>Sam</b><span></span></div></div><div class="spa"></div></div></div>', { id: 'forge', click: (e) => {
+      modal('<div class="win smith"><header><h2>Schmiede</h2><div class="cts"></div><span class="gsc" title="Splitter"></span><button class="btn" data-back>Zurück</button><button class="btn" data-bye>Schließen</button><button data-close hidden></button></header><div class="bd"><div class="sst"><canvas aria-hidden="true"></canvas><button class="stk1" data-talk aria-label="Mit Kim reden" title="Mit Kim reden"></button><button class="btn swb" data-wish title="Feature-Wunsch bei Kim">' + A.capPic(26) + '<span>Wunsch ' + Math.min(AB.caps(M), 99) + '/' + AB.WISH.cost + '</span></button><div class="sb kim" aria-live="polite"><b>Kim</b><span></span></div><div class="sb sam" aria-live="polite"><b>Sam</b><span></span></div></div><div class="spa"></div></div></div>', { id: 'forge', click: (e) => {
         const d = e.dataset, bye = () => c.toast('Kim: „' + line('tschuess')[0] + '“');
-        if (d.back != null) { bye(); return H.gear(cmd); } if (d.bye != null) { bye(); return $('[data-close]').click(); } if (busy) return;
+        if (d.back != null) { bye(); return H.gear(cmd); } if (d.bye != null) { bye(); return $('[data-close]').click(); } if (busy) return; if (d.wish != null) { Au.play('click'); return H.wish(cmd, sel); }
         if (d.hit != null) return hit(); if (d.talk != null) { Au.play('click'); S.mood = 1; return say('plausch'); }
         if (d.c) { cmd = d.c; sel = 0; res = null; } else if (d.g) { sel = +d.g; row = 0; res = null; } else if (d.r != null) { row = +d.r; res = null; } else return; Au.play('click'); panel();
       } });
