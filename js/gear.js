@@ -127,15 +127,18 @@
   /* ───────── Truhen: nur durch Spielen, der Lohn der Partie bestimmt die Art ───────── */
   Ge.BOX = [
     { name: 'Holztruhe', from: 12, odds: [80, 19, 1, 0, 0], n: 1, sc: 3 },
-    { name: 'Eisentruhe', from: 45, odds: [54, 39, 6, 0, 1], n: 1, sc: 7 },
-    { name: 'Goldtruhe', from: 95, odds: [24, 53.5, 19, 0.5, 3], n: 2, sc: 14 },
-    { name: 'Kronentruhe', from: 170, odds: [6, 53, 33, 2.5, 5.5], n: 2, sc: 28 },
+    { name: 'Eisentruhe', from: 45, odds: [54, 39.5, 6, 0, 0.5], n: 1, sc: 7 },
+    { name: 'Goldtruhe', from: 95, odds: [25, 54.4, 19, 0.3, 1.3], n: 2, sc: 14 },
+    { name: 'Kronentruhe', from: 170, odds: [7, 55, 35, 1, 2], n: 2, sc: 28 },
     { name: 'Erbtruhe', from: Infinity, odds: [0, 0, 0, 0, 1], n: 1, sc: 10 },
   ];
   /* Grundlohn je Platz, Chance je Fundstück und je Truhe, dazu die Regel für die Erbtruhe: die Anzeige im Spiel liest genau diese Werte */
-  Ge.PLACE = [0, 100, 72, 56, 44, 30, 20, 12, 8];
-  Ge.odds = (t, q) => Ge.BOX[t].odds[q] / Ge.BOX[t].odds.reduce((a, x) => a + x, 0);
-  Ge.chance = (t, q) => 1 - Math.pow(1 - Ge.odds(t, q), Ge.BOX[t].n);
+  Ge.PLACE = [0, 100, 72, 56, 44, 30, 20, 12, 0]; /* letzter Platz: gar kein Lohn */
+  /* Glück: vervielfacht die Chance auf Legendäres und Erbstücke. Schwere Grade, Kronenlast und Sonderregeln erhöhen es, damit sich das Schwerste am meisten lohnt */
+  Ge.luck = (diff, muts, asc) => (AB.DIFFS[diff].luck + 0.2 * (asc || 0)) * (1 + 0.5 * (muts || []).reduce((s, m) => s + (AB.MUTS[m].pay || 0), 0));
+  Ge.weights = (t, L) => { const o = Ge.BOX[t].odds; if (t === 4) return o; const a = Math.min(45, o[3] * L), b = Math.min(45, o[4] * L), k = (100 - a - b) / (o[0] + o[1] + o[2]); return [o[0] * k, o[1] * k, o[2] * k, a, b]; };
+  Ge.odds = (t, q, L) => (t === 4 ? (q === 4 ? 1 : 0) : Ge.weights(t, L == null ? 1 : L)[q] / 100);
+  Ge.chance = (t, q, L) => 1 - Math.pow(1 - Ge.odds(t, q, L), Ge.BOX[t].n);
   Ge.heir = (cm, cmd, diff) => { const k = (id) => (cm[id] && cm[id].k != null ? cm[id].k : -1); return diff >= 1 && diff > k(cmd) && (diff === 4 || !Object.keys(cm).some((id) => k(id) >= 1)); };
   Ge.boxFor = (gain) => { let t = -1; Ge.BOX.forEach((b, i) => { if (gain >= b.from) t = i; }); return t; };
   Ge.roll = (r, q, n, cmd, have) => {
@@ -152,7 +155,7 @@
     (Array.isArray(x.list) ? x.list : []).slice(0, Ge.CAP + 2).forEach((g) => { const c = Ge.clean(g); if (c && !seen.has(c.n)) { seen.add(c.n); o.list.push(c); } });
     o.n = Math.max(int(x.n, 1, 1e9), ...o.list.map((g) => g.n + 1));
     Object.keys(CMDS).forEach((c) => { const e = x.eq && Array.isArray(x.eq[c]) ? x.eq[c] : []; const L = Ge.SLOTS.map((_, s) => (o.list.some((g) => g.n === e[s] && g.s === s && Ge.may(g, c)) ? e[s] : 0)); if (L.some(Boolean)) o.eq[c] = L; });
-    (Array.isArray(x.box) ? x.box : []).slice(0, 200).forEach((b) => { if (Array.isArray(b)) o.box.push([int(b[0], 0, 4), int(b[1], 1, 4294967295), ...(own(CMDS, b[2]) ? [b[2]] : [])]); });
+    (Array.isArray(x.box) ? x.box : []).slice(0, 200).forEach((b) => { if (Array.isArray(b)) o.box.push([int(b[0], 0, 4), int(b[1], 1, 4294967295), ...(own(CMDS, b[2]) ? (b[3] > 0 ? [b[2], int(b[3], 1, 3000)] : [b[2]]) : [])]); });
     return o;
   };
   Ge.may = (g, cmd) => !g.u || Ge.UNI[g.u].cmd === cmd;
@@ -161,7 +164,7 @@
   Ge.worn = (bag, cmd) => (bag.eq[cmd] || []).map((n) => bag.list.find((g) => g.n === n)).filter(Boolean);
   Ge.open = (bag, i) => {
     const b = bag.box[i]; if (!b) return null; const B = Ge.BOX[b[0]]; if (bag.list.length + B.n > Ge.CAP) return 'voll';
-    const r = AB.mkRng(b[1]), L = []; bag.box.splice(i, 1); for (let k = 0; k < B.n; k++) { const g = Ge.roll(r, AB.weighted(r, B.odds), bag.n++, b[2] && (b[0] === 4 ? '!' : '') + b[2], bag.list.map((x) => x.u)); L.push(g); bag.list.push(g); }
+    const r = AB.mkRng(b[1]), L = []; bag.box.splice(i, 1); for (let k = 0; k < B.n; k++) { const g = Ge.roll(r, AB.weighted(r, Ge.weights(b[0], b[3] ? b[3] / 100 : 1)), bag.n++, b[2] && (b[0] === 4 ? '!' : '') + b[2], bag.list.map((x) => x.u)); L.push(g); bag.list.push(g); }
     bag.sc += B.sc; return { box: b[0], sc: B.sc, list: L };
   };
   /* Mustersatz für Messungen: q = Seltenheit, l = Stufe */

@@ -150,7 +150,7 @@
     glas: { id: 'glas', pay: 0.15, name: 'Gläserne Heere', icon: 'gem', desc: 'Alle Einheiten verursachen 30 % mehr Schaden und haben 15 % weniger Leben.', fx: all((u, S) => { u.amp += 0.3; S.addHp(u, -u.hpMax * 0.15); }) },
     enge: { id: 'enge', pay: 0.05, name: 'Große Heere', icon: 'flag', desc: 'Alle dürfen eine Einheit mehr aufstellen.', slot: 1 },
     prisma: { id: 'prisma', pay: 0.05, name: 'Prismatische Zeiten', icon: 'star', desc: 'Alle Segen sind prismatisch.', prism: 1 },
-    hart: { id: 'hart', pay: 0.3, name: 'Kurzer Prozess', icon: 'heart', desc: 'Alle beginnen mit 60 Leben.', hp: 60 },
+    hart: { id: 'hart', pay: 0.15, name: 'Kurzer Prozess', icon: 'heart', desc: 'Alle beginnen mit 60 Leben.', hp: 60 },
     /* Nur du bist betroffen: schwerer, dafür mehr Lohn */
     mager: { id: 'mager', pay: 0.3, me: 1, name: 'Magere Jahre', icon: 'coin', desc: 'Du erhältst 1 Gold weniger pro Runde.', income: -1 },
     karg: { id: 'karg', pay: 0.25, me: 1, name: 'Karger Laden', icon: 'chest', desc: 'Dein Laden zeigt nur 4 Einheiten.', cards: -1 },
@@ -160,11 +160,11 @@
 
   /* ───────── Schwierigkeit ───────── */
   AB.DIFFS = [
-    { name: 'Lehrling', desc: 'Gegner handeln gemütlich und sind 3 % schwächer. Gut zum Lernen.', skill: 0.3, gold: -1, pw: -0.03, xp: 0.7 },
-    { name: 'Krieger', desc: 'Fähige Gegner, 12 % stärker und mit 1 Gold mehr pro Runde.', skill: 0.8, gold: 1, pw: 0.12, xp: 1 },
-    { name: 'Veteran', desc: 'Gegner bauen gezielt, sind 22 % stärker und erhalten 2 Gold mehr. Talente helfen sehr.', skill: 0.9, gold: 2, pw: 0.22, xp: 1.4 },
-    { name: 'Meister', desc: 'Gegner sind 37 % stärker und erhalten 6 Gold mehr. Ohne Talente und Ausrüstung kaum zu schaffen.', skill: 1, gold: 6, pw: 0.37, xp: 1.9 },
-    { name: 'Kronenprüfung', desc: 'Gegner sind 50 % stärker und erhalten 8 Gold mehr. Auch voll ausgerüstet eine harte Prüfung.', skill: 1, gold: 8, pw: 0.5, xp: 2.6 },
+    { name: 'Lehrling', desc: 'Gegner handeln gemütlich und sind 3 % schwächer. Gut zum Lernen.', skill: 0.3, gold: -1, pw: -0.03, xp: 0.7, luck: 0.2 },
+    { name: 'Krieger', desc: 'Fähige Gegner, 12 % stärker und mit 1 Gold mehr pro Runde.', skill: 0.8, gold: 1, pw: 0.12, xp: 1, luck: 0.7 },
+    { name: 'Veteran', desc: 'Gegner bauen gezielt, sind 22 % stärker und erhalten 2 Gold mehr. Talente helfen sehr.', skill: 0.9, gold: 2, pw: 0.22, xp: 1.4, luck: 1.1 },
+    { name: 'Meister', desc: 'Gegner sind 37 % stärker und erhalten 6 Gold mehr. Ohne Talente und Ausrüstung kaum zu schaffen.', skill: 1, gold: 6, pw: 0.37, xp: 1.9, luck: 1.8 },
+    { name: 'Kronenprüfung', desc: 'Gegner sind 50 % stärker und erhalten 8 Gold mehr. Auch voll ausgerüstet eine harte Prüfung.', skill: 1, gold: 8, pw: 0.5, xp: 2.6, luck: 2.4 },
   ];
 
   /* ───────── Wildnis-Runden ───────── */

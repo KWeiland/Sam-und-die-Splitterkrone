@@ -54,19 +54,28 @@
 
     /* ── Lohn und Beute: rechnet mit denselben Werten wie die Abrechnung ── */
     const Ge = AB.Gear, one = (x) => (x ? (x < 0.1 ? (x * 100).toFixed(1).replace('.', ',').replace(',0', '') : Math.round(x * 100)) + ' %' : '–');
-    const gainAt = (pl) => Math.round(Ge.PLACE[pl] * H.pay()), boxAt = (pl) => Ge.boxFor(gainAt(pl));
+    const gainAt = (pl, mul) => Math.round(Ge.PLACE[pl] * (mul || H.pay())), boxAt = (pl, mul) => Ge.boxFor(gainAt(pl, mul));
     const strip = () => { const L = []; for (let i = 1; i <= 8; i++) { const t = boxAt(i), l = L[L.length - 1]; if (l && l.t === t) l.b = i; else L.push({ t, a: i, b: i }); } return '<span class="bxs">' + L.map((x) => '<span class="bx">' + (x.t < 0 ? '<i>–</i>' : H.boxPic(x.t, 0, 34)) + '<small>' + (x.a === x.b ? x.a + '.' : x.a + '.–' + x.b + '.') + '</small></span>').join('') + '</span>'; };
     const heirWhy = () => (Ge.heir(M.cm, setup.cmd, setup.diff) ? 'Gewinnst du diese Partie mit ' + CMDS[setup.cmd].name + ', bekommst du zusätzlich eine Erbtruhe mit einem sicheren Erbstück.' : 'Eine Erbtruhe mit sicherem Erbstück gibt es für deine allererste Krone ab „Krieger“ und für jeden Kommandanten, mit dem du zum ersten Mal die „Kronenprüfung“ gewinnst.');
     const toggle = (u) => { const i = setup.muts.indexOf(u); if (i >= 0) setup.muts.splice(i, 1); else if (setup.muts.length < 3) setup.muts.push(u); else { Au.play('no'); c.toast('Höchstens 3 Regeln. Nimm zuerst eine heraus.'); return 0; } Au.play('click'); c.keep(); return 1; };
     const again = (f) => { const y = document.querySelector('#modal .bd').scrollTop; f(); document.querySelector('#modal .bd').scrollTop = y; };
     H.loot = () => {
-      const x = pay(), num = (v) => v.toFixed(2).replace('.', ','), reach = new Set([1, 2, 3, 4, 5, 6, 7, 8].map(boxAt)); if (Ge.heir(M.cm, setup.cmd, setup.diff)) reach.add(4);
-      const cell = (pl) => { const t = boxAt(pl); return '<div class="lp">' + '<b>' + pl + '. Platz</b>' + (t < 0 ? '<i>–</i><span>Keine Truhe</span>' : H.boxPic(t, 0, 54) + '<span>' + Ge.BOX[t].name + '</span><small>Legendär ' + one(Ge.chance(t, 3)) + '</small><small class="er">Erbstück ' + one(Ge.chance(t, 4)) + '</small>') + '</div>'; };
-      const row = (b, t) => '<tr class="' + (reach.has(t) ? 'on' : '') + '"><td>' + H.boxPic(t, 0, 34) + '<span><b>' + b.name + '</b><small>' + (b.n === 1 ? '1 Fundstück' : b.n + ' Fundstücke') + '</small></span></td>' + Ge.Q.map((q, i) => '<td style="color:' + q.col + '">' + one(Ge.odds(t, i)) + '</td>').join('') + '</tr>';
-      modal(win('Lohn und Beute', '<div class="lohn"><b>×' + num(AB.mulTotal(x)) + '</b><span>' + DIFFS[setup.diff].name + (H.asc() ? ' mit Kronenlast ' + H.asc() : '') + ' ×' + num(x.diff) + ', Sonderregeln +' + pc(x.muts) + ', Regelsiegel +' + pc(x.seals) + '</span>' + strip() + '</div>'
+      const x = pay(), num = (v) => v.toFixed(2).replace('.', ',');
+      /* Vorher ist dieselbe Partie ohne Sonderregeln */
+      const L1 = Ge.luck(setup.diff, setup.muts, H.asc()), L0 = Ge.luck(setup.diff, [], H.asc()), m0 = AB.mulTotal(pay([])), m1 = AB.mulTotal(x), heir = Ge.heir(M.cm, setup.cmd, setup.diff);
+      const cell = (pl) => {
+        const t = boxAt(pl), t0 = boxAt(pl, m0), g = gainAt(pl), g0 = gainAt(pl, m0), h = heir && pl === 1, nx = Ge.BOX[t + 1], up = t !== t0, C = (q) => (t < 0 ? 0 : q === 4 && h ? 1 : Ge.chance(t, q, L1)), C0 = (q) => (t0 < 0 ? 0 : q === 4 && h ? 1 : Ge.chance(t0, q, L0));
+        const val = (q) => '<td style="color:' + Ge.Q[q].col + '">' + (one(C(q)) !== one(C0(q)) ? '<s>' + one(C0(q)) + '</s> <b>' + one(C(q)) + '</b>' : one(C(q))) + '</td>';
+        const pic = (k) => (k < 0 ? '' : H.boxPic(k, 0, 38));
+        return '<tr class="' + (up ? 'up' : '') + '"><td>' + pl + '.</td><td>' + (up ? '<span class="v">' + (t0 < 0 ? 'keine' : pic(t0)) + '</span><span class="v">→</span>' : '') + pic(t) + (h ? H.boxPic(4, 0, 38) : '') + '<span><b>' + (t < 0 ? (Ge.PLACE[pl] ? 'Keine Truhe' : 'Kein Lohn') : Ge.BOX[t].name + (h ? ' und Erbtruhe' : '')) + '</b>' + (Ge.PLACE[pl] ? '<small>Lohn ' + (g !== g0 ? g0 + ' → ' : '') + g + (nx && nx.from < 1e6 ? ', ab ' + nx.from + ' ' + nx.name : '') + '</small>' : '') + '</span></td>' + val(2) + val(3) + val(4) + '</tr>';
+      };
+      const ups = [1, 2, 3, 4, 5, 6, 7, 8].filter((pl) => boxAt(pl) !== boxAt(pl, m0)).length;
+      const say = !setup.muts.length ? 'Schalte Sonderregeln ein: Sie erhöhen die Chance auf Legendäres und Erbstücke, und mit genug Lohn wird auch die Truhe besser.' : ups ? 'Deine Regeln erhöhen die Chancen und verbessern die Truhe auf ' + (ups === 1 ? 'einem Platz' : ups + ' Plätzen') + '. Durchgestrichen steht der Wert ohne Regeln.' : 'Deine Regeln erhöhen die Chancen. Durchgestrichen steht der Wert ohne Regeln.';
+      const row = (b, t) => '<tr><td>' + H.boxPic(t, 0, 34) + '<span><b>' + b.name + '</b><small>' + (b.n === 1 ? '1 Fundstück' : b.n + ' Fundstücke') + '</small></span></td>' + Ge.Q.map((q, i) => '<td style="color:' + q.col + '">' + (one(Ge.odds(t, i, L1)) !== one(Ge.odds(t, i, L0)) ? '<s>' + one(Ge.odds(t, i, L0)) + '</s> <b>' + one(Ge.odds(t, i, L1)) + '</b>' : one(Ge.odds(t, i, L1))) + '</td>').join('') + '</tr>';
+      modal(win('Lohn und Beute', '<div class="lohn"><b>×' + num(AB.mulTotal(x)) + '</b><span>' + DIFFS[setup.diff].name + (H.asc() ? ' mit Kronenlast ' + H.asc() : '') + ' ×' + num(x.diff) + ', Sonderregeln +' + pc(x.muts) + ', Regelsiegel +' + pc(x.seals) + '<br>Chance auf Legendäres und Erbstücke ×' + num(L1) + (setup.muts.length ? ', ohne Regeln ×' + num(L0) : '') + '</span>' + strip() + '</div>'
         + '<div class="pills ld">' + DIFFS.map((d, i) => '<button data-d="' + i + '" class="' + (i === setup.diff ? 'on' : '') + '">' + d.name + '</button>').join('') + '</div><div class="pills lr">' + Object.values(MUTS).map((m) => '<button data-u="' + m.id + '" class="' + (setup.muts.includes(m.id) ? 'on' : '') + '" title="' + m.desc + '">' + m.name + ' <em>+' + pc(m.pay) + '</em></button>').join('') + '</div>'
-        + '<h3 class="hh">Deine Truhe <small>und die Chance, dass so ein Stück darin liegt</small></h3><div class="lps">' + [1, 2, 3, 4, 5, 6, 7, 8].map(cell).join('') + '</div><p class="ler">' + heirWhy() + '</p>'
-        + '<h3 class="hh">Chancen je Fundstück <small>hell: mit diesen Einstellungen erreichbar</small></h3><div class="lt"><table><tr><td></td>' + Ge.Q.map((q, i) => '<th style="color:' + q.col + '">' + (i === 4 ? 'Erbstück' : q.name) + '</th>').join('') + '</tr>' + Ge.BOX.map(row).join('') + '</table></div>', 'hall loot'), { id: 'loot', click: (b) => {
+        + '<h3 class="hh">Deine Chancen in dieser Partie</h3><p class="ler say' + (ups ? ' ja' : '') + '">' + say + '</p><div class="lt lps"><table><tr><th>Platz</th><th>Truhe</th>' + [2, 3, 4].map((q) => '<th style="color:' + Ge.Q[q].col + '">' + (q === 4 ? 'Erbstück' : Ge.Q[q].name) + '</th>').join('') + '</tr>' + [1, 2, 3, 4, 5, 6, 7, 8].map(cell).join('') + '</table></div><p class="ler">Auf dem letzten Platz und beim Aufgeben gehst du leer aus. ' + heirWhy() + '</p>'
+        + '<h3 class="hh">Was in jeder Truhe steckt <small>je Fundstück, mit deinen Einstellungen</small></h3><div class="lt"><table><tr><td></td>' + Ge.Q.map((q, i) => '<th style="color:' + q.col + '">' + (i === 4 ? 'Erbstück' : q.name) + '</th>').join('') + '</tr>' + Ge.BOX.map(row).join('') + '</table></div>', 'hall loot'), { id: 'loot', click: (b) => {
         const d = b.dataset; if (d.d) { setup.diff = +d.d; Au.play('click'); c.keep(); again(H.loot); } else if (d.u && toggle(d.u)) again(H.loot); } });
     };
 
@@ -74,7 +83,7 @@
     H.rules = () => {
       const card = (m) => '<button class="ru' + (setup.muts.includes(m.id) ? ' on' : '') + (m.pay >= 0.2 ? ' hard' : '') + '" data-u="' + m.id + '">' + icon(m.icon, 'currentColor', 30) + '<span><b>' + m.name + '</b><small>' + m.desc + '</small></span><em>+' + pc(m.pay) + '</em>' + (M.seal[m.id] ? '<i title="Siegel verdient">' + icon('star', 'var(--gold)', 15) + '</i>' : '') + '</button>';
       const L = Object.values(MUTS), A = L.filter((m) => m.pay < 0.2), B = L.filter((m) => m.pay >= 0.2), x = pay();
-      modal(win('Sonderregeln', '<div class="lohn"><b>+' + pc(x.muts) + '</b><span>mehr Lohn durch ' + setup.muts.length + ' von 3 Regeln</span>' + strip() + '<button class="btn" data-loot>Chancen</button></div><h3 class="hh">Harte Regeln <small>mehr Risiko, mehr Lohn</small></h3><div class="rus">' + B.map(card).join('') + '</div><h3 class="hh">Andere Partien <small>gelten für alle, der Lohn ist kleiner</small></h3><div class="rus">' + A.map(card).join('') + '</div>', 'hall'), { id: 'rules', click: (b) => {
+      modal(win('Sonderregeln', '<div class="lohn"><b>+' + pc(x.muts) + '</b><span>mehr Lohn durch ' + setup.muts.length + ' von 3 Regeln</span>' + strip() + '<button class="btn" data-loot>Chancen</button></div><h3 class="hh">Harte Regeln <small>mehr Risiko, mehr Lohn und bessere Chancen auf seltene Beute</small></h3><div class="rus">' + B.map(card).join('') + '</div><h3 class="hh">Andere Partien <small>gelten für alle, der Lohn ist kleiner</small></h3><div class="rus">' + A.map(card).join('') + '</div>', 'hall'), { id: 'rules', click: (b) => {
         if (b.dataset.loot != null) return H.loot(); if (b.dataset.u && toggle(b.dataset.u)) again(H.rules); } });
     };
 
@@ -94,9 +103,9 @@
     H.settle = (G, p, place, base) => {
       const out = { again: M.paid.includes(G.seed), neu: [] }, m = H.cm(p.cmd), x = AB.rewardMul(M, G.diff, G.muts, G.asc), l0 = AB.master(m.xp).l;
       out.gain = out.again ? 0 : Math.round(base * AB.mulTotal(x) * (G.daily ? 1.5 : 1)); if (out.again) return out;
-      M.paid.push(G.seed); M.paid = M.paid.slice(-80); m.xp += out.gain; const l1 = AB.master(m.xp).l; out.x = x;
+      M.paid.push(G.seed); M.paid = M.paid.slice(-80); out.x = x; if (!AB.Gear.PLACE[place]) { out.gain = 0; out.none = 1; return out; } m.xp += out.gain; const l1 = AB.master(m.xp).l; out.x = x;
       if (l1 > l0) out.neu.push(['star', CMDS[p.cmd].col, (l1 - l0 === 1 ? 'Ein neuer Talentpunkt' : l1 - l0 + ' neue Talentpunkte') + ' für ' + CMDS[p.cmd].name]);
-      { const t = AB.Gear.boxFor(out.gain); if (t >= 0) { M.gear.box.push([t, Math.floor(Math.random() * 4e9) + 1, p.cmd]); out.box = t; out.neu.push(['chest', AB.Gear.BOXCOL[t], AB.Gear.BOX[t].name + ' mit Ausrüstung']); } }
+      { const t = AB.Gear.boxFor(out.gain); if (t >= 0) { M.gear.box.push([t, Math.floor(Math.random() * 4e9) + 1, p.cmd, Math.round(AB.Gear.luck(G.diff, G.muts, G.asc) * 100)]); out.box = t; out.neu.push(['chest', AB.Gear.BOXCOL[t], AB.Gear.BOX[t].name + ' mit Ausrüstung']); } }
       if (place === 1) {
         if (G.diff > m.k) { if (AB.Gear.heir(M.cm, p.cmd, G.diff)) { M.gear.box.push([4, Math.floor(Math.random() * 4e9) + 1, p.cmd]); out.box = 4; out.neu.push(['chest', AB.Gear.BOXCOL[4], 'Erbtruhe für ' + CMDS[p.cmd].name]); } m.k = G.diff; out.neu.push(['crown', CROWN[G.diff], 'Krone „' + DIFFS[G.diff].name + '“ für ' + CMDS[p.cmd].name]); }
         if (G.diff >= 1) G.muts.forEach((u) => { if (!M.seal[u]) { M.seal[u] = Date.now(); out.neu.push([MUTS[u].icon, '#ffc53a', 'Regelsiegel „' + MUTS[u].name + '“']); } });

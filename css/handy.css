@@ -72,7 +72,7 @@
 /* Merkliste, Beute und große Schrift auf dem Handy */
 .mob .card .mf.nt{display:none}.mob .card.mu .tl{padding-right:17px}.mob .card .mf{top:0;right:0;padding:3px 4px}.mob .card .mf span{display:none}.mob #shop{height:min(100px,23.5vh)}.mob .card.merk{padding:3px}.mob .card.merk .nx{right:24px}.mob .card .tl .ht{font-family:var(--head);max-width:100%;padding:0 3px 0 2px;margin-left:-2px}
 .mob .card .nm{position:relative}.mob .card .co{position:absolute;right:0;bottom:100%}.mob .cx .mk{width:32px;height:32px}.mob .cx{padding:7px}
-.mob .lps{grid-template-columns:repeat(4,minmax(0,1fr))}.mob .lt td,.mob .lt th{padding:3px 5px}.mob .bxs{gap:7px}.mob .lohn{flex-wrap:wrap;gap:8px 12px}.mob .lohn b{font-size:28px}
+.mob .lps .gp{width:30px!important;height:30px!important}.mob .lt td,.mob .lt th{padding:3px 5px}.mob .bxs{gap:7px}.mob .lohn{flex-wrap:wrap;gap:8px 12px}.mob .lohn b{font-size:28px}
 .gross.mob #game{grid-template-columns:calc(144px + var(--l)) minmax(0,1fr) calc(144px + var(--r))}.gross.mob #sellzone{width:calc(144px + var(--r))}.gross.mob #go{width:134px}.gross.mob .pl b{max-width:80px}
 .gross.mob #shop{height:min(116px,31vh)}.gross.mob .card .nm{font-size:14px}.gross.mob #econ .lv small{display:none}
 .gross.mob .cx b{font:600 15px/1.2 var(--head)}.gross.mob .gopen,.gross.mob .gear{--k:1.08;--k2:1.04}.gross.mob .gs small{display:none}.gross.mob .gopen .gc .gp{width:42px!important;height:42px!important}
