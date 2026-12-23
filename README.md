@@ -1,0 +1,63 @@
+# Sam und die Splitterkrone
+
+Ein Autobattler für den Browser, Einzelspieler gegen sieben KI-Gegner. Keine Installation, keine Internetverbindung nötig.
+
+**Starten:** `index.html` doppelklicken. `Sam-und-die-Splitterkrone.html` ist dasselbe Spiel in einer einzigen Datei, zum Kopieren oder Weitergeben.
+
+**Auf dem Handy:** https://kweiland.github.io/Sam-und-die-Splitterkrone/ im Browser öffnen und quer halten. Über das Browsermenü lässt sich das Spiel auf den Startbildschirm legen und startet dann wie eine App, auch ohne Netz.
+
+Regeln und Tastenbelegung stehen im Spiel unter „So wird gespielt“ (Taste H).
+
+## Aufbau
+
+| Datei | Inhalt |
+|---|---|
+| `js/data-units.js` | Einheiten und Fähigkeiten |
+| `js/data-traits.js` | Synergien |
+| `js/data-items.js` | Bauteile, Gegenstände, Artefakte |
+| `js/data-meta.js` | Segen, Kommandanten, Ereignisse, Sonderregeln, Erfolge, Wildnis |
+| `js/sim.js` | Kampfsimulation ohne Anzeige |
+| `js/game.js` | Runden, Gold, Laden, Auswertung |
+| `js/ai.js` | KI-Gegner |
+| `js/art.js`, `js/figures.js` | Zeichenhilfen, Licht und Figuren je Sternstufe; eigene Körper, Köpfe und Waffen je Einheit |
+| `js/items.js` | gezeichnete Gegenstände |
+| `js/heroes.js` | Aussehen, Sternstufen und Zauberbilder der zehn Kommandanten außer Sam |
+| `js/evolution.js` | Verwandlung auf Stufe 2 und 3, für jede Einheit einzeln |
+| `js/spells.js` | Eigenes Zauberbild je Einheit |
+| `js/fx.js`, `js/scene.js` | Licht und Teilchen, Arenen |
+| `js/view.js`, `js/audio.js` | Spielfeld, Klang |
+| `js/ui.js` | Menüs und Steuerung |
+| `css/style.css` | Aussehen, vor allem am PC |
+| `css/handy.css` | Aufbau im Querformat (`html.mob`) und Fingerbedienung (`html.touch`) |
+| `sw.js`, `manifest.webmanifest`, `icons/` | Start vom Startbildschirm und ohne Netz, nur für die Webseite |
+
+## Werkzeuge (Node.js)
+
+- `node tools/test.js` prüft Inhalte und Regeln
+- `node tools/test.js balance 30` lässt KI-Partien laufen und zeigt, was zu stark oder zu schwach ist
+- `node tools/schwierigkeit.js 2 40` misst eine Schwierigkeitsstufe
+- `node tools/bauen.js` erzeugt `Sam-und-die-Splitterkrone.html` neu
+
+Mit `index.html?handy` lässt sich der Aufbau fürs Handy am PC ansehen, wenn das Fenster klein genug ist.
+
+Spielstände (Knopf „Speichern“ oder Taste S) und Fortschritt liegen im Speicher des Browsers und lassen sich als Datei sichern. `index.html` und `Sam-und-die-Splitterkrone.html` können getrennte Spielstände haben. „Alles zurücksetzen“ in den Einstellungen und bei den Spielständen (nur im Hauptmenü) löscht alles.
+
+## Dauerhafter Fortschritt
+
+- `js/talents.js`: Talentbäume der 11 Kommandanten, Relikte, Kronenlast und die Berechnung des Lohns.
+- `js/halle.js`: Fenster für Talente, Kronen, Relikte und Sonderregeln sowie die Abrechnung nach der Partie.
+- Kronen gibt es nur für erste Plätze. Eine Krone gilt auch für alle leichteren Grade und öffnet Reihen im Talentbaum.
+- Kein Talent darf die Zinsgrenze von 5 anheben.
+- `node tools/schwierigkeit.js` nimmt als weitere Angaben volle Talente (1), Kronenlast und Kommandanten.
+
+## Kommandanten als Einheiten
+
+- Alle elf Kommandanten sind eigene Einheiten (Kennung = Kennung des Kommandanten, `lead` in `js/data-meta.js`). Sie kosten 3, stehen beim Start auf der Bank und haben `solo`: Gegner und Zufallsbelohnungen bekommen sie nie.
+- Im Laden liegt nur der eigene Kommandant, dazu Sam für alle Spieler. Der eigene kommt häufiger, zu Beginn jedes Akts ab 2-1 sicher.
+- Synergie „Anführer“ (alle außer Sam) wirkt wie Sams „Das Original“: Team +6 % Schaden und Leben.
+- Werte in `js/data-units.js`, Aussehen und Zauberbilder in `js/heroes.js`.
+
+## Grafikstil „Graphic Novel“
+
+- `Art.ink` in `js/art.js` gibt Figuren, Gegenständen und Kleinteilen harte Schatten, Schraffur und Tuschekanten. `tusche` in `js/scene.js` macht dasselbe mit den Arenen.
+- `ink` braucht ganzzahlige Bildgrößen, sonst wird es sehr langsam.

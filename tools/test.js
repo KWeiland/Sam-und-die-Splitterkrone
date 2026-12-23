@@ -1,0 +1,94 @@
+/* Prüfungen und Balancing ohne Browser.
+   node tools/test.js           – Regeln und Inhalte prüfen
+   node tools/test.js balance 40 – 40 KI-Partien auswerten */
+'use strict';
+const path = require('path');
+['core', 'data-units', 'data-traits', 'data-items', 'data-meta', 'talents', 'sim', 'game', 'ai'].forEach((f) => require(path.join(__dirname, '..', 'js', f + '.js')));
+const AB = globalThis.AB, K = AB.Game;
+let fails = 0;
+const ok = (c, m) => { if (!c) { fails++; console.log('FEHLER', m); } };
+const T = (units, x) => ({ units, fx: [], ...x });
+const X = (id, star, c, r, items) => ({ id, star, c, r, items: items || [] });
+
+function playGame(seed, diff, o) {
+  const G = K.create({ seed, diff, auto: true, ...o }); G.sim = 1;
+  let n = 0;
+  while (G.players.filter((p) => !p.place).length > 1 && n++ < 80) {
+    K.startCombat(G, false); K.endCombat(G);
+    G.players.forEach((p) => {
+      ok(Number.isFinite(p.hp) && Number.isFinite(p.gold), 'Zahlen ' + seed);
+      ok(K.board(p).length <= K.slots(G, p), 'Zu viele Einheiten ' + K.label(G.r) + ' ' + K.board(p).length + '/' + K.slots(G, p));
+      ok(p.units.every((u) => u.items.length <= 3), 'Zu viele Gegenstände');
+      const pos = K.board(p).map((u) => u.c + '|' + u.r); ok(new Set(pos).size === pos.length, 'Doppelt belegtes Feld');
+      const bp = K.bench(p).map((u) => u.b); ok(new Set(bp).size === bp.length && bp.every((b) => b < K.BENCH), 'Bank fehlerhaft ' + bp);
+    });
+    if (G.players.filter((p) => !p.place).length > 1) { G.phase = 'plan'; K.nextRound(G); }
+  }
+  return G;
+}
+
+if (process.argv[2] === 'balance') {
+  const N = +process.argv[3] || 30, diff = process.argv[4] ? +process.argv[4] : 3;
+  const U = {}, TT = {}, AU = {}, CM = {}, IT = {}; let R = 0, dur = [], pveLoss = {}, over = 0, fights = 0;
+  const add = (o, k, pl) => { o[k] = o[k] || { n: 0, s: 0, w: 0 }; o[k].n++; o[k].s += pl; if (pl === 1) o[k].w++; };
+  const end = K.endCombat;
+  K.endCombat = (G) => { G.fights.forEach((f) => { const S = f.S; fights++; dur.push(S.t); if (S.t >= 40) over++; if (f.b == null) { const k = K.round(G.r).key; pveLoss[k] = pveLoss[k] || [0, 0]; pveLoss[k][0]++; if (S.winner !== 0) pveLoss[k][1]++; } }); return end(G); };
+  const lv = {};
+  const OFF = +process.argv[5] || 0;
+  for (let s = 1 + OFF; s <= N + OFF; s++) {
+    const G = playGame(s * 7919, diff); R += G.r;
+    G.players.forEach((p) => {
+      const b = K.board(p); b.forEach((u) => { add(U, u.id, p.place); u.items.forEach((i) => add(IT, i, p.place)); });
+      const c = AB.countTraits(b, p.bonus); for (const t in c) { const k = AB.traitTier(t, c[t]); if (k >= 0) add(TT, t + ' ' + AB.TRAITS[t].steps[k], p.place); }
+      p.augs.forEach((a) => add(AU, a, p.place)); add(CM, p.cmd, p.place);
+      if (p.place === 1) { lv[p.lvl] = (lv[p.lvl] || 0) + 1; }
+    });
+  }
+  const show = (n, o, min) => { console.log('\n' + n); Object.entries(o).filter(([, v]) => v.n >= (min || 1)).sort((a, b) => a[1].s / a[1].n - b[1].s / b[1].n).forEach(([k, v]) => console.log((v.s / v.n).toFixed(2), String(v.n).padStart(4), k)); };
+  dur.sort((a, b) => a - b);
+  console.log('Runden im Schnitt', (R / N).toFixed(1), '→', K.label(Math.round(R / N)), '| Kampfdauer Median', dur[dur.length >> 1].toFixed(1), 'p95', dur[Math.floor(dur.length * 0.95)].toFixed(1), '| >40s', ((over / fights) * 100).toFixed(1) + '%', '| Sieger-Stufe', JSON.stringify(lv));
+  console.log('Wildnis verloren', Object.entries(pveLoss).map(([k, v]) => k + ': ' + Math.round((v[1] / v[0]) * 100) + '%').join('  '));
+  show('Einheiten', U, 5); show('Synergien', TT, 5); show('Kommandanten', CM); show('Segen', AU, 5); show('Gegenstände', IT, 8);
+} else {
+  ok(AB.SHOP_UNITS.length === 101, '101 Einheiten: ' + AB.SHOP_UNITS.length);
+  const tc = {}; AB.SHOP_UNITS.forEach((u) => u.traits.forEach((t) => { ok(AB.TRAITS[t], 'Synergie ' + t); tc[t] = (tc[t] || 0) + 1; }));
+  { /* Kommandanten als Einheiten: nur der eigene (und Sam) im Laden, bei Gegnern keiner */
+    const solo = Object.keys(AB.CMDS); solo.forEach((c) => ok(AB.UNITS[c] && AB.UNITS[c].solo && AB.CMDS[c].lead === c && !AB.unitsByCost[3].includes(AB.UNITS[c]), 'Kommandant als Einheit ' + c));
+    const K = AB.Game || AB.K; if (K) solo.forEach((c) => { const g = K.create({ seed: 5, cmd: c }), me = K.me(g); me.lvl = 7; g.players.forEach((p) => { for (let i = 0; i < 60; i++) { K.rollShop(g, p); p.shop.forEach((x) => x && solo.includes(x.id) && ok(p.human && (x.id === c || x.id === 'sam'), 'Fremder Kommandant im Laden: ' + x.id)); } }); }); else ok(0, 'Spielmodul nicht gefunden');
+  }
+  console.log('Einheiten je Synergie', JSON.stringify(tc)); console.log('je Kosten', AB.unitsByCost.map((x) => x.length).join(','));
+  ok(AB.CRAFTED.length === 36, 'Rezepte ' + AB.CRAFTED.length); ok(Object.keys(AB.RECIPES).length === 45, 'Kombinationen');
+  const dummy = () => T([X('eiswall', 2, 2, 0), X('eiswall', 2, 3, 0), X('eiswall', 2, 4, 0), X('kupfer', 2, 3, 3), X('stern', 2, 1, 3)]);
+  Object.values(AB.UNITS).forEach((d) => [1, 2, 3].forEach((s) => {
+    ok(!/\{|undefined/.test(AB.unitText(d)), 'Text ' + d.id);
+    const S = new AB.Battle(T([X(d.id, s, 3, 1), X('mond', 1, 3, 3)]), dummy(), { seed: 5, vis: true }).run();
+    ok(S.over && S.units.every((u) => Number.isFinite(u.hp) && Number.isFinite(u.sDmg)), 'Kampf ' + d.id);
+    if (d.cast && s === 2) ok(S.units.some((u) => u.id === d.id && u.casts), 'zaubert nie: ' + d.id);
+  }));
+  Object.values(AB.ITEMS).filter((i) => !i.tool).forEach((i) => { const S = new AB.Battle(T([X('gletscher', 2, 3, 0, [i.id]), X('gewitter', 2, 3, 3, [i.id])]), dummy(), { seed: 9, vis: true }).run(); ok(S.over && S.units.every((u) => Number.isFinite(u.hp)), 'Gegenstand ' + i.id); });
+  Object.values(AB.AUGS).filter((a) => a.fx).forEach((a) => { const S = new AB.Battle(T([X('gletscher', 2, 3, 0), X('gewitter', 2, 3, 3)], { fx: [(s, t, u) => a.fx(s, t, u, { hp: 30 })] }), dummy(), { seed: 9 }).run(); ok(S.over, 'Segen ' + a.id); });
+  /* Gleicher Startwert ergibt den gleichen Kampf */
+  const one = () => new AB.Battle(T([X('gletscher', 2, 3, 0)]), dummy(), { seed: 77 }).run(); const a = one(), b = one(); ok(a.t === b.t && a.winner === b.winner, 'Kampf nicht reproduzierbar');
+  /* Alle Ereignisse und Segen auf einen Spieler anwenden */
+  const G = K.create({ seed: 3, diff: 1 }), p = K.me(G);
+  AB.EVENTS.forEach((e) => e.opts.forEach((_, i) => { p.gold = 50; p.hp = 50; G.event = e.id; ok(typeof K.eventOpt(G, p, i) === 'string', 'Ereignis ' + e.id + i); }));
+  Object.keys(AB.AUGS).forEach((x) => K.takeAug(G, p, x));
+  Object.keys(AB.CMDS).forEach((c) => { p.cmd = c; p.cd = 0; K.useCmd(G, p); });
+  /* Talente, Relikte, Regeln und Kronenlast */
+  Object.keys(AB.CMDS).forEach((c, n) => {
+    { const g = K.create({ seed: 9 + n, cmd: c }), L = AB.CMDS[c].lead, us = K.me(g).units; ok(AB.UNITS[L].cost === 3 && us.length === 1 && us[0].id === L, 'Starteinheit ' + c); g.r = 2; K.nextRound(g); ok(K.me(g).shop.some((x) => x.id === L), 'Starteinheit im Laden ' + c); }
+    ok(AB.TREES[c] && AB.TREES[c].length === 8, 'Talentbaum ' + c);
+    [0, 1].forEach((side) => { const t = {}; AB.TREES[c].forEach((x) => { if (!x.pick || x.i % 2 === side) t[x.i] = x.max; });
+      const g = K.create({ seed: 50 + n, diff: 4, cmd: c, tal: t, rel: AB.RELICS[(n + side) % 8].id, asc: 10, muts: ['mager', 'karg', 'macht'] }), q = K.me(g); ok(q.shop.length === 4, 'Karger Laden');
+      for (let i = 0; i < 24 && !q.place; i++) { if (g.offer) { K.takeAug(g, q, g.offer.list[0]); g.offer = null; } g.event = null; K.useCmd(g, q); AB.AI.turn(g, q); K.startCombat(g, false); ok(g.fights.every((f) => f.S.units.every((u) => Number.isFinite(u.hp) && Number.isFinite(u.amp))), 'Talentkampf ' + c); if (K.endCombat(g).over) break; ok(Number.isFinite(q.gold) && Number.isFinite(q.hp), 'Talentwerte ' + c); K.nextRound(g); }
+      const j = JSON.parse(JSON.stringify(g)); ok(K.mods(K.me(j)).length === K.mods(q).length, 'Talente gespeichert'); });
+  });
+  { const c = { xp: 99999, k: -1, t: {} }, L = AB.TREES.sam; ok(AB.master(c.xp).l === 13, 'Meisterschaft'); ok(!AB.talWhy('sam', c, L[0]) && AB.talWhy('sam', c, L[2]), 'Krone verlangt'); c.k = 0; ok(!AB.talWhy('sam', c, L[2]), 'Reihe 2 frei'); c.t[2] = 1; ok(AB.talWhy('sam', c, L[3]), 'Nur eines von beiden'); c.k = 4; ok(!AB.talWhy('sam', c, L[3]), 'Beide mit Kronenprüfung'); }
+  /* Verschmelzen */
+  const H = K.create({ seed: 4, diff: 1 }), q = K.me(H); q.units = []; for (let i = 0; i < 9; i++) K.give(H, q, 'fackel', 1); ok(q.units.length === 1 && q.units[0].star === 3, 'Verschmelzen auf 3 Sterne');
+  /* Speichern und Laden ändert den Verlauf nicht */
+  const s1 = JSON.parse(JSON.stringify(H)); K.startCombat(H, false); K.endCombat(H); K.startCombat(s1, false); K.endCombat(s1); ok(JSON.stringify(H.players) === JSON.stringify(s1.players), 'Speicherstand weicht ab');
+  for (let d = 0; d < 5; d++) for (let s = 1; s <= 3; s++) { const g = playGame(s * 31 + d, d, { muts: Object.keys(AB.MUTS).filter((_, i) => i % 5 === d) }); ok(g.players.map((x) => x.place).sort().join('') === '12345678', 'Platzierungen ' + g.players.map((x) => x.place)); }
+  console.log(fails ? fails + ' Fehler' : 'Alle Prüfungen bestanden');
+  process.exit(fails ? 1 : 0);
+}

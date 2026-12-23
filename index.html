@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0c1730">
+<title>Sam und die Splitterkrone</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/handy.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23f2c14e' d='M2 6l5 5 5-8 5 8 5-5-2 13H4zM4 20h16v2H4z'/></svg>">
+</head>
+<body>
+<div id="menu" class="screen"></div>
+<div id="game" class="screen" hidden>
+  <header id="top">
+    <div id="rounds"></div>
+    <div id="phase" aria-live="polite"></div>
+    <div id="sys"></div>
+  </header>
+  <aside id="left">
+    <div class="tabs"><button id="tabT" class="on">Synergien</button><button id="tabD">Schaden</button></div>
+    <div id="traits"></div>
+    <div id="damage" hidden></div>
+  </aside>
+  <main id="stage">
+    <canvas id="board" tabindex="0" aria-label="Spielfeld"></canvas>
+    <div id="hint"></div>
+    <div id="wahl" hidden></div>
+    <div id="banner" aria-live="assertive"></div>
+    <button id="go"></button>
+  </main>
+  <aside id="right"><div id="players"></div></aside>
+  <footer id="bottom">
+    <div id="bag"><h3>Lager</h3><div id="items"></div></div>
+    <div id="shopwrap">
+      <div id="econ"></div>
+      <div id="shop"></div>
+    </div>
+    <div id="cmd"></div>
+  </footer>
+</div>
+<div id="modal" hidden></div>
+<div id="tip" hidden></div>
+<div id="ghost" hidden></div>
+<div id="dreh"><b>Bitte drehen</b><span>Das Spiel braucht das Querformat.</span></div>
+<div id="toast" aria-live="polite"></div>
+<script src="js/core.js"></script>
+<script src="js/data-units.js"></script>
+<script src="js/data-traits.js"></script>
+<script src="js/data-items.js"></script>
+<script src="js/data-meta.js"></script>
+<script src="js/talents.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/art.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/evolution.js"></script>
+<script src="js/items.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/spells.js"></script>
+<script src="js/heroes.js"></script>
+<script src="js/view.js"></script>
+<script src="js/halle.js"></script>
+<script src="js/ui.js"></script>
+<script>
+/* Nur auf der Webseite: macht das Spiel installierbar und offline spielbar */
+if (document.querySelector('link[rel=manifest]') && /^https?:$/.test(location.protocol) && navigator.serviceWorker) navigator.serviceWorker.register('sw.js').catch(() => 0);
+</script>
+</body>
+</html>
