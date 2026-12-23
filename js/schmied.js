@@ -33,6 +33,12 @@
       ['Ich sag Mama nichts, wenn Du nichts sagst.', 'Mein Schweigen kostet extra.'],
       ['Das war der Hammer. Ganz klar der Hammer.', 'Den Hammer hältst Du.'],
     ],
+    leer: [
+      ['Schön, dass Du da bist. Und wo ist das, was ich schmieden soll?', 'Ich dachte, Du bringst was mit.'],
+      ['Du hast ja gar nichts dabei. Luft schmiede ich nicht um. Hab ich versucht.', 'Und, wie war’s?'],
+      ['Leere Hände, große Kappe. Spiel erst mal eine Partie, dann reden wir.', 'Ich wollte nur gucken, ob Du arbeitest.'],
+      ['Ohne Ausrüstung steh ich hier nur warm rum.', 'Das machst Du aber sehr gut.'],
+    ],
     arm: [
       ['Anschreiben? Bei Dir? Ich kenn Dich, seit Du laufen kannst.', 'Eben. Weglaufen kann ich also auch.'],
       ['Komm wieder, wenn Du reich bist. Oder wenigstens Erster.', 'Erster werd ich sowieso.'],
@@ -168,7 +174,7 @@
         const Z = list(); if (!cur() || !may(cur(), cmd)) { sel = (Z[0] || { n: 0 }).n; row = 0; res = null; } const g = cur(), old = $('.sli'), y = old ? old.scrollTop : 0, cost = g ? Ge.reforgeCost(g) : 0;
         $('.gsc').innerHTML = icon('gem', '#7fd6ff', 18) + b.sc + ' Splitter'; $('.cts').innerHTML = Object.values(CMDS).map((k) => '<button class="ct' + (k.id === cmd ? ' on' : '') + '" data-c="' + k.id + '" style="--c:' + k.col + '" title="' + k.name + '" aria-label="' + k.name + '" ' + (k.lvl > lvl || busy ? 'disabled' : '') + '>' + icon(k.icon, '#fff', 21) + '</button>').join('');
         if (g && row >= g.a.length) row = 0; S.src = g ? (H.gearPic(g, 92).match(/src="([^"]+)"/) || [])[1] || '' : '';
-        $('.spa').innerHTML = !g ? '<p class="gw">Für ' + CMDS[cmd].name + ' liegt noch keine Ausrüstung im Lager.</p>' : '<div class="sli">' + Z.map((x) => '<button class="gt' + (x.n === sel ? ' on' : '') + (own(cmd, x) ? ' eq' : '') + '" data-g="' + x.n + '" style="--q:' + Ge.Q[x.q].col + '" aria-label="' + Ge.name(x) + '" ' + (busy ? 'disabled' : '') + '>' + H.gearPic(x, 46) + '</button>').join('') + '</div>'
+        $('.spa').innerHTML = !g ? '<p class="gw">Für ' + CMDS[cmd].name + ' gibt es noch nichts zu schmieden. Ausrüstung steckt in den Truhen, die Du für beendete Partien bekommst, nur nicht auf dem letzten Platz.</p>' + (b.box.length ? '<button class="btn pri" data-back>Truhen öffnen</button>' : '') : '<div class="sli">' + Z.map((x) => '<button class="gt' + (x.n === sel ? ' on' : '') + (own(cmd, x) ? ' eq' : '') + '" data-g="' + x.n + '" style="--q:' + Ge.Q[x.q].col + '" aria-label="' + Ge.name(x) + '" ' + (busy ? 'disabled' : '') + '>' + H.gearPic(x, 46) + '</button>').join('') + '</div>'
           + '<div class="shd" style="--q:' + Ge.Q[g.q].col + '"><h3>' + Ge.name(g) + '</h3><small>' + Ge.Q[g.q].name + ', ' + Ge.SLOTS[g.s].name + (g.l ? ', Stufe ' + g.l : '') + '</small></div><p class="gw swa">Wähle die Eigenschaft, die neu gewürfelt wird:</p><div class="saf" role="radiogroup">'
           + g.a.map((a, i) => { const R = res && res.i === i ? res : null; return '<button role="radio" aria-checked="' + (i === row) + '" class="sa' + (i === row ? ' on' : '') + (R ? (R.good ? ' gut' : ' schl') : '') + '" data-r="' + i + '" ' + (busy ? 'disabled' : '') + '>' + (R ? '<s>' + text(g, R.old) + '</s>' : '') + '<b>' + text(g, a) + '</b><i class="sq" title="Güte des Wurfs"><u style="width:' + pure(g, a) + '%"></u></i><small>Güte ' + pure(g, a) + ' von 100</small></button>'; }).join('') + '</div>'
           + '<button class="btn pri sgo' + (b.sc < cost ? ' zu' : '') + '" data-hit ' + (busy ? 'disabled' : '') + '>' + (busy ? 'Kim hämmert …' : 'Umschmieden für ' + cost + ' Splitter') + '</button><p class="gw">Ersetzt den alten Wert sofort. Jeder weitere Versuch kostet mehr.' + (g.u || g.e ? ' Der besondere Effekt bleibt, wie er ist.' : '') + '</p>';
@@ -182,15 +188,15 @@
         const N = 3, gap = 620; for (let k = 0; k < N; k++) { later(150 + k * gap, () => { S.pose = 'hoch'; }); later(150 + k * gap + 330, () => { S.pose = 'tief'; S.jolt = 1; S.hot = (k + 1) / N; S.sparks(calm() ? 6 : 16 + k * 10); Au.play('forge'); }); }
         later(150 + N * gap + 250, () => { const good = r.neu[1] > r.old[1]; S.pose = 'ruhe'; S.hot = 0; S.mood = good ? 1 : 2; busy = false; res = { i, old: r.old, good }; panel(); Au.play(good ? 'star2' : 'drop'); const e = $('.sgo'); if (e && !matchMedia('(pointer:coarse)').matches) e.focus({ preventScroll: true }); say(good ? 'gut' : 'schlecht'); });
       }, calm = () => !!M.set.calm || matchMedia('(prefers-reduced-motion:reduce)').matches;
-      modal('<div class="win smith"><header><h2>Schmiede</h2><div class="cts"></div><span class="gsc" title="Splitter"></span><button class="btn" data-back>Zurück</button><button class="btn" data-bye>Schließen</button><button data-close hidden></button></header><div class="bd"><div class="sst"><canvas aria-hidden="true"></canvas><button class="stk1" data-talk aria-label="Mit Kim reden" title="Mit Kim reden"></button><button class="btn swb" data-wish title="Feature-Wunsch bei Kim">' + A.capPic(26) + '<span>Wunsch ' + Math.min(AB.caps(M), 99) + '/' + AB.WISH.cost + '</span></button><div class="sb kim" aria-live="polite"><b>Kim</b><span></span></div><div class="sb sam" aria-live="polite"><b>Sam</b><span></span></div></div><div class="spa"></div></div></div>', { id: 'forge', click: (e) => {
+      modal('<div class="win smith"><header><h2>Schmiede</h2><div class="cts"></div><span class="gsc" title="Splitter"></span><button class="btn" data-back>Ausrüstung</button><button class="btn" data-bye>Schließen</button><button data-close hidden></button></header><div class="bd"><div class="sst"><canvas aria-hidden="true"></canvas><button class="stk1" data-talk aria-label="Mit Kim reden" title="Mit Kim reden"></button><button class="btn swb" data-wish title="Feature-Wunsch bei Kim">' + A.capPic(26) + '<span>Wunsch ' + Math.min(AB.caps(M), 99) + '/' + AB.WISH.cost + '</span></button><div class="sb kim" aria-live="polite"><b>Kim</b><span></span></div><div class="sb sam" aria-live="polite"><b>Sam</b><span></span></div></div><div class="spa"></div></div></div>', { id: 'forge', click: (e) => {
         const d = e.dataset, bye = () => c.toast('Kim: „' + line('tschuess')[0] + '“');
         if (d.back != null) { bye(); return H.gear(cmd); } if (d.bye != null) { bye(); return $('[data-close]').click(); } if (busy) return; if (d.wish != null) { Au.play('click'); return H.wish(cmd, sel); }
         if (d.hit != null) return hit(); if (d.talk != null) { Au.play('click'); S.mood = 1; return say('plausch'); }
-        if (d.c) { cmd = d.c; sel = 0; res = null; } else if (d.g) { sel = +d.g; row = 0; res = null; } else if (d.r != null) { row = +d.r; res = null; } else return; Au.play('click'); panel();
+        if (d.c) { cmd = d.c; sel = 0; res = null; if (!list().length) say('leer'); } else if (d.g) { sel = +d.g; row = 0; res = null; } else if (d.r != null) { row = +d.r; res = null; } else return; Au.play('click'); panel();
       } });
       root = document.querySelector('.smith'); panel(); stage($('canvas'), S, calm());
       /* Nach einer neuen Partie redet Kim zuerst über deren Ausgang */
-      const last = (M.hist || [])[0], neu = last && met !== M.games; met = M.games; later(350, () => say(neu && last.place === 8 ? 'letzter' : neu && last.place > 4 ? 'verloren' : neu && last.place === 1 ? 'erster' : 'hallo'));
+      const last = (M.hist || [])[0], neu = last && met !== M.games; met = M.games; later(350, () => say(!list().length ? 'leer' : neu && last.place === 8 ? 'letzter' : neu && last.place > 4 ? 'verloren' : neu && last.place === 1 ? 'erster' : 'hallo'));
     };
   };
 })(globalThis.AB);

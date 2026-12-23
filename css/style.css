@@ -331,3 +331,5 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
 .gross .cxw .grid:not(.wide){grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
 .gross:not(.mob) .setup .pills{flex-wrap:wrap}.gross:not(.mob) .pay{flex-wrap:wrap}.gross .setup .cm{font-size:14px}.gross .card .nm{font-size:16.5px}
 .lps td:nth-child(2),.lps th:nth-child(-n+2){text-align:left}.lps td:first-child{font-size:19px}.lps td:nth-child(2)>*{display:inline-block;vertical-align:middle;margin-right:7px}.lps .v{color:var(--dim);opacity:.75}.lt td s{color:var(--dim);font-weight:400;margin-right:5px}.lps td:nth-child(n+3) b{font-size:1.12em}.lps tr.up{background:#22386a}.ler.say{margin:0 0 8px}.ler.ja{color:var(--text)}
+/* Hauptmenü auf niedrigen Bildschirmen enger */
+@media(max-height:850px){.mbt{gap:0}.mbt .btn{padding:5px 0;font-size:18.5px}.mbt .btn.pri{padding:10px 18px;font-size:22px;margin-bottom:5px}}
