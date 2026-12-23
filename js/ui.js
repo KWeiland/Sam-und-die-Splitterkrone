@@ -419,13 +419,14 @@
   }
   function settings() {
     const s = M.set;
-    modal(win(G ? 'Pause' : 'Einstellungen', '<div class="set"><label for="s1">Effekte</label><input id="s1" type="range" min="0" max="1" step=".05" value="' + s.sfx + '"><label for="s2">Musik</label><input id="s2" type="range" min="0" max="1" step=".05" value="' + s.music + '"><label for="s3">Ruhige Darstellung</label><input id="s3" type="checkbox" ' + (s.calm ? 'checked' : '') + '><label for="s4">Tipps anzeigen</label><input id="s4" type="checkbox" ' + (s.hints ? 'checked' : '') + '></div><div class="choices" style="margin-top:22px;justify-content:flex-start"><button class="btn" data-full>Vollbild</button>' + (G ? '<button class="btn" data-saves>Spielstände</button><button class="btn" data-home>Speichern und zum Menü</button><button class="btn bad" data-quit>Partie aufgeben</button>' : '<button class="btn bad" data-reset>Alles zurücksetzen</button>') + '</div>' + (G ? '<p style="color:var(--dim);margin-top:12px">Gespeichert wird automatisch in jeder Planungsphase.</p>' : '')), { id: 'set', click: (b) => {
+    modal(win(G ? 'Pause' : 'Einstellungen', '<div class="set"><label for="s1">Effekte</label><input id="s1" type="range" min="0" max="1" step=".05" value="' + s.sfx + '"><label for="s2">Musik</label><input id="s2" type="range" min="0" max="1" step=".05" value="' + s.music + '"><label for="s3">Ruhige Darstellung</label><input id="s3" type="checkbox" ' + (s.calm ? 'checked' : '') + '><label for="s4">Tipps anzeigen</label><input id="s4" type="checkbox" ' + (s.hints ? 'checked' : '') + '><label for="s5">Intro beim Start zeigen</label><input id="s5" type="checkbox" ' + (AB.Intro.skip() ? '' : 'checked') + '></div><div class="choices" style="margin-top:22px;justify-content:flex-start"><button class="btn" data-full>Vollbild</button>' + (G ? '<button class="btn" data-saves>Spielstände</button><button class="btn" data-home>Speichern und zum Menü</button><button class="btn bad" data-quit>Partie aufgeben</button>' : '<button class="btn" data-film>Intro ansehen</button><button class="btn bad" data-reset>Alles zurücksetzen</button>') + '</div>' + (G ? '<p style="color:var(--dim);margin-top:12px">Gespeichert wird automatisch in jeder Planungsphase.</p>' : '')), { id: 'set', click: (b) => {
       if (b.dataset.full != null) { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => no('Vollbild ist hier nicht möglich.')); }
       if (b.dataset.saves != null) return saves();
+      if (b.dataset.film != null) return AB.Intro.play({ again: 1, vol: filmVol() }, () => 0);
       if (b.dataset.reset != null) return resetAll();
       if (b.dataset.home != null) { save(); toMenu(); }
       if (b.dataset.quit != null) { if (b.dataset.sure) { store.del('save'); toMenu(); } else { b.dataset.sure = 1; b.textContent = 'Wirklich aufgeben?'; } } } });
-    $('#s1').oninput = (e) => { s.sfx = +e.target.value; audio(); Au.play('buy'); saveMeta(); }; $('#s2').oninput = (e) => { s.music = +e.target.value; audio(); saveMeta(); }; $('#s3').onchange = (e) => { s.calm = e.target.checked; saveMeta(); }; $('#s4').onchange = (e) => { s.hints = e.target.checked; saveMeta(); if (G) hint(); };
+    $('#s1').oninput = (e) => { s.sfx = +e.target.value; audio(); Au.play('buy'); saveMeta(); }; $('#s2').oninput = (e) => { s.music = +e.target.value; audio(); saveMeta(); }; $('#s3').onchange = (e) => { s.calm = e.target.checked; saveMeta(); }; $('#s4').onchange = (e) => { s.hints = e.target.checked; saveMeta(); if (G) hint(); }; $('#s5').onchange = (e) => AB.Intro.setSkip(!e.target.checked);
   }
   /* ── Alles löschen: danach ist das Spiel wie beim allerersten Start ── */
   function resetAll() {
@@ -557,6 +558,7 @@
   }
 
   /* Weihnachtsgruß bei jedem Start, dazu jederzeit über das Menü */
+  const filmVol = () => Math.min(1, Math.max(M.set.sfx, M.set.music) * 1.6);
   function gift() {
     M.gift = 1; saveMeta();
     modal('<div class="win gift"><div class="bd"><canvas data-p="sam:400:230:3:1"></canvas><h2>Frohe Weihnachten, Sam!</h2><p>Dieses Spiel gibt es nur einmal, und du spielst darin die Hauptrolle. Hol dir die Krone. Die Basecap darfst du natürlich aufbehalten.</p><p class="from">Von Kim</p><button class="btn pri" data-close data-ok>Auspacken <kbd>Leertaste</kbd></button></div></div>', { id: 'gift' });
@@ -565,7 +567,7 @@
   /* ═════════ Start ═════════ */
   V.init(board); audio(); renderMenu(); requestAnimationFrame(frame);
   let neu = null; try { neu = sessionStorage.getItem('sk_neu'); sessionStorage.removeItem('sk_neu'); } catch (e) { /* ohne Meldung weiter */ }
-  if (neu) toast('Dein Fortschritt ist da.'); else gift();
+  if (neu) toast('Dein Fortschritt ist da.'); else AB.Intro.play({ vol: filmVol() }, gift);
   /* Zugriff für Tests in der Browserkonsole */
   AB.debug = { get G() { return G; }, get st() { return st; }, get F() { return F; }, fight, begin, enter: (g) => { G = g; G.log = G.log || {}; enter(); }, render };
 })(globalThis.AB);

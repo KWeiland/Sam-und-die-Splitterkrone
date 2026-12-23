@@ -46,6 +46,7 @@ Spielstände (Knopf „Speichern“ oder Taste S) und Fortschritt liegen im Spei
 
 - `js/talents.js`: Talentbäume der 11 Kommandanten, Relikte, Kronenlast und die Berechnung des Lohns.
 - `js/gear.js`: Ausrüstung und Truhen (sechs Plätze, Eigenschaften, Eigenarten, Erbstücke der Kommandanten in `Ge.UNI`, Seltenheiten, Aufwerten, Prüfung).
+- `js/intro.js`: Intro-Video vor dem Start, erwartet `video/intro.mp4`; `tools/bauen.js` steckt es in die Einzeldatei.
 - `js/gear-ui.js`: gezeichnete Teile und Truhen, Fenster für Ausrüstung und zum Öffnen.
 - `js/halle.js`: Fenster für Talente, Kronen, Relikte und Sonderregeln sowie die Abrechnung nach der Partie.
 - Kronen gibt es nur für erste Plätze. Eine Krone gilt auch für alle leichteren Grade und öffnet Reihen im Talentbaum.
