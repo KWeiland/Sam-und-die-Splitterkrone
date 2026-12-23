@@ -56,16 +56,6 @@
   /* nie zweimal hintereinander derselbe Spruch */
   const line = (k) => { const T = TALK[k]; let i = Math.floor(Math.random() * T.length); if (i === lastTalk[k] && T.length > 1) i = (i + 1) % T.length; lastTalk[k] = i; return T[i]; };
 
-  /* ───────── Platzhalter, nur solange gear.js die Regeln noch nicht hat ───────── */
-  if (!Ge.reforge) {
-    Ge.reforgeCost = (g) => Math.round([4, 8, 16, 28, 32][g.q] * (1 + 0.5 * (g.r || 0)));
-    Ge.reforge = (bag, g, i, r) => {
-      const cost = Ge.reforgeCost(g); if (!g.a[i] || bag.sc < cost) return null;
-      const K = Object.keys(Ge.AFF).filter((k) => Ge.fits(k, g.s) && !g.a.some((a, j) => j !== i && a[0] === k)), old = g.a[i], lo = g.q === 4 ? 40 : g.q * 20, neu = [AB.pick(r, K), lo + AB.rint(r, g.q > 2 ? 41 : 51)];
-      bag.sc -= cost; g.r = (g.r || 0) + 1; g.a[i] = neu; return { old, neu };
-    };
-  }
-
   /* ───────── Kim als Schmied. Füße bei (0,0), Blick nach rechts ───────── */
   const SKIN = '#eab48e', SKD = '#c98a68', HAIR = '#3b2a22', HAIL = '#6d5142', FADE = '#8d6a56', SHIRT = '#36558f', SHD = '#22365f', LEA = '#9a6236', LED = '#6a3f22', GLOVE = '#5b3a28', STEEL = '#d6e0e8';
   const pen = (c, w, f) => { const g = X.g(); g.beginPath(); f(g); g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
@@ -162,12 +152,12 @@
 
   /* ───────── Fenster ───────── */
   AB.Schmiede = (c, H) => {
-    const { M, modal, Au } = c, may = (g, cmd) => Ge.may(g, cmd); let met = -1;
+    const { M, modal, Au } = c, may = Ge.may; let met = -1;
     H.forge = (cmd, n) => {
       const b = M.gear, S = { pose: 'ruhe', mood: 0, jolt: 0, hot: 0, src: '' }, own = (cd, g) => (b.eq[cd] || []).includes(g.n), lvl = AB.accLevel(M.xp).l; let sel = n || 0, row = 0, busy = false, res = null, root = null, T = [];
       if (!CMDS[cmd]) cmd = c.setup.cmd;
       const list = () => b.list.filter((g) => may(g, cmd)).sort((x, y) => own(cmd, y) - own(cmd, x) || y.q - x.q || y.l - x.l || x.s - y.s || y.n - x.n), cur = () => b.list.find((g) => g.n === sel), $ = (q) => root.querySelector(q), live = () => root && root.isConnected, later = (ms, f) => T.push(setTimeout(() => { if (live()) f(); }, ms));
-      const text = (g, a) => Ge.lines(Object.assign({}, g, { a: [a] }), g.u ? Ge.UNI[g.u].cmd : cmd)[0], pure = (a) => a[1];
+      const text = (g, a) => Ge.lines(Object.assign({}, g, { a: [a] }), Ge.soul(g) || cmd)[0], pure = (g, a) => { const [lo, hi] = Ge.span(g); return Math.max(0, Math.min(100, Math.round((a[1] - lo) / (hi - lo) * 100))); };
       /* Kim spricht zuerst, Sam antwortet kurz danach */
       const say = (k) => { const [a, z] = line(k), K = $('.sb.kim'), Z = $('.sb.sam'); T.forEach(clearTimeout); T = []; K.lastChild.textContent = '„' + a + '“'; K.classList.remove('on'); Z.classList.remove('on'); void K.offsetWidth; K.classList.add('on'); if (z) later(Math.min(2600, 700 + a.length * 24), () => { Z.lastChild.textContent = '„' + z + '“'; Z.classList.add('on'); }); };
       const panel = () => {
@@ -176,7 +166,7 @@
         if (g && row >= g.a.length) row = 0; S.src = g ? (H.gearPic(g, 92).match(/src="([^"]+)"/) || [])[1] || '' : '';
         $('.spa').innerHTML = !g ? '<p class="gw">Für ' + CMDS[cmd].name + ' liegt noch keine Ausrüstung im Lager.</p>' : '<div class="sli">' + Z.map((x) => '<button class="gt' + (x.n === sel ? ' on' : '') + (own(cmd, x) ? ' eq' : '') + '" data-g="' + x.n + '" style="--q:' + Ge.Q[x.q].col + '" aria-label="' + Ge.name(x) + '" ' + (busy ? 'disabled' : '') + '>' + H.gearPic(x, 46) + '</button>').join('') + '</div>'
           + '<div class="shd" style="--q:' + Ge.Q[g.q].col + '"><h3>' + Ge.name(g) + '</h3><small>' + Ge.Q[g.q].name + ', ' + Ge.SLOTS[g.s].name + (g.l ? ', Stufe ' + g.l : '') + '</small></div><p class="gw">Wähle die Eigenschaft, die neu gewürfelt wird:</p><div class="saf" role="radiogroup">'
-          + g.a.map((a, i) => { const R = res && res.i === i ? res : null; return '<button role="radio" aria-checked="' + (i === row) + '" class="sa' + (i === row ? ' on' : '') + (R ? (R.good ? ' gut' : ' schl') : '') + '" data-r="' + i + '" ' + (busy ? 'disabled' : '') + '>' + (R ? '<s>' + text(g, R.old) + '</s>' : '') + '<b>' + text(g, a) + '</b><i class="sq" title="Güte des Wurfs"><u style="width:' + pure(a) + '%"></u></i><small>Güte ' + pure(a) + ' von 100</small></button>'; }).join('') + '</div>'
+          + g.a.map((a, i) => { const R = res && res.i === i ? res : null; return '<button role="radio" aria-checked="' + (i === row) + '" class="sa' + (i === row ? ' on' : '') + (R ? (R.good ? ' gut' : ' schl') : '') + '" data-r="' + i + '" ' + (busy ? 'disabled' : '') + '>' + (R ? '<s>' + text(g, R.old) + '</s>' : '') + '<b>' + text(g, a) + '</b><i class="sq" title="Güte des Wurfs"><u style="width:' + pure(g, a) + '%"></u></i><small>Güte ' + pure(g, a) + ' von 100</small></button>'; }).join('') + '</div>'
           + '<button class="btn pri sgo' + (b.sc < cost ? ' zu' : '') + '" data-hit ' + (busy ? 'disabled' : '') + '>' + (busy ? 'Kim hämmert …' : 'Umschmieden für ' + cost + ' Splitter') + '</button><p class="gw">Das neue Ergebnis ersetzt das alte sofort. Jeder weitere Versuch an diesem Teil kostet mehr.' + (g.u || g.e ? ' Der besondere Effekt bleibt, wie er ist.' : '') + '</p>';
         const li = $('.sli'); if (li) li.scrollTop = y;
       };
