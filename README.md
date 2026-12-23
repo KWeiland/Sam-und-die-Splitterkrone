@@ -39,7 +39,7 @@ Regeln und Tastenbelegung stehen im Spiel unter „So wird gespielt“ (Taste H)
 
 Mit `index.html?handy` lässt sich der Aufbau fürs Handy am PC ansehen, wenn das Fenster klein genug ist.
 
-Spielstände (Knopf „Speichern“ oder Taste S) und Fortschritt liegen im Speicher des Browsers und lassen sich im Fenster „Spielstände“ als Datei sichern. Die Datei enthält den ganzen Fortschritt samt Spielständen und lässt sich in einem anderen Browser oder auf einem anderen Gerät laden. `index.html` und `Sam-und-die-Splitterkrone.html` können getrennte Spielstände haben. „Alles zurücksetzen“ in den Einstellungen und bei den Spielständen (nur im Hauptmenü) löscht alles.
+Spielstände (Knopf „Speichern“ oder Taste S) und Fortschritt liegen im Speicher des Browsers und lassen sich im Fenster „Spielstände“ als Datei sichern. Die Datei enthält den ganzen Fortschritt samt Spielständen und lässt sich in einem anderen Browser oder auf einem anderen Gerät laden. „Alles zurücksetzen“ in den Einstellungen und bei den Spielständen (nur im Hauptmenü) löscht alles.
 
 ## Dauerhafter Fortschritt
 

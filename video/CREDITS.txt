@@ -1,0 +1,5 @@
+Bilder und Figuren: gezeichnet vom Code des Spiels „Sam und die Splitterkrone“ und von kulissen.js/film.js. Keine fremden Bilder, kein Bildgenerator.
+Musik: Melodie „Stille Nacht, heilige Nacht“, Franz Xaver Gruber (1787–1863), komponiert 1818, gemeinfrei. Eigene Fassung, vollständig synthetisch erzeugt in mix.py, keine Samples.
+Geräusche: synthetisch erzeugt in mix.py.
+Schrift: Bahnschrift (Microsoft, Bestandteil von Windows), nur als gerendertes Bild im Video, keine Schriftdatei enthalten.
+Werkzeuge: Renderer der Bibliothek Lemo-Opuscar, ffmpeg.
