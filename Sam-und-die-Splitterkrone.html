@@ -283,6 +283,23 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
 .cx canvas,.slot .tm canvas,#tip .hd canvas{border-radius:2px}
 
 .cun{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;margin-top:8px}.cun span{line-height:0;border-radius:8px;overflow:hidden;background:#22386c}.cun .cinfo{margin:0;min-height:96px}
+
+/* ── Ausrüstung und Truhen ── */
+.gear{width:min(1160px,96vw);max-width:none}.gear>header{padding:12px 18px}.gear>header h2{flex:none}.gsc{display:flex;gap:7px;align-items:center;font:600 17px var(--head);white-space:nowrap}
+.gear>.bd{display:grid;grid-template-columns:236px minmax(0,1fr) 316px;gap:0;padding:0;height:min(600px,78vh);overflow:hidden}
+.gwho{background:rgba(8,14,34,.55);display:flex;flex-direction:column;gap:7px;padding:0 10px 12px;overflow:auto;scrollbar-width:none}.gwho canvas{margin:0 -10px;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.gwho h2{font-size:30px;font-stretch:78%;line-height:1;margin:-34px 6px 6px;position:relative}
+.gs{display:grid;grid-template-columns:56px 1fr;gap:9px;align-items:center;text-align:left;background:#0f1c38;border-radius:8px;padding:5px 7px;min-height:66px;box-shadow:inset 0 0 0 2px var(--q,transparent)}.gs:hover{background:var(--panel2)}.gs.on{background:var(--panel2)}.gs b{display:block;font:600 14.5px/1.15 var(--head)}.gs small{color:var(--q,var(--dim));font-size:12px}.gs.leer{color:#5f76a8}.gs.leer .ic{justify-self:center}
+.gp{display:block;flex:none;pointer-events:none}
+.gm{padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}.gbs{display:flex;gap:8px;flex-wrap:wrap}.gb{display:flex;gap:8px;align-items:center;background:#7d2a2c;border-radius:8px;padding:3px 13px 3px 5px;text-align:left}.gb:hover{background:var(--cap)}.gb b{display:block;font:600 16px var(--head)}.gb small{color:#ffe3da;font-size:12.5px}
+.gf{display:flex;justify-content:space-between;align-items:center;gap:8px}.gf small{color:var(--dim);white-space:nowrap}.gi{display:grid;grid-template-columns:repeat(auto-fill,72px);grid-auto-rows:72px;gap:8px;overflow:auto;flex:1;align-content:start;padding:3px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.gi .gw{grid-column:1/-1}
+.gt{position:relative;display:grid;place-items:center;border-radius:9px;background:radial-gradient(circle at 40% 30%,color-mix(in srgb,var(--q) 30%,#1b2a52),#0d1734 78%);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--q) 75%,transparent)}.gt:hover{filter:brightness(1.2)}.gt.on{box-shadow:inset 0 0 0 2px var(--q),0 0 0 3px var(--text)}.gt .gl{position:absolute;right:6px;bottom:3px;font:700 14px var(--head);color:var(--gold);text-shadow:0 1px 3px #000}.gt u{position:absolute;left:4px;top:4px;background:var(--cap);text-decoration:none;font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 5px}.gt.eq::after{content:"";position:absolute;right:6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px #0d1734}.gj{align-self:flex-start;font-size:13.5px;padding:7px 12px}
+.gd{background:rgba(8,14,34,.55);padding:16px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;display:flex;flex-direction:column;gap:11px}.gh{display:flex;gap:12px;align-items:center}.gh h3{font-size:21px;line-height:1.1}.gh small{color:var(--q);font-weight:600;font-size:12.5px;display:block;margin-top:4px}.gli{list-style:none;padding:0;font-size:14.5px;line-height:1.35}.gli li+li{margin-top:6px}.gown{color:#ffe9b0;font-size:14px;line-height:1.4;background:rgba(255,197,58,.1);border-radius:6px;padding:8px 10px}.ga{display:grid;gap:7px;margin-top:auto}.gw{color:var(--dim);font-size:12.5px;line-height:1.4}
+.gh.blitz img{animation:tnew .5s cubic-bezier(.2,1.7,.4,1)}
+.gearb{flex:1.2}
+.gopen{width:min(860px,96vw);text-align:center}.gopen>.bd{background:radial-gradient(ellipse 520px 260px at 50% 110px,color-mix(in srgb,var(--q) 34%,#132342),transparent)}.gx{position:relative;height:172px;margin-bottom:6px}.gx span{position:absolute;left:50%;top:-10px;margin-left:-95px}.zu1{animation:ruckel .62s forwards}.auf1{opacity:0;animation:aufg .3s .6s forwards cubic-bezier(.2,1.7,.4,1)}
+@keyframes ruckel{0%,100%{transform:none}20%{transform:rotate(-4deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-6deg) scale(1.04)}80%{transform:rotate(6deg) scale(1.08)}99%{opacity:1}100%{opacity:0}}@keyframes aufg{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:none}}
+.gcs{display:flex;justify-content:center;gap:14px;margin-bottom:16px}.gc{flex:0 1 330px;background:#0f1c38;border-radius:10px;box-shadow:inset 0 0 0 2px var(--q);padding:12px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;animation:karte .4s both cubic-bezier(.2,1.5,.4,1)}@keyframes karte{from{opacity:0;transform:translateY(-70px) scale(.6)}}.gc small{color:var(--q);font-weight:600}.gc h3{font-size:22px;line-height:1.1}.gc .btn{margin-top:auto;font-size:14px;padding:8px 12px}.gc .gown{margin:2px 0}
+@media(max-width:1000px){.gear>.bd{grid-template-columns:200px minmax(0,1fr) 270px}}
 </style>
 <style>
 /* Handy im Querformat (html.mob) und allgemeine Fingerbedienung (html.touch). Der PC bleibt unberührt. */
@@ -336,6 +353,11 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
 .mob .tal>.bd{grid-template-columns:370px minmax(0,1fr)}.mob .tree{zoom:.66;margin-top:4px}.mob .ti{padding:10px 12px}.mob .pts b{font-size:30px}.mob #tinfo{margin-top:8px;min-height:90px}.mob #tinfo h3{font-size:18px;margin-bottom:4px}.mob #tinfo p{font-size:13px}.mob #tinfo .w{margin-top:6px}.mob .tb p{font-size:11.5px;margin-bottom:6px}
 .mob .rls{grid-template-columns:repeat(4,1fr);gap:6px}.mob .rl{padding:8px 6px}.mob .rl .orb{width:46px;height:46px}.mob .rl b{font-size:14px}.mob .rl small{font-size:11.5px}.mob .kcs{grid-template-columns:repeat(3,1fr)}
 .mob .slot{grid-template-columns:88px minmax(110px,1fr) minmax(90px,1fr) auto;gap:8px;padding:6px 9px;min-height:44px}.mob .slot .btn{padding:7px 9px;font-size:12.5px}.mob .slot h3{font-size:14px}.mob .slot small{font-size:11.5px}
+
+.mob .gear{width:100%}.mob .gear>header{padding:5px 10px}.mob .gear>.bd{grid-template-columns:168px minmax(0,1fr) 236px;height:calc(100dvh - 60px)}.mob .gwho{padding:7px 6px;gap:5px}.mob .gwho canvas{display:none!important}.mob .gwho h2{margin:0 4px;font-size:21px}.mob .gs{grid-template-columns:38px 1fr;min-height:50px;gap:6px;padding:3px 5px}.mob .gs .gp{width:38px!important;height:38px!important}.mob .gs b{font-size:12.5px}.mob .gs small{font-size:11px}
+.mob .gm{padding:7px 8px;gap:6px}.mob .gbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mob .gb{padding:0 9px 0 3px;flex:none}.mob .gb .gp{width:38px!important;height:38px!important}.mob .gb b{font-size:13px}.mob .gb small{font-size:11px}.mob .gi{grid-template-columns:repeat(auto-fill,56px);grid-auto-rows:56px;gap:6px}.mob .gt .gp{width:44px!important;height:44px!important}.mob .gf .pills{flex-wrap:nowrap;gap:3px}.mob .gf .pills button{padding:7px 7px;font-size:12px}.mob .gj{padding:6px 9px;font-size:12px}
+.mob .gd{padding:8px 10px;gap:7px}.mob .gh{gap:8px}.mob .gh .gp{width:52px!important;height:52px!important}.mob .gh h3{font-size:16px}.mob .gh small{font-size:11px;margin-top:2px}.mob .gli{font-size:12.5px;line-height:1.25}.mob .gli li+li{margin-top:3px}.mob .gown{font-size:12.5px;line-height:1.3;padding:5px 7px}.mob .ga{gap:5px}.mob .ga .btn{padding:7px 8px;font-size:13px}.mob .gw{font-size:11.5px}.mob .gsc{font-size:14px}
+.mob .gopen{width:100%}.mob .gopen>.bd{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;align-items:center}.mob .gx{height:130px;margin:0}.mob .gx span{margin-left:-66px;top:0}.mob .gx .gp{width:132px!important;height:132px!important}.mob .gcs{margin:0;gap:8px}.mob .gc{padding:6px 10px 8px;gap:3px}.mob .gc .gp{width:54px!important;height:54px!important}.mob .gc h3{font-size:16px}.mob .gc .btn{font-size:12.5px;padding:7px 9px}.mob .gopen .choices{grid-column:1/3}.mob .gopen .choices .btn{padding:8px 14px}
 
 /* ── Hauptmenü ── */
 .mob .mm{grid-template-columns:minmax(210px,270px) minmax(0,1fr);gap:22px;padding:10px max(16px,env(safe-area-inset-right,0px)) 14px max(20px,env(safe-area-inset-left,0px));align-items:start}
@@ -1264,11 +1286,11 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
 
   /* ───────── Schwierigkeit ───────── */
   AB.DIFFS = [
-    { name: 'Lehrling', desc: 'Gegner handeln gemütlich. Gut zum Lernen.', skill: 0.15, gold: -1, pw: -0.08, xp: 0.7 },
-    { name: 'Krieger', desc: 'Ausgewogene Gegner.', skill: 0.5, gold: 0, pw: 0, xp: 1 },
-    { name: 'Veteran', desc: 'Gegner wirtschaften gut und bauen gezielt.', skill: 0.8, gold: 0, pw: 0.02, xp: 1.4 },
-    { name: 'Meister', desc: 'Gegner spielen stark und erhalten etwas mehr Gold.', skill: 1, gold: 1, pw: 0.03, xp: 1.9 },
-    { name: 'Kronenprüfung', desc: 'Gegner sind stärker als du. Du brauchst einen Plan.', skill: 1, gold: 2, pw: 0.07, xp: 2.6 },
+    { name: 'Lehrling', desc: 'Gegner handeln gemütlich und sind 3 % schwächer. Gut zum Lernen.', skill: 0.3, gold: -1, pw: -0.03, xp: 0.7 },
+    { name: 'Krieger', desc: 'Fähige Gegner, 6 % stärker und mit 1 Gold mehr pro Runde.', skill: 0.8, gold: 1, pw: 0.06, xp: 1 },
+    { name: 'Veteran', desc: 'Gegner bauen gezielt, sind 12 % stärker und erhalten 2 Gold mehr. Talente helfen sehr.', skill: 0.9, gold: 2, pw: 0.12, xp: 1.4 },
+    { name: 'Meister', desc: 'Gegner sind 17 % stärker und erhalten 4 Gold mehr. Ohne Talente und Ausrüstung kaum zu schaffen.', skill: 1, gold: 4, pw: 0.17, xp: 1.9 },
+    { name: 'Kronenprüfung', desc: 'Gegner sind 26 % stärker und erhalten 6 Gold mehr. Auch voll ausgerüstet eine harte Prüfung.', skill: 1, gold: 6, pw: 0.26, xp: 2.6 },
   ];
 
   /* ───────── Wildnis-Runden ───────── */
@@ -1487,9 +1509,9 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
 
   /* ───────── Kronenlast: nach einem Sieg auf der Kronenprüfung, jede Stufe enthält alle vorigen ───────── */
   AB.ASC = [
-    { d: 'Gegner sind 2 % stärker.', pw: 0.02 }, { d: 'Du beginnst mit 90 Leben.', hp: 90 }, { d: 'Gegner sind weitere 2 % stärker.', pw: 0.02 },
-    { d: 'Niederlagen kosten 1 Leben mehr.', soften: -1 }, { d: 'Gegner erhalten 1 Gold mehr pro Runde.', gold: 1 }, { d: 'Gegner sind weitere 2 % stärker.', pw: 0.02 },
-    { d: 'Du beginnst mit 80 Leben.', hp: 80 }, { d: 'Dein Zinslimit sinkt um 1 Gold.', int: -1 }, { d: 'Gegner beginnen mit einem fertigen Gegenstand.', item: 1 }, { d: 'Gegner sind weitere 4 % stärker.', pw: 0.04 },
+    { d: 'Gegner sind 3 % stärker.', pw: 0.03 }, { d: 'Du beginnst mit 90 Leben.', hp: 90 }, { d: 'Gegner sind weitere 3 % stärker.', pw: 0.03 },
+    { d: 'Niederlagen kosten 1 Leben mehr.', soften: -1 }, { d: 'Gegner erhalten 1 Gold mehr pro Runde.', gold: 1 }, { d: 'Gegner sind weitere 3 % stärker.', pw: 0.03 },
+    { d: 'Du beginnst mit 80 Leben.', hp: 80 }, { d: 'Dein Zinslimit sinkt um 1 Gold.', int: -1 }, { d: 'Gegner beginnen mit einem fertigen Gegenstand.', item: 1 }, { d: 'Gegner sind weitere 6 % stärker.', pw: 0.06 },
   ];
   AB.ascSum = (G, k) => { let s = 0; for (let i = 0; i < (G.asc || 0); i++) s += AB.ASC[i][k] || 0; return s; };
 
@@ -1499,6 +1521,116 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
     return { diff: AB.DIFFS[diff].xp + (asc || 0) * 0.2, muts: muts.reduce((s, m) => s + (AB.MUTS[m].pay || 0), 0), seals: seals * 0.02 };
   };
   AB.mulTotal = (x) => x.diff * (1 + x.muts) * (1 + x.seals);
+})(globalThis.AB);
+</script>
+<script>
+/* Ausrüstung für Kommandanten: Teile, Eigenschaften, Truhen. Ohne Anzeige, läuft auch in Node.
+   Ein Teil ist { n: Nummer, s: Platz, b: Form, q: Seltenheit, l: Stufe, a: [[Eigenschaft, Wurf 0 bis 100]], e: Eigenart } */
+(function (AB) {
+  'use strict';
+  const { CMDS, UNITS } = AB, Ge = (AB.Gear = {}), pc = (x) => String(Math.round(x * 10) / 10).replace('.', ',') + ' %';
+  Ge.SLOTS = [
+    { id: 'waffe', name: 'Waffe', icon: 'sword', base: ['Klinge', 'Axt', 'Hammer', 'Speer', 'Zepter'] },
+    { id: 'ruest', name: 'Rüstung', icon: 'shield', base: ['Harnisch', 'Umhang', 'Helm', 'Schild', 'Panzerhandschuh'] },
+    { id: 'talis', name: 'Talisman', icon: 'gem', base: ['Amulett', 'Ring', 'Kompass', 'Laterne', 'Glocke'] },
+  ];
+  Ge.Q = [{ name: 'Gewöhnlich', col: '#a9b9d8' }, { name: 'Selten', col: '#6db8ff' }, { name: 'Episch', col: '#c98bff' }, { name: 'Legendär', col: '#ffc53a' }];
+  Ge.MAXL = 5; Ge.CAP = 60;
+  const hero = (us, p) => us.filter((u) => u.id === CMDS[p.cmd].lead).sort((a, b) => b.star - a.star)[0];
+  const h = (f) => (v) => ({ fx: (S, T, us, p) => { const u = hero(us, p); if (u) f(u, v, S, us, p); } }), team = (f) => (v) => ({ fx: (S, T, us) => us.forEach((u) => f(u, v, S)) });
+  /* s = Plätze, r = Bereich, d = Text ({H} = Kommandant), m = Wirkung */
+  const A = (s, of, r, d, m, int) => ({ s, of, r, d, m, int });
+  Ge.AFF = {
+    wucht: A(0, 'der Wucht', [6, 14], (v) => '{H} verursacht ' + pc(v) + ' mehr Schaden', h((u, v) => (u.amp += v / 100))),
+    hast: A(0, 'der Hast', [6, 14], (v) => '{H} greift ' + pc(v) + ' schneller an', h((u, v) => (u.asP += v / 100))),
+    praez: A(0, 'der Präzision', [6, 14], (v) => '{H} hat ' + pc(v) + ' mehr kritische Trefferchance', h((u, v) => (u.crit += v / 100))),
+    durst: A(0, 'des Durstes', [4, 9], (v) => '{H} hat ' + pc(v) + ' Lebensraub', h((u, v) => (u.vamp += v / 100))),
+    macht: A(0, 'der Macht', [6, 14], (v) => '{H} hat ' + Math.round(v) + ' mehr Fähigkeitsstärke', h((u, v) => (u.ap += Math.round(v)))),
+    front: A(0, 'der Heerführung', [1, 2.6], (v) => 'Dein Team verursacht ' + pc(v) + ' mehr Schaden', team((u, v) => (u.amp += v / 100))),
+    leben: A(1, 'des Bären', [7, 16], (v) => '{H} hat ' + pc(v) + ' mehr Leben', h((u, v, S) => S.addHp(u, u.hpMax * v / 100))),
+    eisen: A(1, 'des Eisens', [7, 16], (v) => '{H} hat ' + Math.round(v) + ' mehr Rüstung', h((u, v) => (u.arm += Math.round(v)))),
+    bann: A(1, 'des Banns', [7, 16], (v) => '{H} hat ' + Math.round(v) + ' mehr Magieresistenz', h((u, v) => (u.mr += Math.round(v)))),
+    halt: A(1, 'des Bollwerks', [2.5, 6], (v) => '{H} erleidet ' + pc(v) + ' weniger Schaden', h((u, v) => (u.dr += v / 100))),
+    heil: A(1, 'der Genesung', [7, 16], (v) => 'Heilung und Schilde von {H} wirken ' + pc(v) + ' stärker', h((u, v) => (u.healAmp += v / 100))),
+    schar: A(1, 'der Schar', [1, 2.6], (v) => 'Dein Team hat ' + pc(v) + ' mehr Leben', team((u, v, S) => S.addHp(u, u.hpMax * v / 100))),
+    gold: A(2, 'des Wohlstands', [1, 3.2], (v) => 'Du beginnst mit ' + v + ' Gold mehr', (v) => ({ start: (K, G, p) => K.gold(p, v) }), 1),
+    lehre: A(2, 'der Lehre', [1, 2.6], (v) => 'Du beginnst mit ' + v + ' Erfahrung', (v) => ({ start: (K, G, p) => K.xp(p, v) }), 1),
+    markt: A(2, 'des Feilschens', [2, 5], (v) => 'Einheiten im Laden sind mit ' + pc(v) + ' Chance um 1 Gold verbilligt', (v) => ({ sale: v / 100 })),
+    quell: A(2, 'der Quelle', [8, 20], (v) => '{H} beginnt mit ' + Math.round(v) + ' Mana mehr', h((u, v) => (u.mana += Math.round(v)))),
+    schild: A(2, 'des Schutzes', [7, 16], (v) => '{H} beginnt mit einem Schild von ' + pc(v) + ' seines Lebens', h((u, v, S) => S.after(0.05, () => S.shieldRaw(u, u.hpMax * v / 100, 10)))),
+    takt: A(2, 'des Takts', [1, 2.6], (v) => 'Dein Team greift ' + pc(v) + ' schneller an', team((u, v) => (u.asP += v / 100))),
+  };
+  Ge.AFF.schild.d = (v) => 'Schild zu Beginn für {H}: ' + pc(v) + ' des Lebens';
+  /* Eigenarten verändern den Spielstil. Nur epische und legendäre Teile haben eine, v = [episch, legendär] */
+  const E = (s, name, v, d, m) => ({ s, name, v, d, m });
+  Ge.OWN = {
+    ernte: E(0, 'der Ernte', [10, 15], (v) => 'Tötet {H} einen Feind, greift {H} bis zum Kampfende ' + v + ' % schneller an, bis zu 5-mal.', h((u, v, S) => { let n = 0; S.on(u, 'kill', () => { if (n++ < 5) u.asP += v / 100; }); })),
+    raserei: E(0, 'der Raserei', [30, 45], (v) => 'Unter halbem Leben greift {H} ' + v + ' % schneller an.', h((u, v, S) => S.low(u, 0.5, () => (u.asP += v / 100)))),
+    knall: E(0, 'des letzten Worts', [28, 40], (v) => 'Fällt {H}, explodiert der Boden: ' + v + ' % des Lebens von {H} als magischer Schaden im Umkreis von 2 Feldern.', h((u, v, S) => S.on(u, 'death', (s, x) => { s.ring(x.cell, 2, '#ff7a3a', 1); s.zone(x, x.cell, 2).forEach((e) => s.dmg(x, e, x.hpMax * v / 100, 'm')); return false; }))),
+    ruhm: E(0, 'des Ruhms', [1.5, 2.2], (v) => 'Jeder Sieg in der Partie gibt {H} ' + pc(v) + ' mehr Schaden, höchstens 12-mal.', h((u, v, S, us, p) => (u.amp += v / 100 * Math.min(12, p.st.wins)))),
+    spalter: E(0, 'des Spalters', [55, 80], (v) => 'Jeder 4. Angriff von {H} trifft auch alle neben dem Ziel für ' + v + ' % Angriffsschaden.', h((u, v, S) => { let n = 0; S.on(u, 'hit', (s, a, t) => { if (++n % 4) return; s.ring(t.cell, 1, '#ffd98a'); s.zone(a, t.cell, 1).forEach((e) => e !== t && s.dmg(a, e, s.ad(a) * v / 100, 'p')); }); })),
+    wall: E(1, 'des Walls', [14, 20], (v) => 'Einheiten direkt neben {H} beginnen mit einem Schild von ' + v + ' % ihres Lebens.', h((u, v, S) => S.after(0.05, () => S.around(u, 1).forEach((e) => S.shieldRaw(e, e.hpMax * v / 100, 10))))),
+    haut: E(1, 'der zweiten Haut', [30, 45], (v) => '{H} kehrt einmal je Kampf mit ' + v + ' % Leben zurück.', h((u, v, S) => { let n = 1; S.on(u, 'death', (s, x) => { if (n-- <= 0) return false; s.revive(x, v / 100, '#ffe9a0'); return true; }); })),
+    frost: E(1, 'der Kälte', [14, 20], (v) => 'Alle Feinde greifen in den ersten 6 Sekunden ' + v + ' % langsamer an.', (v) => ({ fx: (S, T, us, p) => { if (hero(us, p)) S.foes(T).forEach((e) => S.buff(e, { asP: -v / 100 }, 6)); } })),
+    opfer: E(1, 'des Opfers', [16, 24], (v) => 'Fällt {H}, heilt dein Team ' + v + ' % seines Lebens.', h((u, v, S) => S.on(u, 'death', (s, x) => { s.around(x, 99).forEach((e) => s.healRaw(x, e, e.hpMax * v / 100)); return false; }))),
+    garde: E(1, 'der kleinen Garde', [7, 10], (v) => 'Einheiten mit 1 oder 2 Kosten haben ' + v + ' % mehr Leben und Schaden.', (v) => ({ fx: (S, T, us) => us.forEach((u) => { if (u.d.cost <= 2) { S.addHp(u, u.hpMax * v / 100); u.amp += v / 100; } }) })),
+    akt: E(2, 'der Zeitenwende', [3, 5], (v) => 'Zu Beginn jedes Akts erhältst du ' + v + ' Gold.', (v) => ({ act: v })),
+    trotz: E(2, 'des Trotzes', [8, 12], (v) => 'Hast du höchstens 40 Leben, verursacht dein Team ' + v + ' % mehr Schaden.', (v) => ({ fx: (S, T, us, p) => p.hp <= 40 && us.forEach((u) => (u.amp += v / 100)) })),
+    vielfalt: E(2, 'der Vielfalt', [1, 1.5], (v) => 'Je aktiver Synergie hat dein Team ' + pc(v) + ' mehr Leben, höchstens 8-mal.', (v) => ({ fx: (S, T, us) => { const c = S.traits[T], n = Math.min(8, Object.keys(c).filter((t) => AB.traitTier(t, c[t]) >= 0).length); us.forEach((u) => S.addHp(u, u.hpMax * v / 100 * n)); } })),
+    eile: E(2, 'der Eile', [1, 2], (v) => 'Die Fähigkeit deines Kommandanten ist ' + (v === 1 ? 'eine Runde' : v + ' Runden') + ' früher bereit.', (v) => ({ cdr: v })),
+    fund: E(2, 'des Finders', [1, 2], (v) => 'Du beginnst mit ' + (v === 1 ? 'einem zufälligen Bauteil.' : v + ' zufälligen Bauteilen.'), (v) => ({ start: (K, G, p) => K.comps(G, p, v) })),
+  };
+  Ge.BOXCOL = ['#c08a50', '#b9c6d6', '#ffc53a', '#ff6a55'];
+  /* Wer schon vor der Ausrüstung gespielt hat, bekommt Truhen für seine Kronen */
+  Ge.welcome = (M) => { if (!M.games) return {}; let n = 0; Object.values(M.cm || {}).forEach((c) => (n += (c.k == null ? -1 : c.k) + 1)); const box = [[1, 11]]; for (let i = 0; i < Math.min(5, n); i++) box.push([2, 100 + i * 7919 + (M.xp || 0)]); return { box }; };
+  const own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k), int = (x, a, b) => Math.min(b, Math.max(a, Math.floor(+x) || 0));
+  /* Gespeicherte oder fremde Teile prüfen */
+  Ge.clean = (g) => {
+    if (!g || typeof g !== 'object') return null; const s = int(g.s, 0, 2), q = int(g.q, 0, 3), a = [];
+    (Array.isArray(g.a) ? g.a : []).forEach((x) => { if (Array.isArray(x) && own(Ge.AFF, x[0]) && Ge.AFF[x[0]].s === s && a.length < COUNT[q] && !a.some((y) => y[0] === x[0])) a.push([x[0], int(x[1], 0, 100)]); });
+    if (!a.length) return null; const o = { n: int(g.n, 1, 1e9), s, b: int(g.b, 0, 4), q, l: int(g.l, 0, Ge.MAXL), a }; if (q > 1 && own(Ge.OWN, g.e) && Ge.OWN[g.e].s === s) o.e = g.e; if (g.neu) o.neu = 1; return o;
+  };
+  const COUNT = [1, 2, 2, 3];
+  Ge.val = (g, i, l) => { const [id, w] = g.a[i], x = Ge.AFF[id], v = (x.r[0] + (x.r[1] - x.r[0]) * w / 100) * (1 + 0.1 * (l == null ? g.l : l)); return x.int ? Math.floor(v) : Math.round(v * 10) / 10; };
+  Ge.name = (g) => Ge.SLOTS[g.s].base[g.b] + (g.e ? ' ' + Ge.OWN[g.e].name : g.q ? ' ' + Ge.AFF[g.a[0][0]].of : '');
+  Ge.lines = (g, cmd, l) => g.a.map((_, i) => Ge.AFF[g.a[i][0]].d(Ge.val(g, i, l)).replace(/\{H\}/g, UNITS[CMDS[cmd].lead].name));
+  Ge.ownText = (g, cmd) => (g.e ? Ge.OWN[g.e].d(Ge.OWN[g.e].v[g.q - 2]).replace(/\{H\}/g, UNITS[CMDS[cmd].lead].name) : '');
+  /* Wirkung der angelegten Teile, im gleichen Format wie Talente */
+  const cache = new WeakMap();
+  Ge.mods = (L) => { let m = cache.get(L); if (!m) { m = []; L.forEach((g) => { g.a.forEach(([id], i) => m.push([Ge.AFF[id].m(Ge.val(g, i)), 1])); if (g.e) m.push([Ge.OWN[g.e].m(Ge.OWN[g.e].v[g.q - 2]), 1]); }); cache.set(L, m); } return m; };
+
+  /* ───────── Truhen: nur durch Spielen, der Lohn der Partie bestimmt die Art ───────── */
+  Ge.BOX = [
+    { name: 'Holztruhe', from: 12, odds: [76, 22, 2, 0], n: 1, sc: 3 },
+    { name: 'Eisentruhe', from: 45, odds: [46, 42, 11, 1], n: 1, sc: 7 },
+    { name: 'Goldtruhe', from: 95, odds: [15, 52, 28, 5], n: 2, sc: 14 },
+    { name: 'Kronentruhe', from: 170, odds: [0, 42, 44, 14], n: 2, sc: 28 },
+  ];
+  Ge.boxFor = (gain) => { let t = -1; Ge.BOX.forEach((b, i) => { if (gain >= b.from) t = i; }); return t; };
+  Ge.roll = (r, q, n) => {
+    const s = AB.rint(r, 3), L = AB.sample(r, Object.keys(Ge.AFF).filter((k) => Ge.AFF[k].s === s), COUNT[q]), g = { n, s, b: AB.rint(r, 5), q, l: 0, a: L.map((k) => [k, q * 20 + AB.rint(r, q === 3 ? 41 : 51)]) };
+    if (q > 1) g.e = AB.pick(r, Object.keys(Ge.OWN).filter((k) => Ge.OWN[k].s === s)); g.neu = 1; return g;
+  };
+  Ge.SALV = [4, 10, 30, 80]; const COST = [6, 10, 16, 24, 36], CM = [1, 1.5, 2.2, 3];
+  Ge.cost = (g) => (g.l >= Ge.MAXL ? 0 : Math.round(COST[g.l] * CM[g.q]));
+  Ge.salvage = (g) => { let s = Ge.SALV[g.q]; for (let i = 0; i < g.l; i++) s += Math.round(COST[i] * CM[g.q] / 2); return s; };
+  /* Vorrat des Spielers: Teile, angelegte Nummern je Kommandant, Truhen [Art, Startwert], Splitter */
+  Ge.cleanBag = (x) => {
+    x = x && typeof x === 'object' ? x : {}; const o = { v: 1, sc: int(x.sc, 0, 1e6), n: 1, list: [], eq: {}, box: [] }, seen = new Set();
+    (Array.isArray(x.list) ? x.list : []).slice(0, Ge.CAP + 2).forEach((g) => { const c = Ge.clean(g); if (c && !seen.has(c.n)) { seen.add(c.n); o.list.push(c); } });
+    o.n = Math.max(int(x.n, 1, 1e9), ...o.list.map((g) => g.n + 1));
+    Object.keys(CMDS).forEach((c) => { const e = x.eq && Array.isArray(x.eq[c]) ? x.eq[c] : []; const L = [0, 1, 2].map((s) => (o.list.some((g) => g.n === e[s] && g.s === s) ? e[s] : 0)); if (L.some(Boolean)) o.eq[c] = L; });
+    (Array.isArray(x.box) ? x.box : []).slice(0, 200).forEach((b) => { if (Array.isArray(b)) o.box.push([int(b[0], 0, 3), int(b[1], 1, 4294967295)]); });
+    return o;
+  };
+  Ge.worn = (bag, cmd) => (bag.eq[cmd] || []).map((n) => bag.list.find((g) => g.n === n)).filter(Boolean);
+  Ge.open = (bag, i) => {
+    const b = bag.box[i]; if (!b) return null; const B = Ge.BOX[b[0]]; if (bag.list.length + B.n > Ge.CAP) return 'voll';
+    const r = AB.mkRng(b[1]), L = []; bag.box.splice(i, 1); for (let k = 0; k < B.n; k++) { const g = Ge.roll(r, AB.weighted(r, B.odds), bag.n++); L.push(g); bag.list.push(g); }
+    bag.sc += B.sc; return { box: b[0], sc: B.sc, list: L };
+  };
+  /* Mustersatz für Messungen: q = Seltenheit, l = Stufe */
+  Ge.sample = (seed, q, l) => { const r = AB.mkRng(seed), o = [null, null, null]; for (let i = 1; o.includes(null); i++) { const g = Ge.roll(r, q, i); if (!o[g.s]) { g.l = l; o[g.s] = g; } } return o; };
 })(globalThis.AB);
 </script>
 <script>
@@ -1846,7 +1978,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
   /* Talente und Relikt eines Spielers als [Eintrag, Rang] */
   K.mods = (p) => {
     const L = []; if (p.tal) for (const i in p.tal) { const x = AB.TREES[p.cmd][i]; if (x) L.push([x, p.tal[i]]); }
-    if (p.rel && AB.RELIC[p.rel]) L.push([AB.RELIC[p.rel], 1]); return L;
+    if (p.rel && AB.RELIC[p.rel]) L.push([AB.RELIC[p.rel], 1]); if (p.gear) L.push(...AB.Gear.mods(p.gear)); return L;
   };
   /* Summe eines Schalters über Talente, Segen, Kommandant und Partieregeln */
   K.flag = (G, p, k) => {
@@ -2057,7 +2189,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
       G.muts.forEach((m) => { const M = MUTS[m]; if (M.hp) p.hp = M.hp; if (M.start) M.start(K, G, p); });
       if (CMDS[p.cmd].start) CMDS[p.cmd].start(K, G, p);
       if (i === 0) {
-        if (o.tal) p.tal = AB.talClean(p.cmd, o.tal); if (AB.RELIC[o.rel]) p.rel = o.rel;
+        if (o.tal) p.tal = AB.talClean(p.cmd, o.tal); if (AB.RELIC[o.rel]) p.rel = o.rel; if (o.gear) { const L = o.gear.map(AB.Gear.clean).filter(Boolean); L.forEach((g) => delete g.neu); if (L.length) p.gear = L; }
         K.mods(p).forEach(([x, r]) => x.start && x.start(K, G, p, r));
         AB.ASC.slice(0, G.asc).forEach((a) => { if (a.hp) p.hp = Math.min(p.hp, a.hp); });
       } else AB.ASC.slice(0, G.asc).forEach((a) => a.item && K.item(p, AB.pick(G.rng, AB.CRAFTED)));
@@ -4357,6 +4489,91 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
 })(globalThis.AB);
 </script>
 <script>
+/* Ausrüstung: gezeichnete Teile und Truhen, Fenster zum Anlegen, Aufwerten, Zerlegen und Öffnen */
+(function (AB) {
+  'use strict';
+  const Ge = AB.Gear, A = AB.Art, X = A.kit, { P, C, L, Q2, glow, at, blade, two, starP, INK } = X, { CMDS } = AB, icon = A.icon;
+  const steel = '#dfe8ee', wood = '#7a4f2c', leather = '#8a5630', trim = ['#8f9aa6', '#7fc4ff', '#c98bff', '#ffc53a'], main = ['#a8b0b8', '#3f6fb8', '#6a3aa8', '#c23a2a'];
+
+  /* ───────── Zeichnungen, Farben nach Seltenheit; ab episch kommt Zier dazu ───────── */
+  const D = [[
+    (m, t, q) => at(0, 6, 1, () => { const w = 9 + q; P([[-w, 8], [-w * 1.1, -26], [0, -44 - q * 2], [w * 1.1, -26], [w, 8]], steel); P([[0, 6], [0, -40], [w * 0.9, -25], [w * 0.8, 6]], '#a9b8c6', 0); if (q > 1) two((s) => P([[s * w, -8], [s * (w + 12), -20], [s * w, -22]], t)); P([[-w - 13, 6], [0, 2, w + 13, 6], [w + 9, 15], [0, 11, -w - 9, 15]], t); L(0, 14, 0, 30, m, 7); C(0, 34, 6, t); if (q) { C(0, 9, 4.5, m, 1.2); glow(0, 9, 18, t, 1); } }, 0.6),
+    (m, t, q) => at(0, 4, 1, () => { L(0, 42, 0, -34, wood, 7); P([[4, -32], [22, -44], [42, -24], [38, 2], [24, 10], [18, -8], [4, -12]], steel); P([[30, -34], [42, -24], [38, 2], [32, -4], [34, -20]], '#fff', 0); if (q > 1) P([[-4, -32], [-20, -40], [-36, -20], [-24, -4], [-18, -14], [-4, -12]], steel); else P([[-4, -28], [-18, -22], [-4, -16]], t); P([[-8, -36], [8, -36], [8, -8], [-8, -8]], t); L(0, 16, 0, 26, m, 9); if (q) { C(0, -22, 5, m, 1.3); glow(0, -22, 24, t, 1); } }, 0.4),
+    (m, t, q) => at(0, 4, 1, () => { L(0, 42, 0, -8, wood, 8); P([[-32, -38], [32, -38], [38, -30], [38, -10], [32, -2], [-32, -2], [-38, -10], [-38, -30]], m); two((s) => P([[s * 22, -40], [s * 33, -40], [s * 40, -31], [s * 40, -9], [s * 33, 0], [s * 22, 0]], steel)); P([[-9, -41], [9, -41], [9, 1], [-9, 1]], t); if (q > 1) two((s) => P([[s * 40, -28], [s * 50, -20], [s * 40, -12]], t)); if (q) { starP(0, -20, 8, '#fff2d6', 4, 0.4); glow(0, -20, 30, t, 1); } }, 0.3),
+    (m, t, q) => at(0, 0, 1, () => { L(0, 46, 0, -14, wood, 6); P([[-11, -12], [-13, -24], [0, -50], [13, -24], [11, -12], [0, -4]], steel); P([[0, -6], [0, -48], [12, -24], [10, -12]], '#a9b8c6', 0); if (q > 1) two((s) => Q2(s * 6, -8, s * 24, -10, s * 22, -28, t, 5)); P([[-8, -8], [8, -8], [6, 4], [-6, 4]], t); Q2(5, 2, 20, 12, 14, 26, m, 5); Q2(5, 2, 12, 16, 4, 28, m, 4); if (q) glow(0, -26, 28, t, 1); }, 0.62),
+    (m, t, q) => at(0, 4, 1, () => { L(0, 42, 0, -8, m, 7); C(0, 42, 5, t); two((s) => Q2(0, -4, s * 26, -8, s * 14, -34, t, 6)); C(0, -24, 13, trim[q]); C(-4, -29, 4, '#fff', 0); C(0, -6, 6, t); if (q > 1) [-0.8, 0, 0.8].forEach((a) => at(0, -24, 1, () => blade(a, 24, 5, t, 14))); glow(0, -24, 36, t, 1); }, 0.45),
+  ], [
+    (m, t, q) => { P([[-18, -36], [-34, -28], [-38, -8], [-26, -4], [-24, 34], [0, 40, 24, 34], [26, -4], [38, -8], [34, -28], [18, -36], [0, -22, -18, -36]], m); two((s) => P([[s * 17, -37], [s * 36, -34, s * 42, -8], [s * 26, -6], [s * 20, -22]], t)); P([[-15, -20], [0, -12, 15, -20], [12, 6], [0, 14, -12, 6]], steel); L(-22, 22, 22, 22, t, 6); if (q > 1) two((s) => at(s * 34, -24, 1, () => blade(s * 0.8, 20, 6, t, 0))); if (q) { C(0, -4, 6, t, 1.3); glow(0, -4, 26, t, 1); } },
+    (m, t, q) => { P([[-14, -34], [-40, 20, -34, 40], [-18, 32, 0, 40], [18, 32, 34, 40], [40, 20, 14, -34]], m); P([[-9, -28], [-12, 16, -9, 36], [0, 32, 9, 36], [12, 16, 9, -28]], '#1b2448', 0); two((s) => L(s * 25, 8, s * 28, 34, t, 2.5)); P([[-20, -34], [0, -48, 20, -34], [17, -21], [0, -30, -17, -21]], q > 1 ? '#fff2d6' : steel); C(0, -26, 6, t); if (q) glow(0, -26, 24, t, 1); if (q > 2) two((s) => starP(s * 23, 0, 5, t, 4, 0.4)); },
+    (m, t, q) => { P([[-28, 34], [-34, -30, 0, -34], [34, -30, 28, 34], [10, 40], [7, 6], [-7, 6], [-10, 40]], m); P([[-23, -4], [-4, 2], [-6, 9], [-23, 6]], '#0b0f22', 1); P([[23, -4], [4, 2], [6, 9], [23, 6]], '#0b0f22', 1); P([[-5, -34], [0, -44, 5, -34], [5, 4], [-5, 4]], t); if (q > 1) two((s) => P([[s * 24, -22], [s * 46, -28, s * 42, -48], [s * 28, -40, s * 14, -31]], '#fff2d6')); else if (q) P([[-4, -34], [-20, -50, 20, -46], [6, -40, 4, -34]], '#e0362a'); if (q) two((s) => glow(s * 13, 4, 12, t, 1)); },
+    (m, t, q) => { P([[-32, -32], [0, -42, 32, -32], [32, 14, 0, 42], [-32, 14, -32, -32]], t); P([[-24, -25], [0, -33, 24, -25], [24, 10, 0, 32], [-24, 10, -24, -25]], m, 1.6); if (q > 1) { starP(0, -4, 17, '#fff2d6', 6, 0.42); C(0, -4, 5, t, 1); } else { L(0, -28, 0, 28, t, 5); L(-22, -6, 22, -6, t, 5); } if (q) glow(0, -4, 34, t, 1); },
+    (m, t, q) => { P([[-17, 42], [-22, 14], [18, 14], [15, 42]], t); P([[-19, 18], [-24, -4], [-20, -10], [-15, -6], [-16, -26], [-9, -30], [-5, -26], [-4, -34], [4, -36], [7, -30], [9, -32], [16, -30], [16, -22], [20, -22], [24, -16], [23, 4], [16, 19]], m); [-5, 7, 15].forEach((x) => L(x, -25, x, -6, INK, 1.4)); P([[-20, -4], [-36, -14], [-40, -6], [-30, 6], [-20, 12]], m); if (q > 1) [-10, 1, 12].forEach((x) => at(x, -8, 1, () => blade(0, 13, 5, steel, 0))); if (q) { C(1, 5, 6, t, 1.3); glow(1, 5, 24, t, 1); } },
+  ], [
+    (m, t, q) => { Q2(-26, -40, -20, -4, 0, -2, t, 4); Q2(26, -40, 20, -4, 0, -2, t, 4); C(0, 16, 21, t); P([[0, -1], [14, 13], [0, 33], [-14, 13]], m); P([[0, -1], [0, 14], [-14, 13]], '#fff8ea', 0); if (q > 1) [0, 1.571, 3.142, 4.712].forEach((a) => at(0, 16, 1, () => blade(a + 0.785, 30, 6, t, 20))); if (q) glow(0, 16, 34, t, 1); },
+    (m, t, q) => { C(0, 12, 26, t); C(0, 12, 16, '#0f1a36', 2); P([[-15, -22], [-8, -34], [8, -34], [15, -22], [0, -6]], m); P([[-15, -22], [-8, -34], [0, -34], [-3, -22]], '#fff8ea', 0); if (q > 1) two((s) => P([[s * 13, -16], [s * 28, -20], [s * 18, -4]], t)); if (q) glow(0, -22, 28, t, 1); },
+    (m, t, q) => { P([[-7, -40], [7, -40], [7, -28], [-7, -28]], t); C(0, 6, 34, t); C(0, 6, 26, '#fff2d6', 1.6); at(0, 6, 1, () => { P([[-6, 0], [0, -22], [6, 0]], '#e0362a', 1.2); P([[-6, 0], [0, 22], [6, 0]], '#22386a', 1.2); C(0, 0, 3.5, m, 1); }, 0.6); if (q > 1) [0, 1.571, 3.142, 4.712].forEach((a) => at(0, 6, 1, () => blade(a, 42, 6, t, 33))); if (q) glow(0, 6, 36, t, 1); },
+    (m, t, q) => { Q2(-14, -26, 0, -52, 14, -26, t, 4); P([[-20, -18], [0, -34], [20, -18]], m); P([[-17, -18], [17, -18], [20, 28], [-20, 28]], '#2a2038'); P([[-12, -13], [12, -13], [14, 23], [-14, 23]], '#ffd87a', 1); at(0, 14, 1, () => { blade(0, 22, 7, '#ff7a1e', 0, 0); blade(0, 12, 4, '#fff2d6', 0, 0); }); P([[-24, 28], [24, 28], [20, 38], [-20, 38]], m); L(0, -13, 0, 23, t, 2); if (q > 1) two((s) => P([[s * 20, 0], [s * 34, -12], [s * 21, 14]], t)); glow(0, 6, 40, q ? t : '#ffb04a', 1); },
+    (m, t, q) => { C(0, -36, 7, t); C(0, 30, 8, INK); P([[-9, -32], [9, -32], [22, -14, 22, 12], [32, 26], [-32, 26], [-22, 12], [-22, -14, -9, -32]], t); P([[-20, 4], [20, 4], [22, 14], [-22, 14]], m); P([[-9, -29], [-16, -10, -15, 2], [-10, 2], [-10, -14, -4, -29]], '#fff8ea', 0); if (q > 1) two((s) => Q2(s * 34, -20, s * 48, 0, s * 38, 22, t, 4)); if (q) glow(0, 0, 38, t, 1); },
+  ]];
+  const cache = {};
+  const url = (key, w, f, col, Q) => cache[key + Q] || (cache[key + Q] = A.studio(w, w, Q, w / 2, w / 2, f, col).toDataURL());
+  const pic = (g, s) => '<img class="gp" src="' + url('g' + g.s + g.b + g.q, 108, () => D[g.s][g.b](main[g.q], trim[g.q], g.q), Ge.Q[g.q].col, s > 60 ? 3 : 1.5) + '" alt="" draggable="false" style="width:' + s + 'px;height:' + s + 'px">';
+  const BW = [['#8a5a30', '#5b6672', '#c9a070'], ['#6f7f92', '#3d4a5c', '#c4d2e0'], ['#d89a2a', '#8a4a1a', '#ffe08a'], ['#b8302a', '#d89a2a', '#ffd65a']];
+  const box = (t, open, s) => '<img class="gp" src="' + url('b' + t + (open ? 'o' : ''), 128, () => {
+    const [m, r, h] = BW[t]; at(0, 8, 1, () => {
+      if (open) { P([[-44, -20], [-40, -50], [0, -60, 40, -50], [44, -20]], r); P([[-37, -22], [-34, -44], [0, -52, 34, -44], [37, -22]], '#1a1024', 1); glow(0, -16, 60, h, 1); [-20, 2, 22].forEach((x, i) => at(x, -22, 1, () => blade((i - 1) * 0.35, 24, 8, i === 1 ? '#fff2d6' : h, -4))); }
+      else { P([[-46, -10], [-46, -36], [0, -52, 46, -36], [46, -10]], m); two((q) => P([[q * 26, -13], [q * 26, -43], [q * 36, -40], [q * 36, -13]], r)); P([[-46, -28], [0, -44, 46, -28], [46, -34], [0, -51, -46, -34]], h, 0); }
+      P([[-46, -10], [46, -10], [42, 34], [-42, 34]], m); two((q) => P([[q * 26, -10], [q * 36, -10], [q * 34, 34], [q * 25, 34]], r)); P([[-48, -14], [48, -14], [48, -4], [-48, -4]], r); L(-40, 16, 40, 16, 'rgba(0,0,0,.35)', 2);
+      P([[-10, -16], [10, -16], [10, 6], [0, 13], [-10, 6]], h); if (!open) { C(0, -6, 3.6, INK, 0); L(0, -5, 0, 4, INK, 3); } if (t > 1) two((q) => C(q * 30, 24, 3.4, h, 1)); if (t === 3 && !open) P([[-16, -50], [-20, -66], [-8, -58], [0, -70], [8, -58], [20, -66], [16, -50]], '#ffd65a');
+    });
+  }, BW[t][2], s > 90 ? 2 : 1) + '" alt="" draggable="false" style="width:' + s + 'px;height:' + s + 'px">';
+
+  /* ───────── Fenster ───────── */
+  AB.GearUI = (c, base) => {
+    const { M, setup, modal, Au } = c, H = {}, B = () => M.gear; let sel = 0, filt = -1, sure = '';
+    const q = (g) => 'style="--q:' + Ge.Q[g.q].col + '"', worn = (cmd, g) => (B().eq[cmd] || []).includes(g.n), wearers = (g) => Object.keys(CMDS).filter((x) => worn(x, g)), up = (g) => '<i class="gl">' + (g.l ? '+' + g.l : '') + '</i>';
+    const lines = (g, cmd) => '<ul class="gli">' + Ge.lines(g, cmd).map((x) => '<li>' + x + '</li>').join('') + '</ul>' + (g.e ? '<p class="gown">' + Ge.ownText(g, cmd) + '</p>' : '');
+    H.gearBtn = () => { const n = B().box.length, w = Ge.worn(B(), setup.cmd).length; return '<button class="btn mt gearb' + (n ? ' hot' : '') + '" data-h="gear">' + icon('chest', 'currentColor', 16) + (n ? (n === 1 ? 'Truhe' : 'Truhen') + '<b>' + n + '</b>' : 'Ausrüstung ' + w + '/3') + '</button>'; };
+    H.gear = (cmd) => {
+      cmd = CMDS[cmd] ? cmd : setup.cmd; const b = B(), C0 = CMDS[cmd], lvl = AB.accLevel(M.xp).l, eq = b.eq[cmd] || [0, 0, 0], find = (n) => b.list.find((g) => g.n === n);
+      const L = b.list.filter((g) => filt < 0 || g.s === filt).sort((x, y) => y.q - x.q || y.l - x.l || x.s - y.s || y.n - x.n); if (!find(sel)) sel = (find(eq.find(Boolean)) || L[0] || { n: 0 }).n; const g = find(sel);
+      const tabs = Object.values(CMDS).map((x) => '<button class="ct' + (x.id === cmd ? ' on' : '') + '" data-c="' + x.id + '" style="--c:' + x.col + '" title="' + x.name + '" ' + (x.lvl > lvl ? 'disabled' : '') + '>' + icon(x.icon, '#fff', 21) + '</button>').join('');
+      const slots = Ge.SLOTS.map((s, i) => { const x = find(eq[i]); return '<button class="gs' + (x ? '' : ' leer') + (x && x.n === sel ? ' on' : '') + '" data-s="' + i + '" ' + (x ? q(x) : '') + '>' + (x ? pic(x, 54) : icon(s.icon, 'currentColor', 30)) + '<span><b>' + (x ? Ge.name(x) : s.name) + '</b><small>' + (x ? Ge.Q[x.q].name + (x.l ? ', Stufe ' + x.l : '') : 'Noch leer') + '</small></span></button>'; }).join('');
+      const boxes = Ge.BOX.map((x, t) => { const n = b.box.filter((y) => y[0] === t).length; return n ? '<button class="gb" data-b="' + t + '">' + box(t, 0, 58) + '<span><b>' + x.name + '</b><small>' + (n > 1 ? n + ' Stück, ' : '') + 'öffnen</small></span></button>' : ''; }).join('');
+      const cost = g ? Ge.cost(g) : 0, wr = g ? wearers(g) : [];
+      const det = g ? '<div class="gd" ' + q(g) + '><div class="gh">' + pic(g, 92) + '<div><h3>' + Ge.name(g) + '</h3><small>' + Ge.Q[g.q].name + ', ' + Ge.SLOTS[g.s].name + ', Stufe ' + g.l + ' von ' + Ge.MAXL + '</small></div></div>' + lines(g, cmd)
+        + '<div class="ga"><button class="btn pri" data-wear>' + (worn(cmd, g) ? 'Ablegen' : 'Anlegen') + '</button>' + (cost ? '<button class="btn" data-up ' + (b.sc < cost ? 'disabled' : '') + '>Aufwerten für ' + cost + '</button>' : '<button class="btn" disabled>Voll aufgewertet</button>') + '<button class="btn bad" data-salv>' + (sure === 's' + g.n ? 'Wirklich zerlegen?' : 'Zerlegen, bringt ' + Ge.salvage(g)) + '</button></div><p class="gw">' + (cost ? 'Aufwerten erhöht alle Werte um ein Zehntel, Eigenarten bleiben gleich.' : '') + (wr.length ? ' Angelegt bei ' + wr.map((x) => CMDS[x].name).join(', ') + '.' : '') + '</p></div>' : '<div class="gd"><p class="gw">Jede gespielte Partie bringt eine Truhe. Höhere Grade, harte Sonderregeln und gute Plätze bringen bessere Truhen.</p></div>';
+      const junk = b.list.filter((x) => x.q === 0 && !wearers(x).length && !x.l), jv = junk.reduce((s, x) => s + Ge.salvage(x), 0);
+      const old = document.querySelector('.gear .gi'), y = old ? old.scrollTop : 0;
+      modal('<div class="win gear" style="--c:' + C0.col + '"><header><h2>Ausrüstung</h2><div class="cts">' + tabs + '</div><span class="gsc" title="Splitter zum Aufwerten">' + icon('gem', '#7fd6ff', 18) + b.sc + ' Splitter</span><button class="btn" data-close>Schließen <kbd>Esc</kbd></button></header><div class="bd"><div class="gwho"><canvas data-p="' + C0.lead + ':230:176:2:1"></canvas><h2>' + C0.name + '</h2>' + slots + '</div><div class="gm">' + (boxes ? '<div class="gbs">' + boxes + '</div>' : '') + '<div class="gf"><div class="pills">' + ['Alle', ...Ge.SLOTS.map((s) => s.name)].map((n, i) => '<button data-f="' + (i - 1) + '" class="' + (filt === i - 1 ? 'on' : '') + '">' + n + '</button>').join('') + '</div><small>' + b.list.length + ' von ' + Ge.CAP + '</small></div><div class="gi">' + (L.map((x) => '<button class="gt' + (x.n === sel ? ' on' : '') + (worn(cmd, x) ? ' eq' : '') + '" data-g="' + x.n + '" ' + q(x) + ' aria-label="' + Ge.name(x) + '">' + pic(x, 56) + up(x) + (x.neu ? '<u>neu</u>' : '') + '</button>').join('') || '<p class="gw">Hier liegt noch nichts.</p>') + '</div>' + (junk.length > 1 ? '<button class="btn gj" data-junk>' + (sure === 'j' ? 'Wirklich ' + junk.length + ' Teile zerlegen?' : junk.length + ' gewöhnliche Teile zerlegen, bringt ' + jv) + '</button>' : '') + '</div>' + det + '</div></div>', { id: 'gear', click: (e) => {
+        const d = e.dataset, go = (s) => { if (s) Au.play(s); H.gear(cmd); }, was = sure; sure = '';
+        if (d.c) { sel = 0; return H.gear(d.c); } if (d.b) return H.openBox(b.box.findIndex((x) => x[0] === +d.b), cmd);
+        if (d.f) { filt = +d.f; return go('click'); } if (d.s) { const x = find(eq[+d.s]); filt = +d.s; if (x) sel = x.n; else sel = (b.list.filter((z) => z.s === filt).sort((m, n) => n.q - m.q)[0] || { n: sel }).n; return go('click'); }
+        if (d.g) { sel = +d.g; const x = find(sel); if (x.neu) { delete x.neu; c.save(); } return go('click'); }
+        if (d.wear != null) { const n = eq.slice(); n[g.s] = n[g.s] === g.n ? 0 : g.n; if (n.some(Boolean)) b.eq[cmd] = n; else delete b.eq[cmd]; delete g.neu; c.save(); return go(n[g.s] ? 'forge' : 'drop'); }
+        if (d.up != null) { if (!cost || b.sc < cost) return; b.sc -= cost; g.l++; c.save(); go('forge'); const x = document.querySelector('.gd .gh'); if (x) x.classList.add('blitz'); return; }
+        const kill = (Z) => { Z.forEach((x) => { b.sc += Ge.salvage(x); b.list.splice(b.list.indexOf(x), 1); Object.keys(b.eq).forEach((k) => { b.eq[k] = b.eq[k].map((n) => (n === x.n ? 0 : n)); if (!b.eq[k].some(Boolean)) delete b.eq[k]; }); }); c.save(); go('sell'); };
+        if (d.salv != null) { if (was !== 's' + g.n) { sure = 's' + g.n; return go('click'); } return kill([g]); }
+        if (d.junk != null) { if (was !== 'j') { sure = 'j'; return go('click'); } return kill(junk); }
+      } });
+      const n = document.querySelector('.gear .gi'); if (n) n.scrollTop = y;
+    };
+    /* Truhe öffnen: Inhalt steht mit dem Erhalt fest und ist gesichert, bevor sie aufspringt */
+    H.openBox = (i, cmd) => {
+      cmd = CMDS[cmd] ? cmd : setup.cmd; const b = B(), R = Ge.open(b, i); if (!R) return H.gear(cmd); if (R === 'voll') { Au.play('no'); c.toast('Dein Lager ist voll. Zerlege zuerst ein paar Teile.'); return H.gear(cmd); }
+      c.save(); const best = Math.max(...R.list.map((g) => g.q)), more = b.box.length; sel = R.list.slice().sort((x, y) => y.q - x.q)[0].n; filt = -1;
+      const cards = R.list.map((g, k) => { const old = Ge.worn(b, cmd).find((x) => x.s === g.s); return '<div class="gc" style="--q:' + Ge.Q[g.q].col + ';animation-delay:' + (0.75 + k * 0.28) + 's">' + pic(g, 96) + '<small>' + Ge.Q[g.q].name + ', ' + Ge.SLOTS[g.s].name + '</small><h3>' + Ge.name(g) + '</h3>' + lines(g, cmd) + '<button class="btn" data-w="' + g.n + '">' + (old ? 'Statt ' + Ge.name(old) + ' anlegen' : 'Anlegen für ' + CMDS[cmd].name) + '</button></div>'; }).join('');
+      modal('<div class="win gopen" style="--q:' + Ge.Q[best].col + '"><header><h2>' + Ge.BOX[R.box].name + '</h2><span class="gsc">+' + R.sc + ' Splitter</span></header><div class="bd"><div class="gx"><span class="zu1">' + box(R.box, 0, 190) + '</span><span class="auf1">' + box(R.box, 1, 190) + '</span></div><div class="gcs">' + cards + '</div><div class="choices">' + (more ? '<button class="btn pri" data-next>Nächste Truhe (' + more + ')</button>' : '') + '<button class="btn' + (more ? '' : ' pri') + '" data-gear>Zur Ausrüstung</button><button class="btn" data-close>Fertig</button></div></div></div>', { id: 'gopen', click: (e) => {
+        const d = e.dataset; if (d.next != null) return H.openBox(b.box.length - 1, cmd); if (d.gear != null) return H.gear(cmd);
+        if (d.w) { const g = b.list.find((x) => x.n === +d.w), n = (b.eq[cmd] || [0, 0, 0]).slice(); n[g.s] = g.n; b.eq[cmd] = n; delete g.neu; c.save(); Au.play('forge'); e.textContent = 'Angelegt'; e.disabled = true; }
+      } });
+      Au.play('pick'); setTimeout(() => Au.play(best > 1 ? 'star3' : 'magic'), 620);
+    };
+    H.gearPic = pic; H.boxPic = box; return H;
+  };
+})(globalThis.AB);
+</script>
+<script>
 /* Fenster für den dauerhaften Fortschritt: Talentbaum, Kronen und Relikte, Sonderregeln, Lohn */
 (function (AB) {
   'use strict';
@@ -4367,7 +4584,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
 
   AB.Halle = (c) => {
     const { M, setup, modal, win, Au } = c, H = {};
-    M.cm = M.cm || {}; M.rel = M.rel || {}; M.seal = M.seal || {}; M.asc = M.asc || 0; M.paid = M.paid || [];
+    M.cm = M.cm || {}; M.rel = M.rel || {}; M.seal = M.seal || {}; M.asc = M.asc || 0; M.paid = M.paid || []; M.gear = AB.Gear.cleanBag(M.gear || AB.Gear.welcome(M));
     /* Gespeicherte Werte prüfen; ältere Siege aus der Chronik zählen nachträglich */
     if (!M.v2) { M.v2 = 1; M.hist.forEach((h) => { if (h.place === 1 && CMDS[h.cmd]) { const m = (M.cm[h.cmd] = M.cm[h.cmd] || { xp: 0, k: -1, t: {} }); m.k = Math.max(m.k, h.diff); } }); }
     H.cm = (id) => { const m = (M.cm[id] = M.cm[id] || { xp: 0, k: -1, t: {} }); m.t = AB.talClean(id, m.t); return m; };
@@ -4423,13 +4640,14 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
     /* ── Bereich im Hauptmenü ── */
     H.menu = () => {
       const R = AB.RELIC[setup.rel], f = H.free(setup.cmd), x = pay();
-      return { tal: '<button class="btn mt' + (H.can(setup.cmd) ? ' hot' : '') + '" data-h="talents">' + icon('star', 'currentColor', 16) + 'Talente' + (f ? '<b>' + f + '</b>' : '') + '</button><button class="btn mt" data-h="hall">' + icon(R && M.rel[setup.rel] ? R.icon : 'crown', R ? R.col : 'currentColor', 16) + (R && M.rel[setup.rel] ? R.name : 'Kein Relikt') + '</button>',
+      return { tal: '<button class="btn mt' + (H.can(setup.cmd) ? ' hot' : '') + '" data-h="talents">' + icon('star', 'currentColor', 16) + 'Talente' + (f ? '<b>' + f + '</b>' : '') + '</button><button class="btn mt" data-h="hall">' + icon(R && M.rel[setup.rel] ? R.icon : 'crown', R ? R.col : 'currentColor', 16) + (R && M.rel[setup.rel] ? R.name : 'Kein Relikt') + '</button>' + H.gearBtn(),
         rules: '<button class="btn mt wide2" data-h="rules">' + (setup.muts.length ? setup.muts.map((m) => icon(MUTS[m].icon, 'currentColor', 16) + MUTS[m].name).join(' ') : 'Ohne Sonderregeln') + '<span>' + (setup.muts.length ? '+' + pc(x.muts) : 'auswählen') + '</span></button>',
         asc: setup.diff === 4 && M.asc ? '<div class="asc"><button data-as="-1" aria-label="Kronenlast senken">−</button><b>Kronenlast ' + H.asc() + '</b><button data-as="1" aria-label="Kronenlast erhöhen">+</button><small>' + (H.asc() ? AB.ASC[H.asc() - 1].d + (H.asc() > 1 ? ' Dazu alle vorigen Stufen.' : '') : 'Frei bis Stufe ' + M.asc) + '</small></div>' : '',
         pay: '<div class="pay"><span>Lohn je Partie</span><b>×' + AB.mulTotal(x).toFixed(2).replace('.', ',') + '</b></div>', crown: H.cm(setup.cmd).k };
     };
     H.click = (d) => { if (d.h) { H[d.h](); return 1; } if (d.as) { setup.asc = Math.max(0, Math.min(M.asc, H.asc() + +d.as)); return 0; } return 0; };
-    H.opts = (cmd) => ({ tal: H.cm(cmd).t, rel: M.rel[setup.rel] ? setup.rel : null });
+    H.opts = (cmd) => ({ tal: H.cm(cmd).t, rel: M.rel[setup.rel] ? setup.rel : null, gear: AB.Gear.worn(M.gear, cmd) });
+    Object.assign(H, AB.GearUI(c, H));
 
     /* ── Abrechnung: verändert M und liefert, was neu ist ── */
     H.settle = (G, p, place, base) => {
@@ -4437,6 +4655,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
       out.gain = out.again ? 0 : Math.round(base * AB.mulTotal(x) * (G.daily ? 1.5 : 1)); if (out.again) return out;
       M.paid.push(G.seed); M.paid = M.paid.slice(-80); m.xp += out.gain; const l1 = AB.master(m.xp).l; out.x = x;
       if (l1 > l0) out.neu.push(['star', CMDS[p.cmd].col, (l1 - l0 === 1 ? 'Ein neuer Talentpunkt' : l1 - l0 + ' neue Talentpunkte') + ' für ' + CMDS[p.cmd].name]);
+      { const t = AB.Gear.boxFor(out.gain); if (t >= 0) { M.gear.box.push([t, Math.floor(Math.random() * 4e9) + 1]); out.box = t; out.neu.push(['chest', AB.Gear.BOXCOL[t], AB.Gear.BOX[t].name + ' mit Ausrüstung']); } }
       if (place === 1) {
         if (G.diff > m.k) { m.k = G.diff; out.neu.push(['crown', CROWN[G.diff], 'Krone „' + DIFFS[G.diff].name + '“ für ' + CMDS[p.cmd].name]); }
         if (G.diff >= 1) G.muts.forEach((u) => { if (!M.seal[u]) { M.seal[u] = Date.now(); out.neu.push([MUTS[u].icon, '#ffc53a', 'Regelsiegel „' + MUTS[u].name + '“']); } });
@@ -4584,7 +4803,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
       return h;
     },
     aug: (a) => '<h3>' + icon(AUGS[a].icon, 'currentColor', 18) + AUGS[a].name + '</h3><span class="d">' + ['', 'Silber', 'Gold', 'Prisma'][AUGS[a].tier] + '-Segen</span><p>' + AUGS[a].desc + '</p>',
-    cmd: (c) => '<h3>' + CMDS[c].name + '</h3><span class="d">' + CMDS[c].title + '</span><p><b>Dauerhaft:</b> ' + CMDS[c].pas + '</p><p><b>' + CMDS[c].act + ':</b> ' + CMDS[c].desc + ' <span class="d">Abklingzeit ' + CMDS[c].cd + ' Runden.</span></p>' + (G && me && me.cmd === c && K.mods(me).length ? '<p><b>Talente und Relikt:</b> ' + K.mods(me).map(([x, r]) => x.name + (r > 1 ? ' ' + r : '')).join(', ') + '</p>' : ''),
+    cmd: (c) => '<h3>' + CMDS[c].name + '</h3><span class="d">' + CMDS[c].title + '</span><p><b>Dauerhaft:</b> ' + CMDS[c].pas + '</p><p><b>' + CMDS[c].act + ':</b> ' + CMDS[c].desc + ' <span class="d">Abklingzeit ' + CMDS[c].cd + ' Runden.</span></p>' + (G && me && me.cmd === c && K.mods(me).some(([x]) => x.name) ? '<p><b>Talente und Relikt:</b> ' + K.mods(me).filter(([x]) => x.name).map(([x, r]) => x.name + (r > 1 ? ' ' + r : '')).join(', ') + '</p>' : '') + (G && me && me.cmd === c && me.gear ? '<p><b>Ausrüstung:</b> ' + me.gear.map((g) => '<span style="color:' + AB.Gear.Q[g.q].col + '">' + AB.Gear.name(g) + '</span>').join(', ') + '</p>' : ''),
     player: (i) => { const p = G.players[i]; return '<h3>' + p.name + '</h3><span class="d">' + CMDS[p.cmd].name + ', ' + CMDS[p.cmd].title + '</span><p>' + (K.topTraits(p).filter((t) => AB.traitTier(t, AB.countTraits(K.board(p), p.bonus)[t] || 0) >= 0).slice(0, 5).map((t) => icon(TRAITS[t].icon, TRAITS[t].col, 14) + ' ' + TRAITS[t].name).join('<br>') || 'Noch keine Synergien') + '</p><p class="d">' + p.gold + ' Gold. ' + (p.augs.length ? 'Segen: ' + p.augs.map((a) => AUGS[a].name).join(', ') + '. ' : '') + (p.i ? 'Klicken, um das Feld zu sehen.' : '') + '</p>'; },
     round: (i) => { const q = K.round(+i); return '<h3>Runde ' + K.label(+i) + '</h3><p>' + (q.type === 'pve' ? 'Wildnis: ' + AB.PVE[q.key].name + '. Siege bringen Beute.' : 'Kampf gegen einen Mitspieler.') + (q.aug ? ' Davor wählst du einen Segen.' : q.ev ? ' Davor wartet ein Schicksalsereignis.' : '') + '</p>'; },
     odds: () => '<h3>Ladenchancen auf Stufe ' + me.lvl + '</h3>' + K.ODDS[me.lvl].map((x, i) => '<div class="tier on"><i style="color:' + AB.COST_COL[i + 1] + '">' + (i + 1) + '</i><span>' + x + ' % für Einheiten mit ' + (i + 1) + ' Kosten</span></div>').join('') + '<p class="d">Einheiten kommen aus einem gemeinsamen Vorrat. Was andere sammeln, fehlt dir.</p>',
@@ -4848,8 +5067,8 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
     const l1 = AB.accLevel(M.xp).l, un = []; for (let l = l0 + 1; l <= l1; l++) { Object.values(CMDS).forEach((c) => c.lvl === l && un.push('Kommandant ' + c.name)); AB.ARENAS.forEach((a) => a.lvl === l && un.push('Arena „' + a.name + '“')); }
     const top = Object.entries(p.st.dmg).sort((a, b) => b[1] - a[1]).slice(0, 5), mx = top.length ? top[0][1] : 1; Au.play(place <= 4 ? 'star3' : 'lose');
     G.phase = 'over'; render();
-    modal('<div class="win"><div class="bd over"><p class="pl1">' + place + '. Platz</p><h2 style="margin:8px 0 14px">' + (place === 1 ? 'Die Krone gehört dir.' : place <= 4 ? 'Stark gekämpft, obere Hälfte.' : 'Die Splitter warten auf den nächsten Versuch.') + '</h2><p style="color:var(--dim)">Runde ' + K.label(G.r) + ', ' + p.st.wins + (p.st.wins === 1 ? ' Sieg, ' : ' Siege, ') + p.st.losses + (p.st.losses === 1 ? ' Niederlage, ' : ' Niederlagen, ') + p.st.rolls + ' neue Läden, ' + p.st.crafted + ' Gegenstände geschmiedet</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left;margin:18px 0;min-width:min(700px,80vw)"><div><h3 style="margin-bottom:8px">Größter Schaden der Partie</h3>' + top.map(([id, v]) => '<div class="dm"><canvas data-p="' + id + ':34:34"></canvas><div>' + UNITS[id].name + ' <b style="float:right">' + v.toLocaleString('de-DE') + '</b><div class="bar"><i style="width:' + (v / mx) * 100 + '%;background:#ff9a5a"></i></div></div></div>').join('') + '</div><div><h3 style="margin-bottom:8px">Fortschritt</h3>' + (Z.again ? '<p>Für diese Partie hast du deinen Lohn schon bekommen.</p>' : '<p><b class="big">+' + gain + '</b> Ruhm und Meisterschaft</p><p style="color:var(--dim)">' + D.name + (G.asc ? ', Kronenlast ' + G.asc : '') + (Z.x.muts ? ', Sonderregeln +' + pct(Z.x.muts) : '') + (Z.x.seals ? ', Siegel +' + pct(Z.x.seals) : '') + '</p>' + Z.neu.map((n) => '<p class="neu">' + icon(n[0], n[1], 22) + '<b>' + n[2] + '</b></p>').join('')) + neu.map((a) => '<p>' + icon('trophy', 'var(--gold)', 15) + ' <b>' + a.name + '</b> +25<br><span style="color:var(--dim)">' + a.desc + '</span></p>').join('') + un.map((x) => '<p style="color:var(--green)">Freigeschaltet: ' + x + '</p>').join('') + '</div></div><div class="choices"><button class="btn pri" data-again data-ok>Noch eine Partie</button>' + (Ha.can(p.cmd) ? '<button class="btn" data-tal>Talente wählen</button>' : '') + '<button class="btn" data-home>Zum Menü</button></div></div></div>',
-      { force: 1, id: 'over', click: (b) => { if (b.dataset.home != null) toMenu(); else if (b.dataset.tal != null) { const c = p.cmd; toMenu(); Ha.talents(c); } else if (b.dataset.again != null) newGame(); } });
+    modal('<div class="win"><div class="bd over"><p class="pl1">' + place + '. Platz</p><h2 style="margin:8px 0 14px">' + (place === 1 ? 'Die Krone gehört dir.' : place <= 4 ? 'Stark gekämpft, obere Hälfte.' : 'Die Splitter warten auf den nächsten Versuch.') + '</h2><p style="color:var(--dim)">Runde ' + K.label(G.r) + ', ' + p.st.wins + (p.st.wins === 1 ? ' Sieg, ' : ' Siege, ') + p.st.losses + (p.st.losses === 1 ? ' Niederlage, ' : ' Niederlagen, ') + p.st.rolls + ' neue Läden, ' + p.st.crafted + ' Gegenstände geschmiedet</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left;margin:18px 0;min-width:min(700px,80vw)"><div><h3 style="margin-bottom:8px">Größter Schaden der Partie</h3>' + top.map(([id, v]) => '<div class="dm"><canvas data-p="' + id + ':34:34"></canvas><div>' + UNITS[id].name + ' <b style="float:right">' + v.toLocaleString('de-DE') + '</b><div class="bar"><i style="width:' + (v / mx) * 100 + '%;background:#ff9a5a"></i></div></div></div>').join('') + '</div><div><h3 style="margin-bottom:8px">Fortschritt</h3>' + (Z.again ? '<p>Für diese Partie hast du deinen Lohn schon bekommen.</p>' : '<p><b class="big">+' + gain + '</b> Ruhm und Meisterschaft</p><p style="color:var(--dim)">' + D.name + (G.asc ? ', Kronenlast ' + G.asc : '') + (Z.x.muts ? ', Sonderregeln +' + pct(Z.x.muts) : '') + (Z.x.seals ? ', Siegel +' + pct(Z.x.seals) : '') + '</p>' + Z.neu.map((n) => '<p class="neu">' + icon(n[0], n[1], 22) + '<b>' + n[2] + '</b></p>').join('')) + neu.map((a) => '<p>' + icon('trophy', 'var(--gold)', 15) + ' <b>' + a.name + '</b> +25<br><span style="color:var(--dim)">' + a.desc + '</span></p>').join('') + un.map((x) => '<p style="color:var(--green)">Freigeschaltet: ' + x + '</p>').join('') + '</div></div><div class="choices"><button class="btn pri" data-again data-ok>Noch eine Partie</button>' + (Z.box != null ? '<button class="btn" data-box>Truhe öffnen</button>' : '') + (Ha.can(p.cmd) ? '<button class="btn" data-tal>Talente wählen</button>' : '') + '<button class="btn" data-home>Zum Menü</button></div></div></div>',
+      { force: 1, id: 'over', click: (b) => { if (b.dataset.home != null) toMenu(); else if (b.dataset.box != null) { const c = p.cmd; toMenu(); Ha.openBox(M.gear.box.length - 1, c); } else if (b.dataset.tal != null) { const c = p.cmd; toMenu(); Ha.talents(c); } else if (b.dataset.again != null) newGame(); } });
   }
 
   /* ── Kodex ── */
@@ -4868,7 +5087,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
   }
   function help() {
     const R = (k, t) => '<tr><td>' + k.split(' ').map((x) => '<kbd>' + x + '</kbd>').join(' ') + '</td><td>' + t + '</td></tr>';
-    modal(win('So wird gespielt', '<div class="cols"><h3>Ziel</h3><p style="margin:6px 0 14px">Acht Anführer kämpfen um die Splitterkrone. Wer keine Leben mehr hat, scheidet aus. Der Letzte gewinnt.</p><h3>Kommandant</h3><p style="margin:6px 0 14px">Dein Kommandant kämpft selbst mit und wartet von Anfang an auf der Bank. Er kommt häufiger in den Laden, zu Beginn jedes Akts ab Runde 2-1 sogar sicher.</p><h3>Sam</h3><p style="margin:6px 0 14px">Nur du kannst Sam im Laden finden, deine Gegner bekommen ihn nie. Er taucht auch dann auf, wenn du einen anderen Kommandanten spielst.</p><h3>Ablauf</h3><p style="margin:6px 0 14px">In der Planung kaufst du Einheiten, stellst sie auf und rüstest sie aus. Der Kampf läuft von selbst. Verlierst du, kosten dich die überlebenden Gegner Leben.</p><h3>Drei werden eins</h3><p style="margin:6px 0 14px">Drei gleiche Einheiten verschmelzen zu einer mit 2 Sternen, drei davon zu einer mit 3 Sternen.</p><h3>Synergien</h3><p style="margin:6px 0 14px">Jede Einheit hat Herkunft und Klasse. Verschiedene Einheiten derselben Gruppe schalten Boni frei, meist bei 2, 4 und 6. Embleme zählen als zusätzliches Mitglied.</p><h3>Speichern</h3><p style="margin:6px 0 14px">Das Spiel sichert jede Planungsphase von selbst. Mit ' + (coarse ? '' : 'S oder ') + 'dem Knopf „Speichern“ oben rechts legst du eigene Spielstände an und lädst sie wieder.</p><h3>Gold</h3><p style="margin:6px 0 14px">Je 10 gesparte Gold bringen 1 Gold Zinsen, höchstens 5. Serien aus Siegen oder Niederlagen bringen ebenfalls Gold.</p><h3>Kronen und Talente</h3><p style="margin:6px 0 14px">Jede Partie bringt Ruhm für dich und Meisterschaft für deinen Kommandanten. Mit Meisterschaft kaufst du Talente. Ein erster Platz bringt die Krone des Schwierigkeitsgrads und öffnet die nächste Reihe seines Talentbaums. Relikte findest du über besondere Siege, eines darf mit in die Partie. Harte Sonderregeln und Kronenlast erhöhen den Lohn.</p><h3>Gegenstände</h3><p style="margin:6px 0 14px">Ziehe Bauteile auf Einheiten oder aufeinander. Drei fertige Stücke passen auf eine Einheit. Beim Verkauf bekommst du sie zurück.</p>' + (coarse ? '<h3>Finger</h3><p style="margin:6px 0 14px">Ziehe Einheiten und Gegenstände mit dem Finger. Oder tippe sie an und danach auf das Ziel. Lange drücken zeigt Infos zu Karten, Einheiten, Synergien und Gegenständen. Eine Einheit verkaufst du über den Knopf nach dem Antippen oder indem du sie ganz nach rechts ziehst. Tippe auf einen Mitspieler, um sein Feld zu sehen. „Laden“ klappt die Karten auf und zu.</p></div>' : '<h3>Maus</h3><p style="margin:6px 0 14px">Ziehen oder anklicken zum Aufstellen, Rechtsklick wechselt zwischen Bank und Feld. Einheiten nach unten in den Laden ziehen verkauft sie. Klicke auf einen Mitspieler, um sein Feld zu sehen.</p><h3>Tastatur</h3><table class="keys">' + R('Leertaste', 'Kampf beginnen, im Kampf Pause') + R('1 2 3 4 5', 'Einheit kaufen, Auswahl treffen') + R('D', 'Neuer Laden') + R('F', 'Erfahrung kaufen') + R('L', 'Laden sperren') + R('E', 'Einheit unter dem Zeiger verkaufen') + R('W', 'Einheit unter dem Zeiger auf Bank oder Feld') + R('C', 'Kommandantenfähigkeit') + R('A', 'Aufstellung vorschlagen') + R('← ↑ ↓ →', 'Feldmarkierung bewegen') + R('Enter', 'Einheit aufnehmen und absetzen') + R('Q', 'Nächsten Gegenstand wählen, Enter gibt ihn') + R('Tab', 'Mitspieler ausspähen') + R('X', 'Synergien oder Schaden') + R('+ −', 'Kampftempo') + R('S', 'Spielstände: speichern und laden') + R('K H M Esc', 'Kodex, Hilfe, Ton, Menü') + '</table></div>')), { id: 'help' });
+    modal(win('So wird gespielt', '<div class="cols"><h3>Ziel</h3><p style="margin:6px 0 14px">Acht Anführer kämpfen um die Splitterkrone. Wer keine Leben mehr hat, scheidet aus. Der Letzte gewinnt.</p><h3>Kommandant</h3><p style="margin:6px 0 14px">Dein Kommandant kämpft selbst mit und wartet von Anfang an auf der Bank. Er kommt häufiger in den Laden, zu Beginn jedes Akts ab Runde 2-1 sogar sicher.</p><h3>Sam</h3><p style="margin:6px 0 14px">Nur du kannst Sam im Laden finden, deine Gegner bekommen ihn nie. Er taucht auch dann auf, wenn du einen anderen Kommandanten spielst.</p><h3>Ablauf</h3><p style="margin:6px 0 14px">In der Planung kaufst du Einheiten, stellst sie auf und rüstest sie aus. Der Kampf läuft von selbst. Verlierst du, kosten dich die überlebenden Gegner Leben.</p><h3>Drei werden eins</h3><p style="margin:6px 0 14px">Drei gleiche Einheiten verschmelzen zu einer mit 2 Sternen, drei davon zu einer mit 3 Sternen.</p><h3>Synergien</h3><p style="margin:6px 0 14px">Jede Einheit hat Herkunft und Klasse. Verschiedene Einheiten derselben Gruppe schalten Boni frei, meist bei 2, 4 und 6. Embleme zählen als zusätzliches Mitglied.</p><h3>Speichern</h3><p style="margin:6px 0 14px">Das Spiel sichert jede Planungsphase von selbst. Mit ' + (coarse ? '' : 'S oder ') + 'dem Knopf „Speichern“ oben rechts legst du eigene Spielstände an und lädst sie wieder.</p><h3>Gold</h3><p style="margin:6px 0 14px">Je 10 gesparte Gold bringen 1 Gold Zinsen, höchstens 5. Serien aus Siegen oder Niederlagen bringen ebenfalls Gold.</p><h3>Kronen und Talente</h3><p style="margin:6px 0 14px">Jede Partie bringt Ruhm für dich und Meisterschaft für deinen Kommandanten. Mit Meisterschaft kaufst du Talente. Ein erster Platz bringt die Krone des Schwierigkeitsgrads und öffnet die nächste Reihe seines Talentbaums. Relikte findest du über besondere Siege, eines darf mit in die Partie. Harte Sonderregeln und Kronenlast erhöhen den Lohn.</p><h3>Ausrüstung</h3><p style="margin:6px 0 14px">Jede gespielte Partie bringt eine Truhe. Je höher dein Lohn, desto besser die Truhe. Darin liegen Waffen, Rüstungen und Talismane für deine Kommandanten. Jeder Kommandant trägt je ein Teil, dasselbe Teil darf bei mehreren angelegt sein. Was du nicht brauchst, zerlegst du in Splitter und wertest damit andere Teile auf. Truhen gibt es nur durch Spielen.</p><h3>Gegenstände</h3><p style="margin:6px 0 14px">Ziehe Bauteile auf Einheiten oder aufeinander. Drei fertige Stücke passen auf eine Einheit. Beim Verkauf bekommst du sie zurück.</p>' + (coarse ? '<h3>Finger</h3><p style="margin:6px 0 14px">Ziehe Einheiten und Gegenstände mit dem Finger. Oder tippe sie an und danach auf das Ziel. Lange drücken zeigt Infos zu Karten, Einheiten, Synergien und Gegenständen. Eine Einheit verkaufst du über den Knopf nach dem Antippen oder indem du sie ganz nach rechts ziehst. Tippe auf einen Mitspieler, um sein Feld zu sehen. „Laden“ klappt die Karten auf und zu.</p></div>' : '<h3>Maus</h3><p style="margin:6px 0 14px">Ziehen oder anklicken zum Aufstellen, Rechtsklick wechselt zwischen Bank und Feld. Einheiten nach unten in den Laden ziehen verkauft sie. Klicke auf einen Mitspieler, um sein Feld zu sehen.</p><h3>Tastatur</h3><table class="keys">' + R('Leertaste', 'Kampf beginnen, im Kampf Pause') + R('1 2 3 4 5', 'Einheit kaufen, Auswahl treffen') + R('D', 'Neuer Laden') + R('F', 'Erfahrung kaufen') + R('L', 'Laden sperren') + R('E', 'Einheit unter dem Zeiger verkaufen') + R('W', 'Einheit unter dem Zeiger auf Bank oder Feld') + R('C', 'Kommandantenfähigkeit') + R('A', 'Aufstellung vorschlagen') + R('← ↑ ↓ →', 'Feldmarkierung bewegen') + R('Enter', 'Einheit aufnehmen und absetzen') + R('Q', 'Nächsten Gegenstand wählen, Enter gibt ihn') + R('Tab', 'Mitspieler ausspähen') + R('X', 'Synergien oder Schaden') + R('+ −', 'Kampftempo') + R('S', 'Spielstände: speichern und laden') + R('K H M Esc', 'Kodex, Hilfe, Ton, Menü') + '</table></div>')), { id: 'help' });
   }
   function settings() {
     const s = M.set;
@@ -4882,7 +5101,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
   }
   /* ── Alles löschen: danach ist das Spiel wie beim allerersten Start ── */
   function resetAll() {
-    modal(win('Alles zurücksetzen?', '<p>Danach beginnt das Spiel wie beim allerersten Start. Gelöscht werden:</p><p style="margin:12px 0"><b>Alle Partien und Spielstände</b><br><b>Ruhmstufe, Erfolge und Chronik</b><br><b>Meisterschaft, Talente, Kronen und Relikte</b><br><b>Einstellungen</b></p><p>Das lässt sich nicht rückgängig machen.</p><div class="choices" style="margin-top:20px;justify-content:flex-start"><button class="btn pri" data-wipe>Endgültig löschen</button><button class="btn" data-close>Abbrechen</button></div>'), { id: 'reset', click: (b) => {
+    modal(win('Alles zurücksetzen?', '<p>Danach beginnt das Spiel wie beim allerersten Start. Gelöscht werden:</p><p style="margin:12px 0"><b>Alle Partien und Spielstände</b><br><b>Ruhmstufe, Erfolge und Chronik</b><br><b>Meisterschaft, Talente, Kronen, Relikte und Ausrüstung</b><br><b>Einstellungen</b></p><p>Das lässt sich nicht rückgängig machen.</p><div class="choices" style="margin-top:20px;justify-content:flex-start"><button class="btn pri" data-wipe>Endgültig löschen</button><button class="btn" data-close>Abbrechen</button></div>'), { id: 'reset', click: (b) => {
       if (b.dataset.wipe == null) return;
       try { Object.keys(localStorage).filter((k) => k.startsWith('sk_')).forEach((k) => localStorage.removeItem(k)); } catch (e) { return no('Der Browser gibt den Speicher nicht frei.'); }
       location.reload();
@@ -4895,7 +5114,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
   function valid(g) {
     try {
       const flat = JSON.stringify(g); if (!g || g.v !== 1 || flat.length > 2e6 || /[<>]/.test(flat) || g.players.length !== 8 || !(g.r >= 0) || g.phase !== 'plan' || !AB.DIFFS[g.diff]) return false; const p = K.me(g);
-      return !!p && g.players.every((q) => CMDS[q.cmd] && q.units.every((u) => UNITS[u.id] && u.star >= 1 && u.star <= 3 && (u.items || []).every((i) => ITEMS[i])) && q.items.every((i) => ITEMS[i])) && g.muts.every((m) => MUTS[m]) && (g.asc == null || (g.asc >= 0 && g.asc <= 10)) && /^[\w-]+$/.test(g.arena);
+      return !!p && g.players.every((q) => CMDS[q.cmd] && q.units.every((u) => UNITS[u.id] && u.star >= 1 && u.star <= 3 && (u.items || []).every((i) => ITEMS[i])) && q.items.every((i) => ITEMS[i])) && g.muts.every((m) => MUTS[m]) && (g.asc == null || (g.asc >= 0 && g.asc <= 10)) && (p.gear == null || (Array.isArray(p.gear) && p.gear.length < 4 && p.gear.every((x) => { const c = AB.Gear.clean(x); return c && c.a.length === x.a.length && x.l === c.l && x.q === c.q && x.s === c.s && x.b === c.b && x.e === c.e; }))) && /^[\w-]+$/.test(g.arena);
     } catch (e) { return false; }
   }
   function load(g) {
@@ -4913,7 +5132,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
     o.daily = pickKeys(m.daily, (k) => /^\d{4}-\d{1,2}-\d{1,2}$/.test(k), (v) => num(v, 1, 8)); o.rel = pickKeys(m.rel, (k) => own(AB.RELIC, k), (v) => num(v, 1, 1e14)); o.seal = pickKeys(m.seal, isMut, (v) => num(v, 1, 1e14));
     o.cm = pickKeys(m.cm, isCmd, (v, k) => ({ xp: num(v && v.xp, 0, big), k: num(v && v.k != null ? v.k : -1, -1, 4), t: AB.talClean(k, v && v.t) }));
     o.hist = (Array.isArray(m.hist) ? m.hist : []).filter((h) => h && isCmd(h.cmd) && AB.DIFFS[h.diff] && /^[\d-]{1,9}$/.test(h.r) && Array.isArray(h.units) && h.units.every(isUnit)).slice(0, 20).map((h) => ({ place: num(h.place, 1, 8), cmd: h.cmd, diff: num(h.diff, 0, 4), r: String(h.r), units: h.units.slice(0, 20), d: num(h.d, 0, 1e14) }));
-    o.paid = (Array.isArray(m.paid) ? m.paid : []).filter((x) => typeof x === 'number' || (typeof x === 'string' && /^[\w:.-]{1,60}$/.test(x))).slice(0, 200);
+    o.paid = (Array.isArray(m.paid) ? m.paid : []).filter((x) => typeof x === 'number' || (typeof x === 'string' && /^[\w:.-]{1,60}$/.test(x))).slice(0, 200); o.gear = AB.Gear.cleanBag(m.gear || AB.Gear.welcome(o));
     o.set = { sfx: vol(z.sfx, 0.5), music: vol(z.music, 0.25), calm: !!z.calm, hints: z.hints !== false, speed: [1, 2, 4].includes(z.speed) ? z.speed : 1 }; return o;
   }
   function readBackup(j) {
@@ -4932,7 +5151,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
     PARTS.forEach((k) => { store.del(k); }); PARTS.forEach((k) => { if (raw[k] != null) try { localStorage.setItem('sk_' + k, raw[k]); } catch (e) { /* war vorher auch da */ } }); no('Der Browser hat zu wenig Platz. Es wurde nichts verändert.');
   }
   function askBackup(B, t) {
-    const line = (m, sl, sv) => { const n = sl.filter(Boolean).length, k = Object.values(m.cm || {}).reduce((q, x) => q + (x.k || 0) + 1, 0); return '<p>Ruhmstufe ' + AB.accLevel(m.xp).l + '<br>' + m.games + (m.games === 1 ? ' Partie, ' : ' Partien, ') + m.wins + (m.wins === 1 ? ' Sieg' : ' Siege') + '<br>' + k + (k === 1 ? ' Krone, ' : ' Kronen, ') + Object.keys(m.rel || {}).length + (Object.keys(m.rel || {}).length === 1 ? ' Relikt<br>' : ' Relikte<br>') + n + (n === 1 ? ' Spielstand' : ' Spielstände') + (sv ? '<br>Laufende Partie: Runde ' + K.label(sv.r) : '') + '</p>'; };
+    const line = (m, sl, sv) => { const n = sl.filter(Boolean).length, k = Object.values(m.cm || {}).reduce((q, x) => q + (x.k || 0) + 1, 0); return '<p>Ruhmstufe ' + AB.accLevel(m.xp).l + '<br>' + m.games + (m.games === 1 ? ' Partie, ' : ' Partien, ') + m.wins + (m.wins === 1 ? ' Sieg' : ' Siege') + '<br>' + k + (k === 1 ? ' Krone, ' : ' Kronen, ') + Object.keys(m.rel || {}).length + (Object.keys(m.rel || {}).length === 1 ? ' Relikt<br>' : ' Relikte<br>') + (m.gear ? m.gear.list.length : 0) + ' Ausrüstungsteile, ' + ((n) => n + (n === 1 ? ' Truhe<br>' : ' Truhen<br>'))(m.gear ? m.gear.box.length : 0) + n + (n === 1 ? ' Spielstand' : ' Spielstände') + (sv ? '<br>Laufende Partie: Runde ' + K.label(sv.r) : '') + '</p>'; };
     const sv = store.get('save', null);
     modal(win('Fortschritt ersetzen?', '<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px"><div><h3>In der Datei</h3>' + line(B.meta, B.slots, B.save) + (t ? '<small style="color:var(--dim)">Gesichert am ' + when(t) + '</small>' : '') + '</div><div><h3>Auf diesem Gerät</h3>' + line(M, slots(), sv && valid(sv) ? sv : null) + '</div></div><p style="margin-top:14px">Der Fortschritt auf diesem Gerät wird vollständig durch die Datei ersetzt.</p><div class="choices" style="margin-top:16px;justify-content:flex-start;flex-wrap:wrap"><button class="btn pri" data-all>Alles ersetzen</button>' + (B.save ? '<button class="btn" data-one>Nur die Partie laden</button>' : '') + '<button class="btn" data-no>Abbrechen</button></div>'), { id: 'saves', click: (b) => { const d = b.dataset; if (d.all != null) takeBackup(B); if (d.one != null) { if (G || sv) keep(); load(B.save); } if (d.no != null) saves(); } });
   }
@@ -4946,7 +5165,7 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
     if (auto && valid(auto)) h += row('Automatisch', info(auto), G ? '<i>läuft gerade</i>' : '<button class="btn pri" data-la>Fortsetzen</button>', 'au');
     if (ok(prev)) h += row('Vorige Partie', info(prev.g, prev.t), '<button class="btn" data-lp>Laden</button>', 'au');
     L.forEach((s, i) => { h += ok(s) ? row('Platz ' + (i + 1), info(s.g, s.t), ask === 'd' + i ? '<button class="btn bad on" data-dy="' + i + '">Wirklich löschen</button><button class="btn" data-no>Abbrechen</button>' : ask === 'o' + i ? '<button class="btn pri" data-sy="' + i + '">Überschreiben</button><button class="btn" data-no>Abbrechen</button>' : '<button class="btn" data-l="' + i + '">Laden</button>' + (cur ? '<button class="btn" data-so="' + i + '">Hier speichern</button>' : '') + '<button class="btn bad" data-de="' + i + '" aria-label="Platz ' + (i + 1) + ' löschen">Löschen</button>') : row('Platz ' + (i + 1), '<span class="si"><small>Leer</small></span><span class="tm"></span>', cur ? '<button class="btn pri" data-sy="' + i + '">Hier speichern</button>' : '', 'em'); });
-    h += '<div class="choices" style="margin-top:16px;justify-content:flex-start">' + '<button class="btn" data-ex>Als Datei sichern</button><button class="btn" data-im>Aus Datei laden</button>' + (G ? '' : '<button class="btn bad" data-reset>Alles zurücksetzen</button>') + '<input type="file" id="sfile"' + (coarse ? '' : ' accept=".json,application/json"') + ' hidden></div><p style="margin-top:10px;color:var(--dim)">Die Datei enthält alles: Talente, Kronen, Relikte, Erfolge und alle Spielstände. So nimmst du deinen Fortschritt in einen anderen Browser oder auf ein anderes Gerät mit.</p>';
+    h += '<div class="choices" style="margin-top:16px;justify-content:flex-start">' + '<button class="btn" data-ex>Als Datei sichern</button><button class="btn" data-im>Aus Datei laden</button>' + (G ? '' : '<button class="btn bad" data-reset>Alles zurücksetzen</button>') + '<input type="file" id="sfile"' + (coarse ? '' : ' accept=".json,application/json"') + ' hidden></div><p style="margin-top:10px;color:var(--dim)">Die Datei enthält alles: Talente, Kronen, Relikte, Ausrüstung, Erfolge und alle Spielstände. So nimmst du deinen Fortschritt in einen anderen Browser oder auf ein anderes Gerät mit.</p>';
     modal(win('Spielstände', h), { id: 'saves', click: (b) => {
       const d = b.dataset, put = (i, v, t) => { const N = slots(); N[i] = v; if (store.set('slots', N)) { Au.play(v ? 'magic' : 'click'); toast(t); } else no('Speichern hat nicht geklappt: Der Browser gibt keinen Platz frei. Nutze „Als Datei sichern“.'); saves(); };
       if (d.la != null) return load(auto); if (d.lp != null) { const g = prev.g; if (!G) keep(); return load(g); } if (d.l != null) { if (G || auto) keep(); return load(L[+d.l].g); }

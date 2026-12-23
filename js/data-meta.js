@@ -160,11 +160,11 @@
 
   /* ───────── Schwierigkeit ───────── */
   AB.DIFFS = [
-    { name: 'Lehrling', desc: 'Gegner handeln gemütlich. Gut zum Lernen.', skill: 0.15, gold: -1, pw: -0.08, xp: 0.7 },
-    { name: 'Krieger', desc: 'Ausgewogene Gegner.', skill: 0.5, gold: 0, pw: 0, xp: 1 },
-    { name: 'Veteran', desc: 'Gegner wirtschaften gut und bauen gezielt.', skill: 0.8, gold: 0, pw: 0.02, xp: 1.4 },
-    { name: 'Meister', desc: 'Gegner spielen stark und erhalten etwas mehr Gold.', skill: 1, gold: 1, pw: 0.03, xp: 1.9 },
-    { name: 'Kronenprüfung', desc: 'Gegner sind stärker als du. Du brauchst einen Plan.', skill: 1, gold: 2, pw: 0.07, xp: 2.6 },
+    { name: 'Lehrling', desc: 'Gegner handeln gemütlich und sind 3 % schwächer. Gut zum Lernen.', skill: 0.3, gold: -1, pw: -0.03, xp: 0.7 },
+    { name: 'Krieger', desc: 'Fähige Gegner, 6 % stärker und mit 1 Gold mehr pro Runde.', skill: 0.8, gold: 1, pw: 0.06, xp: 1 },
+    { name: 'Veteran', desc: 'Gegner bauen gezielt, sind 12 % stärker und erhalten 2 Gold mehr. Talente helfen sehr.', skill: 0.9, gold: 2, pw: 0.12, xp: 1.4 },
+    { name: 'Meister', desc: 'Gegner sind 17 % stärker und erhalten 4 Gold mehr. Ohne Talente und Ausrüstung kaum zu schaffen.', skill: 1, gold: 4, pw: 0.17, xp: 1.9 },
+    { name: 'Kronenprüfung', desc: 'Gegner sind 26 % stärker und erhalten 6 Gold mehr. Auch voll ausgerüstet eine harte Prüfung.', skill: 1, gold: 6, pw: 0.26, xp: 2.6 },
   ];
 
   /* ───────── Wildnis-Runden ───────── */

@@ -3,7 +3,7 @@
    node tools/test.js balance 40 – 40 KI-Partien auswerten */
 'use strict';
 const path = require('path');
-['core', 'data-units', 'data-traits', 'data-items', 'data-meta', 'talents', 'sim', 'game', 'ai'].forEach((f) => require(path.join(__dirname, '..', 'js', f + '.js')));
+['core', 'data-units', 'data-traits', 'data-items', 'data-meta', 'talents', 'gear', 'sim', 'game', 'ai'].forEach((f) => require(path.join(__dirname, '..', 'js', f + '.js')));
 const AB = globalThis.AB, K = AB.Game;
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; console.log('FEHLER', m); } };
@@ -84,6 +84,17 @@ if (process.argv[2] === 'balance') {
       const j = JSON.parse(JSON.stringify(g)); ok(K.mods(K.me(j)).length === K.mods(q).length, 'Talente gespeichert'); });
   });
   { const c = { xp: 99999, k: -1, t: {} }, L = AB.TREES.sam; ok(AB.master(c.xp).l === 13, 'Meisterschaft'); ok(!AB.talWhy('sam', c, L[0]) && AB.talWhy('sam', c, L[2]), 'Krone verlangt'); c.k = 0; ok(!AB.talWhy('sam', c, L[2]), 'Reihe 2 frei'); c.t[2] = 1; ok(AB.talWhy('sam', c, L[3]), 'Nur eines von beiden'); c.k = 4; ok(!AB.talWhy('sam', c, L[3]), 'Beide mit Kronenprüfung'); }
+  /* Ausrüstung: jede Eigenschaft und Eigenart im Kampf, Truhen, Prüfung fremder Werte */
+  { const Ge = AB.Gear;
+    Object.keys(Ge.OWN).forEach((e, i) => [2, 3].forEach((q) => { const s = Ge.OWN[e].s, A = Object.keys(Ge.AFF).filter((k) => Ge.AFF[k].s === s); [0, 3].forEach((o) => {
+      const g0 = Ge.clean({ n: 1, s, b: i % 5, q, l: 5, a: A.slice(o, o + 3).map((k) => [k, 100]), e }), cmd = Object.keys(AB.CMDS)[i % 11], g = K.create({ seed: 70 + i, diff: 4, cmd, gear: [g0] }), p = K.me(g); ok(g0.e === e && p.gear.length === 1, 'Ausrüstung angelegt ' + e);
+      ok(Ge.lines(g0, cmd).concat(Ge.ownText(g0, cmd), Ge.name(g0)).every((x) => x && !/undefined|NaN|\{/.test(x)), 'Text ' + e);
+      for (let r = 0; r < 12 && !p.place; r++) { if (g.offer) { K.takeAug(g, p, g.offer.list[0]); g.offer = null; } g.event = null; AB.AI.turn(g, p); K.startCombat(g, false); ok(g.fights.every((f) => f.S.units.every((u) => Number.isFinite(u.hp) && Number.isFinite(u.amp))), 'Ausrüstungskampf ' + e); if (K.endCombat(g).over) break; ok(Number.isFinite(p.gold), 'Gold ' + e); K.nextRound(g); }
+      ok(K.mods(K.me(JSON.parse(JSON.stringify(g)))).length === K.mods(p).length, 'Ausrüstung gespeichert'); }); }));
+    const bag = Ge.cleanBag({}); for (let i = 0; i < 40; i++) bag.box.push([i % 4, i * 77 + 1]); let R, n = 0; while (bag.box.length && (R = Ge.open(bag, 0)) !== 'voll') { n++; ok(R.list.every((g) => g.a.length === [1, 2, 2, 3][g.q] && !!g.e === g.q > 1), 'Truheninhalt'); } ok(n > 30 && bag.list.length <= Ge.CAP, 'Truhen öffnen');
+    ok(JSON.stringify(Ge.cleanBag(JSON.parse(JSON.stringify(bag)))) === JSON.stringify(bag), 'Lager bleibt beim Laden gleich');
+    const bad = Ge.cleanBag({ sc: 'x', list: [null, 5, { n: 2, s: 0, q: 9, l: 99, a: [['constructor', 1], ['wucht', 1e9]], e: '__proto__' }], eq: { sam: [2, 9, 0], x: [1] }, box: [[9, -1], 'a'] }); ok(bad.sc === 0 && bad.list.length === 1 && bad.list[0].l === 5 && bad.list[0].a.length === 1 && bad.list[0].a[0][1] === 100 && !bad.list[0].e && bad.eq.sam.join() === '2,0,0' && !bad.eq.x && bad.box.length === 1, 'Fremde Ausrüstung bereinigt');
+    ok(Ge.boxFor(5) === -1 && Ge.boxFor(1e4) === 3 && Ge.worn(bad, 'sam').length === 1, 'Truhenart'); }
   /* Verschmelzen */
   const H = K.create({ seed: 4, diff: 1 }), q = K.me(H); q.units = []; for (let i = 0; i < 9; i++) K.give(H, q, 'fackel', 1); ok(q.units.length === 1 && q.units[0].star === 3, 'Verschmelzen auf 3 Sterne');
   /* Speichern und Laden ändert den Verlauf nicht */

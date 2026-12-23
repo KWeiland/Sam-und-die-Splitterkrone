@@ -8,7 +8,7 @@
 
   AB.Halle = (c) => {
     const { M, setup, modal, win, Au } = c, H = {};
-    M.cm = M.cm || {}; M.rel = M.rel || {}; M.seal = M.seal || {}; M.asc = M.asc || 0; M.paid = M.paid || [];
+    M.cm = M.cm || {}; M.rel = M.rel || {}; M.seal = M.seal || {}; M.asc = M.asc || 0; M.paid = M.paid || []; M.gear = AB.Gear.cleanBag(M.gear || AB.Gear.welcome(M));
     /* Gespeicherte Werte prüfen; ältere Siege aus der Chronik zählen nachträglich */
     if (!M.v2) { M.v2 = 1; M.hist.forEach((h) => { if (h.place === 1 && CMDS[h.cmd]) { const m = (M.cm[h.cmd] = M.cm[h.cmd] || { xp: 0, k: -1, t: {} }); m.k = Math.max(m.k, h.diff); } }); }
     H.cm = (id) => { const m = (M.cm[id] = M.cm[id] || { xp: 0, k: -1, t: {} }); m.t = AB.talClean(id, m.t); return m; };
@@ -64,13 +64,14 @@
     /* ── Bereich im Hauptmenü ── */
     H.menu = () => {
       const R = AB.RELIC[setup.rel], f = H.free(setup.cmd), x = pay();
-      return { tal: '<button class="btn mt' + (H.can(setup.cmd) ? ' hot' : '') + '" data-h="talents">' + icon('star', 'currentColor', 16) + 'Talente' + (f ? '<b>' + f + '</b>' : '') + '</button><button class="btn mt" data-h="hall">' + icon(R && M.rel[setup.rel] ? R.icon : 'crown', R ? R.col : 'currentColor', 16) + (R && M.rel[setup.rel] ? R.name : 'Kein Relikt') + '</button>',
+      return { tal: '<button class="btn mt' + (H.can(setup.cmd) ? ' hot' : '') + '" data-h="talents">' + icon('star', 'currentColor', 16) + 'Talente' + (f ? '<b>' + f + '</b>' : '') + '</button><button class="btn mt" data-h="hall">' + icon(R && M.rel[setup.rel] ? R.icon : 'crown', R ? R.col : 'currentColor', 16) + (R && M.rel[setup.rel] ? R.name : 'Kein Relikt') + '</button>' + H.gearBtn(),
         rules: '<button class="btn mt wide2" data-h="rules">' + (setup.muts.length ? setup.muts.map((m) => icon(MUTS[m].icon, 'currentColor', 16) + MUTS[m].name).join(' ') : 'Ohne Sonderregeln') + '<span>' + (setup.muts.length ? '+' + pc(x.muts) : 'auswählen') + '</span></button>',
         asc: setup.diff === 4 && M.asc ? '<div class="asc"><button data-as="-1" aria-label="Kronenlast senken">−</button><b>Kronenlast ' + H.asc() + '</b><button data-as="1" aria-label="Kronenlast erhöhen">+</button><small>' + (H.asc() ? AB.ASC[H.asc() - 1].d + (H.asc() > 1 ? ' Dazu alle vorigen Stufen.' : '') : 'Frei bis Stufe ' + M.asc) + '</small></div>' : '',
         pay: '<div class="pay"><span>Lohn je Partie</span><b>×' + AB.mulTotal(x).toFixed(2).replace('.', ',') + '</b></div>', crown: H.cm(setup.cmd).k };
     };
     H.click = (d) => { if (d.h) { H[d.h](); return 1; } if (d.as) { setup.asc = Math.max(0, Math.min(M.asc, H.asc() + +d.as)); return 0; } return 0; };
-    H.opts = (cmd) => ({ tal: H.cm(cmd).t, rel: M.rel[setup.rel] ? setup.rel : null });
+    H.opts = (cmd) => ({ tal: H.cm(cmd).t, rel: M.rel[setup.rel] ? setup.rel : null, gear: AB.Gear.worn(M.gear, cmd) });
+    Object.assign(H, AB.GearUI(c, H));
 
     /* ── Abrechnung: verändert M und liefert, was neu ist ── */
     H.settle = (G, p, place, base) => {
@@ -78,6 +79,7 @@
       out.gain = out.again ? 0 : Math.round(base * AB.mulTotal(x) * (G.daily ? 1.5 : 1)); if (out.again) return out;
       M.paid.push(G.seed); M.paid = M.paid.slice(-80); m.xp += out.gain; const l1 = AB.master(m.xp).l; out.x = x;
       if (l1 > l0) out.neu.push(['star', CMDS[p.cmd].col, (l1 - l0 === 1 ? 'Ein neuer Talentpunkt' : l1 - l0 + ' neue Talentpunkte') + ' für ' + CMDS[p.cmd].name]);
+      { const t = AB.Gear.boxFor(out.gain); if (t >= 0) { M.gear.box.push([t, Math.floor(Math.random() * 4e9) + 1]); out.box = t; out.neu.push(['chest', AB.Gear.BOXCOL[t], AB.Gear.BOX[t].name + ' mit Ausrüstung']); } }
       if (place === 1) {
         if (G.diff > m.k) { m.k = G.diff; out.neu.push(['crown', CROWN[G.diff], 'Krone „' + DIFFS[G.diff].name + '“ für ' + CMDS[p.cmd].name]); }
         if (G.diff >= 1) G.muts.forEach((u) => { if (!M.seal[u]) { M.seal[u] = Date.now(); out.neu.push([MUTS[u].icon, '#ffc53a', 'Regelsiegel „' + MUTS[u].name + '“']); } });

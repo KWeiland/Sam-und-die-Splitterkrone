@@ -21,7 +21,7 @@
   /* Talente und Relikt eines Spielers als [Eintrag, Rang] */
   K.mods = (p) => {
     const L = []; if (p.tal) for (const i in p.tal) { const x = AB.TREES[p.cmd][i]; if (x) L.push([x, p.tal[i]]); }
-    if (p.rel && AB.RELIC[p.rel]) L.push([AB.RELIC[p.rel], 1]); return L;
+    if (p.rel && AB.RELIC[p.rel]) L.push([AB.RELIC[p.rel], 1]); if (p.gear) L.push(...AB.Gear.mods(p.gear)); return L;
   };
   /* Summe eines Schalters über Talente, Segen, Kommandant und Partieregeln */
   K.flag = (G, p, k) => {
@@ -232,7 +232,7 @@
       G.muts.forEach((m) => { const M = MUTS[m]; if (M.hp) p.hp = M.hp; if (M.start) M.start(K, G, p); });
       if (CMDS[p.cmd].start) CMDS[p.cmd].start(K, G, p);
       if (i === 0) {
-        if (o.tal) p.tal = AB.talClean(p.cmd, o.tal); if (AB.RELIC[o.rel]) p.rel = o.rel;
+        if (o.tal) p.tal = AB.talClean(p.cmd, o.tal); if (AB.RELIC[o.rel]) p.rel = o.rel; if (o.gear) { const L = o.gear.map(AB.Gear.clean).filter(Boolean); L.forEach((g) => delete g.neu); if (L.length) p.gear = L; }
         K.mods(p).forEach(([x, r]) => x.start && x.start(K, G, p, r));
         AB.ASC.slice(0, G.asc).forEach((a) => { if (a.hp) p.hp = Math.min(p.hp, a.hp); });
       } else AB.ASC.slice(0, G.asc).forEach((a) => a.item && K.item(p, AB.pick(G.rng, AB.CRAFTED)));
