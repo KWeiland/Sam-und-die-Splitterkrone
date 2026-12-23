@@ -59,7 +59,7 @@
     const heirWhy = () => (Ge.heir(M.cm, setup.cmd, setup.diff) ? 'Gewinnst du diese Partie mit ' + CMDS[setup.cmd].name + ', bekommst du zusätzlich eine Erbtruhe mit einem sicheren Erbstück.' : 'Eine Erbtruhe mit sicherem Erbstück gibt es für deine allererste Krone ab „Krieger“ und für jeden Kommandanten, mit dem du zum ersten Mal die „Kronenprüfung“ gewinnst.');
     const toggle = (u) => { const i = setup.muts.indexOf(u); if (i >= 0) setup.muts.splice(i, 1); else if (setup.muts.length < 3) setup.muts.push(u); else { Au.play('no'); c.toast('Höchstens 3 Regeln. Nimm zuerst eine heraus.'); return 0; } Au.play('click'); c.keep(); return 1; };
     const again = (f) => { const y = document.querySelector('#modal .bd').scrollTop; f(); document.querySelector('#modal .bd').scrollTop = y; };
-    H.loot = () => {
+    H.loot = (back) => {
       const x = pay(), num = (v) => v.toFixed(2).replace('.', ',');
       /* Vorher ist dieselbe Partie ohne Sonderregeln */
       const L1 = Ge.luck(setup.diff, setup.muts, H.asc()), L0 = Ge.luck(setup.diff, [], H.asc()), m0 = AB.mulTotal(pay([])), m1 = AB.mulTotal(x), heir = Ge.heir(M.cm, setup.cmd, setup.diff);
@@ -75,8 +75,9 @@
       modal(win('Lohn und Beute', '<div class="lohn"><b>×' + num(AB.mulTotal(x)) + '</b><span>' + DIFFS[setup.diff].name + (H.asc() ? ' mit Kronenlast ' + H.asc() : '') + ' ×' + num(x.diff) + ', Sonderregeln +' + pc(x.muts) + ', Regelsiegel +' + pc(x.seals) + '<br>Chance auf Legendäres und Erbstücke ×' + num(L1) + (setup.muts.length ? ', ohne Regeln ×' + num(L0) : '') + '</span>' + strip() + '</div>'
         + '<div class="pills ld">' + DIFFS.map((d, i) => '<button data-d="' + i + '" class="' + (i === setup.diff ? 'on' : '') + '">' + d.name + '</button>').join('') + '</div><div class="pills lr">' + Object.values(MUTS).map((m) => '<button data-u="' + m.id + '" class="' + (setup.muts.includes(m.id) ? 'on' : '') + '" title="' + m.desc + '">' + m.name + ' <em>+' + pc(m.pay) + '</em></button>').join('') + '</div>'
         + '<h3 class="hh">Deine Chancen in dieser Partie</h3><p class="ler say' + (ups ? ' ja' : '') + '">' + say + '</p><div class="lt lps"><table><tr><th>Platz</th><th>Truhe</th>' + [2, 3, 4].map((q) => '<th style="color:' + Ge.Q[q].col + '">' + (q === 4 ? 'Erbstück' : Ge.Q[q].name) + '</th>').join('') + '</tr>' + [1, 2, 3, 4, 5, 6, 7, 8].map(cell).join('') + '</table></div><p class="ler">Auf dem letzten Platz und beim Aufgeben gehst du leer aus. ' + heirWhy() + '</p>'
-        + '<h3 class="hh">Was in jeder Truhe steckt <small>je Fundstück, mit deinen Einstellungen</small></h3><div class="lt"><table><tr><td></td>' + Ge.Q.map((q, i) => '<th style="color:' + q.col + '">' + (i === 4 ? 'Erbstück' : q.name) + '</th>').join('') + '</tr>' + Ge.BOX.map(row).join('') + '</table></div>', 'hall loot'), { id: 'loot', click: (b) => {
-        const d = b.dataset; if (d.d) { setup.diff = +d.d; Au.play('click'); c.keep(); again(H.loot); } else if (d.u && toggle(d.u)) again(H.loot); } });
+        + '<h3 class="hh">Was in jeder Truhe steckt <small>je Fundstück, mit deinen Einstellungen</small></h3><div class="lt"><table><tr><td></td>' + Ge.Q.map((q, i) => '<th style="color:' + q.col + '">' + (i === 4 ? 'Erbstück' : q.name) + '</th>').join('') + '</tr>' + Ge.BOX.map(row).join('') + '</table></div>', 'hall loot').replace('<button class="btn" data-close>', (s) => (back ? '<button class="btn" data-gearback>Zur Ausrüstung</button>' : '') + s), { id: 'loot', click: (b) => {
+        if (b.dataset.gearback != null) return back();
+        const d = b.dataset; if (d.d) { setup.diff = +d.d; Au.play('click'); c.keep(); again(() => H.loot(back)); } else if (d.u && toggle(d.u)) again(() => H.loot(back)); } });
     };
 
     /* ── Sonderregeln ── */
