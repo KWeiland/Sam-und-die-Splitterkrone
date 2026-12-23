@@ -12,7 +12,7 @@
     { id: 'erbe', name: 'Erbstück', icon: 'crown', base: ['Erbstück'] },
   ];
   Ge.Q = [{ name: 'Gewöhnlich', col: '#a9b9d8' }, { name: 'Selten', col: '#6db8ff' }, { name: 'Episch', col: '#c98bff' }, { name: 'Legendär', col: '#ffc53a' }, { name: 'Einzigartig', col: '#ff7f6b' }];
-  Ge.MAXL = 5; Ge.MAXW = 3; Ge.CAP = 90; const NS = Ge.SLOTS.length;
+  Ge.MAXL = 5; Ge.MAXW = 3; Ge.CAP = 150; const NS = Ge.SLOTS.length;
   const hero = (us, p) => us.filter((u) => u.id === CMDS[p.cmd].lead).sort((a, b) => b.star - a.star)[0];
   const h = (f) => (v) => ({ fx: (S, T, us, p) => { const u = hero(us, p); if (u) f(u, v, S, us, p); } }), team = (f) => (v) => ({ fx: (S, T, us) => us.forEach((u) => f(u, v, S)) }), beat = (S, u, sec, f) => S.every(sec, () => u.alive && !S.over && f());
   /* s = Plätze, r = Bereich, d = Text ({H} = Kommandant), m = Wirkung */
@@ -121,7 +121,7 @@
   Ge.clean = (g) => {
     if (!g || typeof g !== 'object') return null; const s = int(g.s, 0, NS - 1), q = s === 5 ? 4 : int(g.q, 0, 3), a = []; if (s === 5 && !own(Ge.UNI, g.u)) return null;
     (Array.isArray(g.a) ? g.a : []).forEach((x) => { if (Array.isArray(x) && own(Ge.AFF, x[0]) && Ge.fits(x[0], s) && a.length < COUNT[q] && !a.some((y) => y[0] === x[0])) a.push([x[0], int(x[1], 0, 100)]); });
-    if (!a.length) return null; const o = { n: int(g.n, 1, 1e9), s, b: int(g.b, 0, 4), q, l: int(g.l, 0, Ge.MAXL), a }; if (s === 5) { o.u = g.u; const w = int(g.w, 0, Ge.MAXW); if (w) o.w = w; } else if (q > 1 && own(Ge.OWN, g.e) && Ge.OWN[g.e].s === s) o.e = g.e; if (g.neu) o.neu = 1; return o;
+    if (!a.length) return null; const o = { n: int(g.n, 1, 1e9), s, b: int(g.b, 0, 4), q, l: int(g.l, 0, Ge.MAXL), a }; if (s === 5) { o.u = g.u; const w = int(g.w, 0, Ge.MAXW); if (w) o.w = w; } else if (q > 1 && own(Ge.OWN, g.e) && Ge.OWN[g.e].s === s) o.e = g.e; if (s !== 5 && own(CMDS, g.c)) o.c = g.c; { const r = int(g.r, 0, 999); if (r) o.r = r; } if (g.neu) o.neu = 1; return o;
   };
   const COUNT = [1, 2, 2, 3, 2];
   Ge.val = (g, i, l) => { const [id, w] = g.a[i], x = Ge.AFF[id], v = (x.r[0] + (x.r[1] - x.r[0]) * w / 100) * (1 + 0.1 * (l == null ? g.l : l)); return x.int ? Math.floor(v) : Math.round(v * 10) / 10; };
@@ -164,6 +164,15 @@
   Ge.SALV = [4, 10, 30, 80, 90]; const COST = [6, 10, 16, 24, 36], CM = [1, 1.5, 2.2, 3, 3];
   Ge.cost = (g) => (g.l >= Ge.MAXL ? 0 : Math.round(COST[g.l] * CM[g.q]));
   Ge.salvage = (g) => { let s = Ge.SALV[g.q] * (1 + (g.w || 0)); for (let i = 0; i < g.l; i++) s += Math.round(COST[i] * CM[g.q] / 2); return s; };
+  /* ───────── Umschmieden: eine Zusatzeigenschaft neu auswürfeln. Art und Wert sind neu, die Spanne entspricht der Seltenheit, jeder Versuch am selben Teil (g.r) kostet mehr ───────── */
+  Ge.FORGE = [6, 10, 16, 24, 32];
+  Ge.reforgeCost = (g) => Math.round(Ge.FORGE[g.q] * (1 + 0.5 * (g.r || 0)));
+  Ge.span = (g) => (g.q === 4 ? [40, 100] : [g.q * 20, g.q * 20 + (g.q === 3 ? 40 : 50)]);
+  Ge.reforge = (bag, g, i, r) => {
+    const c = Ge.reforgeCost(g), old = g.a[i]; if (!old || !bag.list.includes(g) || bag.sc < c) return null;
+    const K = Object.keys(Ge.AFF).filter((k) => Ge.fits(k, g.s) && !g.a.some((x, j) => j !== i && x[0] === k)), [lo, hi] = Ge.span(g), neu = [AB.pick(r, K), lo + AB.rint(r, hi - lo + 1)];
+    bag.sc -= c; g.r = (g.r || 0) + 1; g.a[i] = neu; return { old, neu };
+  };
   /* ───────── Erwecken: ein doppeltes Erbstück verschmilzt mit dem ersten und verstärkt dessen Spezialeffekt ───────── */
   Ge.pair = (bag, g) => { if (!g || !g.u) return null; const L = bag.list.filter((x) => x.u === g.u).sort((a, b) => (b.w || 0) - (a.w || 0) || b.l - a.l || a.n - b.n); return L.length > 1 && (L[0].w || 0) < Ge.MAXW ? [L[0], L[L.length - 1]] : null; };
   /* Zusatzeigenschaften beider Stücke, gleiche mit dem besseren Wert, beste zuerst */
@@ -171,21 +180,26 @@
   Ge.awaken = (bag, g, keep) => {
     const P = Ge.pair(bag, g); if (!P) return null; const [a, b] = P, C = Ge.choice(a, b), L = [...new Set(keep || [])].map((k) => C.find((c) => c[0] === k)).filter(Boolean).slice(0, 2); C.forEach((c) => { if (L.length < 2 && !L.includes(c)) L.push(c); });
     const lo = a.l < b.l ? a.l : b.l; a.l = Math.max(a.l, b.l); for (let i = 0; i < lo; i++) bag.sc += Math.round(COST[i] * CM[4] / 2);
-    a.a = L; a.w = Math.min(Ge.MAXW, (a.w || 0) + (b.w || 0) + 1); delete a.neu; bag.list.splice(bag.list.indexOf(b), 1);
+    a.a = L; if (b.r > (a.r || 0)) a.r = b.r; a.w = Math.min(Ge.MAXW, (a.w || 0) + (b.w || 0) + 1); delete a.neu; bag.list.splice(bag.list.indexOf(b), 1);
     Object.keys(bag.eq).forEach((k) => { bag.eq[k] = bag.eq[k].map((n) => (n === b.n ? (bag.eq[k].includes(a.n) ? 0 : a.n) : n)); }); return a;
   };
   /* Vorrat des Spielers: Teile, angelegte Nummern je Kommandant, Truhen [Art, Startwert], Splitter */
   Ge.cleanBag = (x) => {
-    x = x && typeof x === 'object' ? x : {}; const o = { v: +x.v === 1 ? 1 : 2, sc: int(x.sc, 0, 1e6), n: 1, list: [], eq: {}, box: [] }, seen = new Set();
+    x = x && typeof x === 'object' ? x : {}; const o = { v: +x.v === 1 || +x.v === 2 ? +x.v : 3, sc: int(x.sc, 0, 1e6), n: 1, list: [], eq: {}, box: [] }, seen = new Set();
     (Array.isArray(x.list) ? x.list : []).slice(0, Ge.CAP + 2).forEach((g) => { const c = Ge.clean(g); if (c && !seen.has(c.n)) { seen.add(c.n); o.list.push(c); } });
     o.n = Math.max(int(x.n, 1, 1e9), ...o.list.map((g) => g.n + 1));
     Object.keys(CMDS).forEach((c) => { const e = x.eq && Array.isArray(x.eq[c]) ? x.eq[c] : []; const L = Ge.SLOTS.map((_, s) => (o.list.some((g) => g.n === e[s] && g.s === s && Ge.may(g, c)) ? e[s] : 0)); if (L.some(Boolean)) o.eq[c] = L; });
     (Array.isArray(x.box) ? x.box : []).slice(0, 200).forEach((b) => { if (Array.isArray(b)) o.box.push([int(b[0], 0, 4), int(b[1], 1, 4294967295), ...(own(CMDS, b[2]) ? (b[3] > 0 ? [b[2], int(b[3], 1, 3000)] : [b[2]]) : [])]); });
     return o;
   };
-  Ge.may = (g, cmd) => !g.u || Ge.UNI[g.u].cmd === cmd;
+  /* Seelenbindung: Erbstücke gehören von Geburt an ihrem Kommandanten, alles andere ab dem ersten Anlegen (g.c) */
+  Ge.soul = (g) => (g.u ? Ge.UNI[g.u].cmd : g.c || null);
+  Ge.may = (g, cmd) => !Ge.soul(g) || Ge.soul(g) === cmd;
+  Ge.wear = (bag, cmd, g) => { if (!Ge.may(g, cmd)) return 0; const n = (bag.eq[cmd] || [0, 0, 0, 0, 0, 0]).slice(); n[g.s] = n[g.s] === g.n ? 0 : g.n; if (n.some(Boolean)) bag.eq[cmd] = n; else delete bag.eq[cmd]; if (!g.u) g.c = cmd; delete g.neu; return n[g.s]; };
+  /* Angelegte Teile ohne Bindung gehen an den Kommandanten, mit dem am meisten gespielt wurde */
+  Ge.bind = (bag, cm) => { const xp = (c) => (cm && cm[c] && +cm[c].xp) || 0; bag.list.forEach((g) => { const W = Object.keys(bag.eq).filter((c) => bag.eq[c].includes(g.n)).sort((a, b) => xp(b) - xp(a)); if (!g.u && W.length && !g.c) g.c = W[0]; }); Object.keys(bag.eq).forEach((c) => { bag.eq[c] = bag.eq[c].map((n) => { const g = bag.list.find((x) => x.n === n); return g && Ge.may(g, c) ? n : 0; }); if (!bag.eq[c].some(Boolean)) delete bag.eq[c]; }); return bag; };
   /* Lager aus der ersten Fassung: für jede Krone ab Krieger eine Erbtruhe nachreichen */
-  Ge.migrate = (bag, M) => { if (bag.v !== 1) return bag; bag.v = 2; Object.keys(CMDS).forEach((c, i) => { if (M.cm && M.cm[c] && M.cm[c].k >= 1) bag.box.push([4, 7001 + i * 101, c]); }); return bag; };
+  Ge.migrate = (bag, M) => { if (bag.v > 2) return Ge.bind(bag, M.cm); const alt = bag.v; bag.v = 3; Ge.bind(bag, M.cm); if (alt === 1) Object.keys(CMDS).forEach((c, i) => { if (M.cm && M.cm[c] && M.cm[c].k >= 1) bag.box.push([4, 7001 + i * 101, c]); }); return bag; };
   Ge.worn = (bag, cmd) => (bag.eq[cmd] || []).map((n) => bag.list.find((g) => g.n === n)).filter(Boolean);
   Ge.open = (bag, i) => {
     const b = bag.box[i]; if (!b) return null; const B = Ge.BOX[b[0]]; if (bag.list.length + B.n > Ge.CAP) return 'voll';
