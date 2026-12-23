@@ -17,7 +17,7 @@
     x.fillStyle = '#6a6454'; x.font = '600 26px "Segoe UI",system-ui,sans-serif'; x.fillText('Von Sam an Kim, ' + day(t), 72, 204);
     let s = 50, L; do { s -= 2; x.font = '600 ' + s + 'px "Segoe UI",system-ui,sans-serif'; L = wrap(x, text || 'Hier steht gleich Dein Wunsch.', 640); } while (L.length * s * 1.28 > 370 && s > 18);
     x.fillStyle = text ? '#17120f' : '#a59d88'; L.slice(0, 26).forEach((l, i) => x.fillText(l, 72, 262 + s * 0.4 + i * s * 1.28));
-    const c = A.studio(72, 72, 3, 36, 36, cap, '#ffc53a'); for (let i = 0; i < W.cost; i++) x.drawImage(c, 66 + i * 65, 648, 72, 72);
+    const c = A.studio(72, 72, 3, 36, 36, cap, '#ffc53a'); for (let i = 0; i < W.cost; i++) x.drawImage(c, 400 - W.cost * 38 + i * 76, 644, 76, 76);
     const k = A.smith('ruhe', 1, 4), sm = A.sprite('sam', 0, 1, 4); x.imageSmoothingQuality = 'high'; x.drawImage(k, 20, 676, 380, 340); x.save(); x.translate(640, 984); x.scale(-1.85, 1.85); x.drawImage(sm, -A.OX, -A.OY, A.W, A.H); x.restore();
     x.fillStyle = '#ffc53a'; x.font = '700 30px ' + H; x.textAlign = 'center'; x.fillText('Bezahlt mit ' + W.cost, 440, 846); x.fillText('Kronkorken', 440, 880); x.textAlign = 'left';
   };
