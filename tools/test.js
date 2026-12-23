@@ -118,6 +118,10 @@ if (process.argv[2] === 'balance') {
     ok(JSON.stringify(Ge.cleanBag(JSON.parse(JSON.stringify(bag)))) === JSON.stringify(bag), 'Lager bleibt beim Laden gleich');
     const bad = Ge.cleanBag({ sc: 'x', list: [null, 5, { n: 2, s: 0, q: 9, l: 99, a: [['constructor', 1], ['wucht', 1e9]], e: '__proto__' }], eq: { sam: [2, 9, 0], x: [1] }, box: [[9, -1], 'a'] }); ok(bad.sc === 0 && bad.list.length === 1 && bad.list[0].l === 5 && bad.list[0].a.length === 1 && bad.list[0].a[0][1] === 100 && !bad.list[0].e && bad.eq.sam.join() === '2,0,0,0,0,0' && !bad.eq.x && bad.box.length === 1, 'Fremde Ausrüstung bereinigt');
     ok(Ge.boxFor(5) === -1 && Ge.boxFor(1e4) === 3 && Ge.worn(bad, 'sam').length === 1, 'Truhenart'); }
+  /* Feature-Wünsche: Guthaben folgt aus der Ruhmstufe, Wünsche überstehen die Sicherung */
+  { const xp = (l) => { let s = 0; for (let i = 1; i < l; i++) s += 100 + (i - 1) * 60; return s; }, w = { t: 5, x: 'Drache mit Kappe' }, k = AB.WISH.cost;
+    ok(k === 10 && AB.caps({ xp: xp(10) }) === 0 && AB.caps({ xp: xp(11) }) === 1 && AB.caps({ xp: xp(10 + k) }) === k && AB.caps({ xp: xp(11 + k), wish: [w] }) === 1 && AB.caps({ xp: 0, wish: [w] }) === 0, 'Kronkorken');
+    const L = AB.wishClean([w, null, 5, { x: 7 }, { x: '  ' }, { t: 'x', x: 'a'.repeat(999) }]); ok(L.length === 2 && L[0].x === w.x && L[1].t === 0 && L[1].x.length === 280 && !AB.wishClean('x').length, 'Wünsche geprüft'); }
   /* Verschmelzen */
   const H = K.create({ seed: 4, diff: 1 }), q = K.me(H); q.units = []; for (let i = 0; i < 9; i++) K.give(H, q, 'fackel', 1); ok(q.units.length === 1 && q.units[0].star === 3, 'Verschmelzen auf 3 Sterne');
   /* Speichern und Laden ändert den Verlauf nicht */

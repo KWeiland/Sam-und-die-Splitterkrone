@@ -216,5 +216,9 @@
   ].map(([id, name, desc, test]) => ({ id, name, desc, test }));
 
   AB.NAMES = ['Isolde', 'Graubart', 'Kiran', 'Welf', 'Runa', 'Thaddäus', 'Mirelle', 'Osric', 'Yara', 'Balduin', 'Senna', 'Ragnhild', 'Corvin', 'Elowen', 'Hagen', 'Tamsin'];
+  /* Feature-Wünsche an Kim: ab Stufe from + 1 ein Kronkorken je Ruhmstufe, cost davon ergeben einen Wunsch. Gespeichert werden nur die Wünsche */
+  AB.WISH = { from: 10, cost: 10, max: 280 };
+  AB.caps = (M) => Math.max(0, AB.accLevel(M.xp).l - AB.WISH.from - AB.WISH.cost * (M.wish || []).length);
+  AB.wishClean = (L) => (Array.isArray(L) ? L : []).filter((w) => w && typeof w.x === 'string' && w.x.trim()).slice(0, 500).map((w) => ({ t: Math.min(1e14, Math.max(0, Math.floor(+w.t) || 0)), x: w.x.slice(0, AB.WISH.max) }));
   AB.accLevel = (xp) => { let l = 1, n = 100; while (xp >= n) { xp -= n; l++; n = 100 + (l - 1) * 60; } return { l, xp, n }; };
 })(globalThis.AB);
