@@ -2,7 +2,7 @@
 
 Ein Autobattler für den Browser, Einzelspieler gegen sieben KI-Gegner. Keine Installation, keine Internetverbindung nötig.
 
-**Starten:** `index.html` doppelklicken. `Sam-und-die-Splitterkrone.html` ist dasselbe Spiel in einer einzigen Datei, zum Kopieren oder Weitergeben.
+**Spielen:** https://kweiland.github.io/Sam-und-die-Splitterkrone/ am PC und am Handy. Zum Entwickeln reicht ein Doppelklick auf `index.html`.
 
 **Auf dem Handy:** https://kweiland.github.io/Sam-und-die-Splitterkrone/ im Browser öffnen und quer halten. Über das Browsermenü lässt sich das Spiel auf den Startbildschirm legen und startet dann wie eine App, auch ohne Netz.
 
@@ -36,7 +36,6 @@ Regeln und Tastenbelegung stehen im Spiel unter „So wird gespielt“ (Taste H)
 - `node tools/test.js` prüft Inhalte und Regeln
 - `node tools/test.js balance 30` lässt KI-Partien laufen und zeigt, was zu stark oder zu schwach ist
 - `node tools/schwierigkeit.js 2 40` misst eine Schwierigkeitsstufe, Talente, Kronenlast und Ausrüstung lassen sich anhängen
-- `node tools/bauen.js` erzeugt `Sam-und-die-Splitterkrone.html` neu
 
 Mit `index.html?handy` lässt sich der Aufbau fürs Handy am PC ansehen, wenn das Fenster klein genug ist.
 
@@ -46,7 +45,7 @@ Spielstände (Knopf „Speichern“ oder Taste S) und Fortschritt liegen im Spei
 
 - `js/talents.js`: Talentbäume der 11 Kommandanten, Relikte, Kronenlast und die Berechnung des Lohns.
 - `js/gear.js`: Ausrüstung und Truhen (sechs Plätze, Eigenschaften, Eigenarten, Erbstücke der Kommandanten in `Ge.UNI`, Seltenheiten, Aufwerten, Prüfung).
-- `js/intro.js`: Intro-Video vor dem Start, erwartet `video/intro.mp4`; `tools/bauen.js` steckt es in die Einzeldatei.
+- `js/intro.js`: Intro-Video vor dem Start, erwartet `video/intro.mp4`.
 - `js/gear-ui.js`: gezeichnete Teile und Truhen, Fenster für Ausrüstung und zum Öffnen.
 - `js/halle.js`: Fenster für Talente, Kronen, Relikte und Sonderregeln sowie die Abrechnung nach der Partie.
 - Kronen gibt es nur für erste Plätze. Eine Krone gilt auch für alle leichteren Grade und öffnet Reihen im Talentbaum.
