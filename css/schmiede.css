@@ -1,0 +1,25 @@
+/* Schmiede: Bühne links, Werkbank rechts */
+.smith{width:min(1160px,96vw);max-width:none}.smith>header{padding:12px 18px}.smith>header h2{flex:none}.smith [hidden]{display:none}
+.smith>.bd{display:grid;grid-template-columns:minmax(0,1fr) 380px;padding:0;height:min(640px,80vh);overflow:hidden}
+.sst{position:relative;overflow:hidden;background:#17152a}.sst canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stk1{position:absolute;left:12%;bottom:6%;width:30%;height:58%;border-radius:12px}.stk1:focus-visible{outline:3px solid var(--gold)}
+.sb{position:absolute;max-width:47%;background:#fff6e2;color:#17120f;border:3px solid #0a0614;border-radius:16px;padding:9px 14px 11px;font:600 calc(16px*var(--k2,1))/1.3 var(--body);box-shadow:4px 5px 0 rgba(10,6,20,.55);opacity:0;visibility:hidden}
+.sb.on{opacity:1;visibility:visible;animation:sbub .22s cubic-bezier(.2,1.6,.4,1)}@keyframes sbub{from{transform:scale(.7);opacity:0}}
+.sb b{display:block;font:700 max(var(--m,0px),calc(13px*var(--k,1)))/1.1 var(--head);margin-bottom:3px}.sb.kim b{color:#a3331f}.sb.sam b{color:#5d5840}
+.sb.kim{left:3%;top:4%;transform-origin:50% 110%}.sb.sam{right:3%;top:17%;transform-origin:60% 110%}
+.sb::after{content:"";position:absolute;bottom:-17px;width:22px;height:17px;background:#0a0614;clip-path:polygon(0 0,100% 0,60% 100%)}.sb::before{content:"";position:absolute;bottom:-10px;width:14px;height:11px;background:#fff6e2;clip-path:polygon(0 0,100% 0,62% 100%);z-index:1}
+.sb.kim::after{left:56%}.sb.kim::before{left:calc(56% + 4px)}.sb.sam::after{right:36%}.sb.sam::before{right:calc(36% + 4px)}
+.spa{background:rgba(8,14,34,.55);padding:16px;display:flex;flex-direction:column;gap:11px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.sli{display:grid;grid-template-columns:repeat(auto-fill,56px);grid-auto-rows:56px;gap:7px;max-height:182px;overflow:auto;padding:3px;flex:none;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.shd h3{font-size:calc(21px*var(--k2,1));line-height:1.1}.shd small{color:var(--q);font-weight:600;font-size:max(var(--m,0px),calc(12.5px*var(--k,1)))}
+.saf{display:grid;gap:8px}.sa{text-align:left;background:#0f1c38;border-radius:6px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;box-shadow:inset 0 0 0 1px var(--line)}.sa:hover:not(:disabled){background:var(--panel2)}.sa.on{box-shadow:inset 0 0 0 2px var(--gold)}
+.sa b,.sa s{grid-column:1/-1;font-weight:600;font-size:calc(14.5px*var(--k2,1));line-height:1.3}.sa s{color:var(--dim);font-weight:400;font-size:max(var(--m,0px),calc(12.5px*var(--k,1)))}.sa small{color:var(--dim);font-size:max(var(--m,0px),calc(12px*var(--k,1)));white-space:nowrap}
+.sq{height:7px;background:#081022;border-radius:4px;overflow:hidden}.sq u{display:block;height:100%;background:var(--gold)}.sa.gut b{color:var(--green)}.sa.gut .sq u{background:var(--green)}.sa.schl b{color:#ff9a8c}.sa.schl .sq u{background:var(--red)}.sa.gut,.sa.schl{animation:tnew .4s cubic-bezier(.2,1.7,.4,1)}
+.sgo{margin-top:auto;padding:13px 16px;font-size:calc(16px*var(--k2,1));flex:none}.sgo.zu{filter:grayscale(.8) brightness(.75)}
+@media(max-width:1000px){.smith>.bd{grid-template-columns:minmax(0,1fr) 320px}}
+/* Handy im Querformat */
+.mob .smith{width:100%}.mob .smith>header{padding:5px 10px;gap:8px}.mob .smith>header .btn{padding:7px 10px}.mob .smith>.bd{grid-template-columns:minmax(0,1fr) minmax(250px,42%);height:calc(100dvh - 60px);padding:0}
+.mob .swa{display:none}.mob .shd{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}
+.mob .sb{font-size:max(var(--m,0px),calc(12.5px*var(--k,1)));line-height:1.22;padding:5px 9px 7px;border-width:2px;border-radius:12px;max-width:47%}.mob .sb b{font-size:max(var(--m,0px),calc(11px*var(--k,1)));margin-bottom:1px}.mob .sb.kim{left:1.5%;top:2%}.mob .sb.sam{right:1.5%;top:8%}
+.mob .spa{padding:7px 9px;gap:6px}.mob .sli{display:flex;overflow:auto hidden;max-height:none;height:52px;gap:6px;scrollbar-width:none}.mob .sli .gt{width:46px;height:46px;flex:none}.mob .sli .gp{width:38px!important;height:38px!important}
+.mob .shd h3{font-size:calc(16px*var(--k2,1))}.mob .shd small{font-size:max(var(--m,0px),calc(11px*var(--k,1)))}.mob .saf{gap:5px}.mob .sa{padding:6px 9px;gap:3px 8px;min-height:44px}.mob .sa b{font-size:max(var(--m,0px),calc(12.5px*var(--k,1)));line-height:1.2}.mob .sgo{padding:10px;font-size:calc(14.5px*var(--k2,1));position:sticky;bottom:0}
