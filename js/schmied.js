@@ -57,7 +57,7 @@
   const line = (k) => { const T = TALK[k]; let i = Math.floor(Math.random() * T.length); if (i === lastTalk[k] && T.length > 1) i = (i + 1) % T.length; lastTalk[k] = i; return T[i]; };
 
   /* ───────── Kim als Schmied. Füße bei (0,0), Blick nach rechts ───────── */
-  const SKIN = '#eab48e', SKD = '#c98a68', HAIR = '#3b2a22', HAIL = '#6d5142', FADE = '#8d6a56', SHIRT = '#36558f', SHD = '#22365f', LEA = '#9a6236', LED = '#6a3f22', GLOVE = '#5b3a28', STEEL = '#d6e0e8';
+  const SKIN = '#eab48e', SKD = '#c98a68', HAIR = '#33251f', HAIL = '#5f473b', FADE = '#8d6a56', SHIRT = '#36558f', SHD = '#22365f', LEA = '#9a6236', LED = '#6a3f22', GLOVE = '#5b3a28', STEEL = '#d6e0e8';
   const pen = (c, w, f) => { const g = X.g(); g.beginPath(); f(g); g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
   const dot = (x, y, rx, ry, c) => { const g = X.g(); g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fillStyle = c; g.fill(); };
   /* mood: 0 ernst, 1 zufrieden, 2 zerknirscht */
@@ -65,11 +65,12 @@
     P([[-7, -52], [6, -50], [8, -38], [-8, -38]], SKD);
     C(-11.5, -57.5, 3.6, SKIN, 1.6, 4.4); pen(SKD, 1.1, (g) => { g.moveTo(-12.6, -59.5); g.quadraticCurveTo(-10, -58, -11.6, -55.4); });
     /* hohe Stirn, markantes Kinn */
-    P([[-10.5, -60], [-11.5, -76, 1, -77], [13.500, -77, 13.200, -63], [13.800, -56, 11.500, -49.500], [9.500, -45, 6.500, -44.200], [2, -43.600, -0.500, -45.200], [-7, -48.500, -9.500, -54]], SKIN);
+    P([[-10.5, -60], [-11.5, -76, 1, -77], [13.500, -77, 13.200, -63], [13.800, -56, 11.500, -49.500], [9.500, -45, 6.500, -44.200], [2, -43.600, -0.500, -45.200], [-7, -48.500, -9.500, -54]], SKIN, 0);
+    pen('#0a0614', 1.7, (g) => { g.moveTo(13.300, -68); g.quadraticCurveTo(13.900, -56, 11.500, -49.500); g.quadraticCurveTo(9.500, -45, 6.500, -44.200); g.quadraticCurveTo(2, -43.600, -0.500, -45.200); g.quadraticCurveTo(-7, -48.500, -9.300, -53.500); });
     /* sehr kurze Seiten, oben länger und nach hinten zur Seite gekämmt */
     P([[-11, -57.5], [-14, -68, -9, -76], [-3, -78, -3.500, -72], [-6.500, -68, -6, -63], [-8, -61, -8.400, -57]], FADE, 0);
-    P([[-12, -68], [-17, -77, -10, -82], [-3, -89, 6, -85.500], [14, -84, 14.200, -75], [13.500, -72, 12, -71.500], [8, -76.500, 0, -75], [-6, -74, -8, -67.500]], HAIR);
-    [[10.5, -77, 2, -84, -9, -78], [6, -77, -2, -82, -11, -74], [12.500, -78.500, 7, -85, -2, -83.500]].forEach(([a, b, c, d, e, f]) => pen(HAIL, 1.1, (g) => { g.moveTo(a, b); g.quadraticCurveTo(c, d, e, f); }));
+    P([[-12, -68], [-16, -76, -9.500, -80], [-3, -85.500, 5, -83], [13.500, -82, 14, -74.500], [13.500, -72, 12, -71.500], [8, -76.500, 0, -75], [-6, -74, -8, -67.500]], HAIR);
+    [[10.5, -76, 2, -81.500, -8.500, -76.500], [6, -76, -2, -79.500, -10.500, -73], [12, -77.500, 6, -82, -2, -81]].forEach(([a, b, c, d, e, f]) => pen(HAIL, 1.1, (g) => { g.moveTo(a, b); g.quadraticCurveTo(c, d, e, f); }));
     [[1.800, 2.7], [9.6, 2.300]].forEach(([x, r]) => { dot(x, -60.300, r, 1.9, '#fffaf0'); dot(x + 0.7, -60.200, 1.45, 1.8, '#3c4c58'); dot(x + 0.8, -60.200, 0.7, 0.9, INK); pen(INK, 0.9, (g) => { g.moveTo(x - r, -61.300); g.quadraticCurveTo(x, -62.900, x + r, -61.200); }); });
     /* gerade, dunkle Brauen */
     const q = mood === 2 ? -1.4 : mood === 1 ? 0.6 : 0; pen('#2c1d17', 2.1, (g) => { g.moveTo(-2.300, -64.300 - q * 0.3); g.lineTo(4.700, -64.200 + (mood === 2 ? -1.300 : 0.5)); g.moveTo(7.700, -64.200 + (mood === 2 ? -1.300 : 0.5)); g.lineTo(12.700, -64.500 - q); });
@@ -93,7 +94,7 @@
   const POSE = {
     ruhe: (m) => { limb(-13, -42, -18, -30, -9, -22); body(m); limb(13, -42, 21, -33, 24, -44); hammer(24, -44, 0.42); },
     hoch: (m) => { limb(-13, -42, -8, -30, 20, -28); body(m); limb(13, -42, 21, -53, 14, -68); hammer(14, -68, -0.62); },
-    tief: (m) => { limb(-13, -42, -6, -30, 20, -27); at(1.5, 1, 1, () => body(m)); limb(14, -41, 24, -38, 32, -34); hammer(32, -34, 1.35); },
+    tief: (m) => { limb(-13, -42, -6, -30, 20, -27); at(1.5, 1, 1, () => body(m)); limb(13, -42, 9, -30, 18, -44); hammer(18, -44, 1.5); },
   };
   const body = (m) => { torsoK(); head(m); };
   const frames = {}, FW = 190, FH = 170, FX = 84, FY = 150;
@@ -136,7 +137,7 @@
       const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; if (cv.width !== Math.round(w * Q) || cv.height !== Math.round(h * Q)) { cv.width = Math.round(w * Q); cv.height = Math.round(h * Q); }
       const s = Math.min(w / 370, h / 330), bs = Math.max(s, w / (BW - 10), (h - 30 * s) / BY), fq = s * Q > 1.9 ? 4 : 2.500, t = calm ? 0 : now / 1000; x.setTransform(Q, 0, 0, Q, 0, 0); x.imageSmoothingQuality = 'high';
       const jolt = calm ? 0 : S.jolt * 5; S.jolt = Math.max(0, S.jolt - dt * 6); x.translate(w / 2, h - 34 * s + jolt);
-      x.save(); x.translate(22 * s, 0); x.scale(bs, bs); x.drawImage(extra('raum', BW, BH, 1.250, BW / 2, BY, room, '#ff9a3c'), -BW / 2, -BY, BW, BH); x.restore();
+      x.save(); x.translate(58 * s, 0); x.scale(bs, bs); x.drawImage(extra('raum', BW, BH, 1.250, BW / 2, BY, room, '#ff9a3c'), -BW / 2, -BY, BW, BH); x.restore();
       x.scale(s, s); x.globalCompositeOperation = 'lighter'; const fl = 0.2 + (calm ? 0 : 0.05 * Math.sin(t * 7.300) + 0.03 * Math.sin(t * 17)) + S.jolt * 0.25, gr = x.createRadialGradient(-210, -100, 0, -210, -100, 330); gr.addColorStop(0, 'rgba(255,130,40,' + fl + ')'); gr.addColorStop(1, 'rgba(255,90,20,0)'); x.fillStyle = gr; x.fillRect(-480, -400, 960, 460); x.globalCompositeOperation = 'source-over';
       const sh = (a, b, r) => { x.fillStyle = 'rgba(8,4,20,.5)'; x.beginPath(); x.ellipse(a, b, r, r * 0.2, 0, 0, 7); x.fill(); }; sh(-84, 4, 44); sh(4, 12, 46); sh(116, 6, 42);
       const br = Math.sin(t * 2.100) * 0.008, put = (c, X0, Y0, k, W, H, OX, OY, b, f) => { x.save(); x.translate(X0, Y0); x.scale(k * f, k * (1 + b)); x.drawImage(c, -OX, -OY, W, H); x.restore(); };
@@ -165,9 +166,9 @@
         $('.gsc').innerHTML = icon('gem', '#7fd6ff', 18) + b.sc + ' Splitter'; $('.cts').innerHTML = Object.values(CMDS).map((k) => '<button class="ct' + (k.id === cmd ? ' on' : '') + '" data-c="' + k.id + '" style="--c:' + k.col + '" title="' + k.name + '" aria-label="' + k.name + '" ' + (k.lvl > lvl || busy ? 'disabled' : '') + '>' + icon(k.icon, '#fff', 21) + '</button>').join('');
         if (g && row >= g.a.length) row = 0; S.src = g ? (H.gearPic(g, 92).match(/src="([^"]+)"/) || [])[1] || '' : '';
         $('.spa').innerHTML = !g ? '<p class="gw">Für ' + CMDS[cmd].name + ' liegt noch keine Ausrüstung im Lager.</p>' : '<div class="sli">' + Z.map((x) => '<button class="gt' + (x.n === sel ? ' on' : '') + (own(cmd, x) ? ' eq' : '') + '" data-g="' + x.n + '" style="--q:' + Ge.Q[x.q].col + '" aria-label="' + Ge.name(x) + '" ' + (busy ? 'disabled' : '') + '>' + H.gearPic(x, 46) + '</button>').join('') + '</div>'
-          + '<div class="shd" style="--q:' + Ge.Q[g.q].col + '"><h3>' + Ge.name(g) + '</h3><small>' + Ge.Q[g.q].name + ', ' + Ge.SLOTS[g.s].name + (g.l ? ', Stufe ' + g.l : '') + '</small></div><p class="gw">Wähle die Eigenschaft, die neu gewürfelt wird:</p><div class="saf" role="radiogroup">'
+          + '<div class="shd" style="--q:' + Ge.Q[g.q].col + '"><h3>' + Ge.name(g) + '</h3><small>' + Ge.Q[g.q].name + ', ' + Ge.SLOTS[g.s].name + (g.l ? ', Stufe ' + g.l : '') + '</small></div><p class="gw swa">Wähle die Eigenschaft, die neu gewürfelt wird:</p><div class="saf" role="radiogroup">'
           + g.a.map((a, i) => { const R = res && res.i === i ? res : null; return '<button role="radio" aria-checked="' + (i === row) + '" class="sa' + (i === row ? ' on' : '') + (R ? (R.good ? ' gut' : ' schl') : '') + '" data-r="' + i + '" ' + (busy ? 'disabled' : '') + '>' + (R ? '<s>' + text(g, R.old) + '</s>' : '') + '<b>' + text(g, a) + '</b><i class="sq" title="Güte des Wurfs"><u style="width:' + pure(g, a) + '%"></u></i><small>Güte ' + pure(g, a) + ' von 100</small></button>'; }).join('') + '</div>'
-          + '<button class="btn pri sgo' + (b.sc < cost ? ' zu' : '') + '" data-hit ' + (busy ? 'disabled' : '') + '>' + (busy ? 'Kim hämmert …' : 'Umschmieden für ' + cost + ' Splitter') + '</button><p class="gw">Das neue Ergebnis ersetzt das alte sofort. Jeder weitere Versuch an diesem Teil kostet mehr.' + (g.u || g.e ? ' Der besondere Effekt bleibt, wie er ist.' : '') + '</p>';
+          + '<button class="btn pri sgo' + (b.sc < cost ? ' zu' : '') + '" data-hit ' + (busy ? 'disabled' : '') + '>' + (busy ? 'Kim hämmert …' : 'Umschmieden für ' + cost + ' Splitter') + '</button><p class="gw">Ersetzt den alten Wert sofort. Jeder weitere Versuch kostet mehr.' + (g.u || g.e ? ' Der besondere Effekt bleibt, wie er ist.' : '') + '</p>';
         const li = $('.sli'); if (li) li.scrollTop = y;
       };
       const hit = () => {
