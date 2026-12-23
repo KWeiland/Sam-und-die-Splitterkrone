@@ -280,6 +280,7 @@
     belt: 'M1 8h7v8H1zm15 0h7v8h-7zM8 6h8v12H8zm2 3v6h4V9z',
     glove: 'M6 10V5c0-2 2-2 2 0V3c0-2 3-2 3 0v0c0-2 3-2 3 0v2c0-2 3-1 3 1v7l2-2c2-1 3 1 2 2l-5 6v4H7v-5c-1-2-1-5-1-8z',
     magnet: 'M3 3h6v9a3 3 0 0 0 6 0V3h6v9a9 9 0 0 1-18 0zm0 3h6v2H3zm12 0h6v2h-6z',
+    mark: 'M6 2h12v20l-6-5-6 5z',
     boot: 'M7 2h8v10l6 3c1 1 1 2 1 4H7zM7 20h15v2H7z',
     cap: 'M3 15C3 8 7 4 12 4s8 4 8 8l3 3c1 1 0 2-1 2-4-2-8-2-11-1-3 0-6 1-8 1zM11 2h2v2h-2z',
     lock: 'M7 10V7a5 5 0 0 1 10 0v3h2v11H5V10zm3 0h4V7a2 2 0 0 0-4 0z',

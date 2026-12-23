@@ -139,7 +139,7 @@
       const isU = f.k === 'ring' || f.k === 'sigil' || f.under; if (under && !isU || !under && f.under) continue;
       const k = (V.time - f.t0) * V.fxSpeed / f.d; if (k >= 1 || k < 0) continue; const o = 1 - k; x.save();
       if (f.boom) { shake = V.calm ? 0 : f.boom; f.boom = 0; if (!V.calm) Fx.ringStart(f); }
-      if (f.k === 'num') { if (!under) { x.globalAlpha = Math.min(1, o * 2.4); const y = f.y - (f.slow ? 14 : 42) * (1 - o * o), z = f.z * (f.crit ? 1.3 : 1) * (k < 0.14 ? 1.5 - k * 3.6 : 1); x.font = '700 ' + z.toFixed(0) + 'px Bahnschrift, "DIN Condensed", "Arial Narrow", sans-serif'; x.textAlign = 'center'; x.lineWidth = z * 0.2; x.strokeStyle = 'rgba(14,6,34,.9)'; const s = f.crit ? f.s + '!' : String(f.s); x.strokeText(s, f.x, y); x.fillStyle = f.crit ? '#ffd83a' : f.col; x.fillText(s, f.x, y); } }
+      if (f.k === 'num') { if (!under) { x.globalAlpha = Math.min(1, o * 2.4); const y = f.y - (f.slow ? 14 : 42) * (1 - o * o), z = f.z * (V.big || 1) * (f.crit ? 1.3 : 1) * (k < 0.14 ? 1.5 - k * 3.6 : 1); x.font = '700 ' + z.toFixed(0) + 'px Bahnschrift, "DIN Condensed", "Arial Narrow", sans-serif'; x.textAlign = 'center'; x.lineWidth = z * 0.2; x.strokeStyle = 'rgba(14,6,34,.9)'; const s = f.crit ? f.s + '!' : String(f.s); x.strokeText(s, f.x, y); x.fillStyle = f.crit ? '#ffd83a' : f.col; x.fillText(s, f.x, y); } }
       else if (f.k === 'ring') Fx.ring(x, f, k, under);
       else if (f.k === 'sp') Fx.spell(x, f, k);
       else if (f.k === 'sigil') { if (under && f.a.px != null) Fx.sigil(x, f, k, f.a); }

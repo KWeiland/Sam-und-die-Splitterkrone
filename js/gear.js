@@ -126,12 +126,17 @@
 
   /* ───────── Truhen: nur durch Spielen, der Lohn der Partie bestimmt die Art ───────── */
   Ge.BOX = [
-    { name: 'Holztruhe', from: 12, odds: [76, 22, 2, 0, 0], n: 1, sc: 3 },
-    { name: 'Eisentruhe', from: 45, odds: [45, 41, 10, 1, 3], n: 1, sc: 7 },
-    { name: 'Goldtruhe', from: 95, odds: [14, 49, 26, 5, 6], n: 2, sc: 14 },
-    { name: 'Kronentruhe', from: 170, odds: [0, 37, 40, 13, 10], n: 2, sc: 28 },
+    { name: 'Holztruhe', from: 12, odds: [80, 19, 1, 0, 0], n: 1, sc: 3 },
+    { name: 'Eisentruhe', from: 45, odds: [54, 39, 6, 0, 1], n: 1, sc: 7 },
+    { name: 'Goldtruhe', from: 95, odds: [24, 53.5, 19, 0.5, 3], n: 2, sc: 14 },
+    { name: 'Kronentruhe', from: 170, odds: [6, 53, 33, 2.5, 5.5], n: 2, sc: 28 },
     { name: 'Erbtruhe', from: Infinity, odds: [0, 0, 0, 0, 1], n: 1, sc: 10 },
   ];
+  /* Grundlohn je Platz, Chance je Fundstück und je Truhe, dazu die Regel für die Erbtruhe: die Anzeige im Spiel liest genau diese Werte */
+  Ge.PLACE = [0, 100, 72, 56, 44, 30, 20, 12, 8];
+  Ge.odds = (t, q) => Ge.BOX[t].odds[q] / Ge.BOX[t].odds.reduce((a, x) => a + x, 0);
+  Ge.chance = (t, q) => 1 - Math.pow(1 - Ge.odds(t, q), Ge.BOX[t].n);
+  Ge.heir = (cm, cmd, diff) => { const k = (id) => (cm[id] && cm[id].k != null ? cm[id].k : -1); return diff >= 1 && diff > k(cmd) && (diff === 4 || !Object.keys(cm).some((id) => k(id) >= 1)); };
   Ge.boxFor = (gain) => { let t = -1; Ge.BOX.forEach((b, i) => { if (gain >= b.from) t = i; }); return t; };
   Ge.roll = (r, q, n, cmd, have) => {
     if (q === 4) { const K = Object.keys(Ge.UNI), M = cmd && (AB.rnd(r) < 0.6 || cmd[0] === '!') ? K.filter((k) => Ge.UNI[k].cmd === cmd.replace('!', '')) : K, N = M.filter((k) => !(have || []).includes(k)), u = AB.pick(r, N.length ? N : M), L = AB.sample(r, Object.keys(Ge.AFF).filter((k) => Ge.fits(k, 5)), 2); return { n, s: 5, b: 0, q: 4, l: 0, a: L.map((k) => [k, 40 + AB.rint(r, 61)]), u, neu: 1 }; }
