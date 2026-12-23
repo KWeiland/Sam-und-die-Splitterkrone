@@ -4902,6 +4902,40 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
     if (!valid(g)) return no('Dieser Spielstand lässt sich nicht lesen.'); const old = G;
     try { G = JSON.parse(JSON.stringify(g)); enter(); toast('Spielstand geladen: Runde ' + K.label(G.r)); } catch (e) { G = old; toMenu(); no('Dieser Spielstand lässt sich nicht laden.'); }
   }
+  /* ── Sicherungsdatei: ganzer Fortschritt samt Spielständen. Fremde Dateien Feld für Feld prüfen, Unbekanntes fällt weg ── */
+  const num = (x, a, b) => Math.min(b, Math.max(a, Math.floor(+x) || 0)), own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const pickKeys = (o, ok, f) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k]) => ok(k)).map(([k, v]) => [k, f(v, k)]));
+  const isCmd = (k) => own(CMDS, k), isUnit = (k) => own(UNITS, k), isMut = (k) => own(MUTS, k);
+  function cleanMeta(m) {
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return null; const big = 1e7, z = m.set || {}, vol = (x, d) => (x == null || !(+x >= 0) ? d : Math.min(1, +x));
+    const o = { xp: num(m.xp, 0, big), games: num(m.games, 0, big), wins: num(m.wins, 0, big), top4: num(m.top4, 0, big), best: num(m.best, 0, 8), asc: num(m.asc, 0, 10), v2: 1, gift: 1 };
+    o.cmds = pickKeys(m.cmds, isCmd, (v) => num(v, 0, big)); o.seen = pickKeys(m.seen, isUnit, (v) => num(v, 1, big)); o.ach = pickKeys(m.ach, (k) => AB.ACH.some((a) => a.id === k), (v) => num(v, 1, 1e14));
+    o.daily = pickKeys(m.daily, (k) => /^\d{4}-\d{1,2}-\d{1,2}$/.test(k), (v) => num(v, 1, 8)); o.rel = pickKeys(m.rel, (k) => own(AB.RELIC, k), (v) => num(v, 1, 1e14)); o.seal = pickKeys(m.seal, isMut, (v) => num(v, 1, 1e14));
+    o.cm = pickKeys(m.cm, isCmd, (v, k) => ({ xp: num(v && v.xp, 0, big), k: num(v && v.k != null ? v.k : -1, -1, 4), t: AB.talClean(k, v && v.t) }));
+    o.hist = (Array.isArray(m.hist) ? m.hist : []).filter((h) => h && isCmd(h.cmd) && AB.DIFFS[h.diff] && /^[\d-]{1,9}$/.test(h.r) && Array.isArray(h.units) && h.units.every(isUnit)).slice(0, 20).map((h) => ({ place: num(h.place, 1, 8), cmd: h.cmd, diff: num(h.diff, 0, 4), r: String(h.r), units: h.units.slice(0, 20), d: num(h.d, 0, 1e14) }));
+    o.paid = (Array.isArray(m.paid) ? m.paid : []).filter((x) => typeof x === 'number' || (typeof x === 'string' && /^[\w:.-]{1,60}$/.test(x))).slice(0, 200);
+    o.set = { sfx: vol(z.sfx, 0.5), music: vol(z.music, 0.25), calm: !!z.calm, hints: z.hints !== false, speed: [1, 2, 4].includes(z.speed) ? z.speed : 1 }; return o;
+  }
+  function readBackup(j) {
+    const f = j && j.alles, meta = f && cleanMeta(f.meta); if (!meta) return null; const s = f.setup || {}, slot = (x) => (x && valid(x.g) ? { t: num(x.t, 0, 1e14), g: x.g } : null);
+    const o = { meta, setup: { cmd: isCmd(s.cmd) ? s.cmd : 'sam', diff: num(s.diff, 0, 4), arena: AB.ARENAS.some((a) => a.id === s.arena) ? s.arena : 'weihnacht', muts: (Array.isArray(s.muts) ? s.muts : []).filter(isMut), asc: num(s.asc, 0, 10), rel: own(AB.RELIC, s.rel) ? s.rel : null }, slots: Array.from({ length: SLOTS }, (_, i) => slot(Array.isArray(f.slots) && f.slots[i])) };
+    if (valid(f.save)) o.save = f.save; if (slot(f.prev)) o.prev = slot(f.prev); return o;
+  }
+  const PARTS = ['meta', 'setup', 'slots', 'save', 'prev'];
+  function writeBackup() {
+    const alles = { meta: M, setup, slots: slots(), save: store.get('save', null), prev: store.get('prev', null) }, d = new Date(), two = (n) => String(n).padStart(2, '0'), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ spiel: 'splitterkrone', t: Date.now(), g: alles.save, alles })], { type: 'application/json' })); a.download = 'Splitterkrone-Sicherung-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Gesichert. Die Datei liegt in deinem Download-Ordner.');
+  }
+  function takeBackup(B) {
+    const raw = {}; try { PARTS.forEach((k) => { raw[k] = localStorage.getItem('sk_' + k); }); } catch (e) { return no('Der Browser gibt den Speicher nicht frei.'); }
+    if (PARTS.every((k) => (B[k] ? store.set(k, B[k]) : (store.del(k), true)))) { try { sessionStorage.setItem('sk_neu', '1'); } catch (e) { /* nur die Meldung entfällt */ } return location.reload(); }
+    PARTS.forEach((k) => { store.del(k); }); PARTS.forEach((k) => { if (raw[k] != null) try { localStorage.setItem('sk_' + k, raw[k]); } catch (e) { /* war vorher auch da */ } }); no('Der Browser hat zu wenig Platz. Es wurde nichts verändert.');
+  }
+  function askBackup(B, t) {
+    const line = (m, sl, sv) => { const n = sl.filter(Boolean).length, k = Object.values(m.cm || {}).reduce((q, x) => q + (x.k || 0) + 1, 0); return '<p>Ruhmstufe ' + AB.accLevel(m.xp).l + '<br>' + m.games + (m.games === 1 ? ' Partie, ' : ' Partien, ') + m.wins + (m.wins === 1 ? ' Sieg' : ' Siege') + '<br>' + k + (k === 1 ? ' Krone, ' : ' Kronen, ') + Object.keys(m.rel || {}).length + (Object.keys(m.rel || {}).length === 1 ? ' Relikt<br>' : ' Relikte<br>') + n + (n === 1 ? ' Spielstand' : ' Spielstände') + (sv ? '<br>Laufende Partie: Runde ' + K.label(sv.r) : '') + '</p>'; };
+    const sv = store.get('save', null);
+    modal(win('Fortschritt ersetzen?', '<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px"><div><h3>In der Datei</h3>' + line(B.meta, B.slots, B.save) + (t ? '<small style="color:var(--dim)">Gesichert am ' + when(t) + '</small>' : '') + '</div><div><h3>Auf diesem Gerät</h3>' + line(M, slots(), sv && valid(sv) ? sv : null) + '</div></div><p style="margin-top:14px">Der Fortschritt auf diesem Gerät wird vollständig durch die Datei ersetzt.</p><div class="choices" style="margin-top:16px;justify-content:flex-start;flex-wrap:wrap"><button class="btn pri" data-all>Alles ersetzen</button>' + (B.save ? '<button class="btn" data-one>Nur die Partie laden</button>' : '') + '<button class="btn" data-no>Abbrechen</button></div>'), { id: 'saves', click: (b) => { const d = b.dataset; if (d.all != null) takeBackup(B); if (d.one != null) { if (G || sv) keep(); load(B.save); } if (d.no != null) saves(); } });
+  }
   const current = () => (G && last ? JSON.parse(last) : null);
   function saves(ask) {
     if (G && G.phase === 'over') return; if (G) save(); const L = slots(), cur = current(), auto = store.get('save', null), prev = store.get('prev', null);
@@ -4912,16 +4946,16 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
     if (auto && valid(auto)) h += row('Automatisch', info(auto), G ? '<i>läuft gerade</i>' : '<button class="btn pri" data-la>Fortsetzen</button>', 'au');
     if (ok(prev)) h += row('Vorige Partie', info(prev.g, prev.t), '<button class="btn" data-lp>Laden</button>', 'au');
     L.forEach((s, i) => { h += ok(s) ? row('Platz ' + (i + 1), info(s.g, s.t), ask === 'd' + i ? '<button class="btn bad on" data-dy="' + i + '">Wirklich löschen</button><button class="btn" data-no>Abbrechen</button>' : ask === 'o' + i ? '<button class="btn pri" data-sy="' + i + '">Überschreiben</button><button class="btn" data-no>Abbrechen</button>' : '<button class="btn" data-l="' + i + '">Laden</button>' + (cur ? '<button class="btn" data-so="' + i + '">Hier speichern</button>' : '') + '<button class="btn bad" data-de="' + i + '" aria-label="Platz ' + (i + 1) + ' löschen">Löschen</button>') : row('Platz ' + (i + 1), '<span class="si"><small>Leer</small></span><span class="tm"></span>', cur ? '<button class="btn pri" data-sy="' + i + '">Hier speichern</button>' : '', 'em'); });
-    h += '<div class="choices" style="margin-top:16px;justify-content:flex-start">' + (cur || auto ? '<button class="btn" data-ex>Als Datei sichern</button>' : '') + '<button class="btn" data-im>Aus Datei laden</button>' + (G ? '' : '<button class="btn bad" data-reset>Alles zurücksetzen</button>') + '<input type="file" id="sfile" accept=".json,application/json" hidden></div>';
+    h += '<div class="choices" style="margin-top:16px;justify-content:flex-start">' + '<button class="btn" data-ex>Als Datei sichern</button><button class="btn" data-im>Aus Datei laden</button>' + (G ? '' : '<button class="btn bad" data-reset>Alles zurücksetzen</button>') + '<input type="file" id="sfile"' + (coarse ? '' : ' accept=".json,application/json"') + ' hidden></div><p style="margin-top:10px;color:var(--dim)">Die Datei enthält alles: Talente, Kronen, Relikte, Erfolge und alle Spielstände. So nimmst du deinen Fortschritt in einen anderen Browser oder auf ein anderes Gerät mit.</p>';
     modal(win('Spielstände', h), { id: 'saves', click: (b) => {
       const d = b.dataset, put = (i, v, t) => { const N = slots(); N[i] = v; if (store.set('slots', N)) { Au.play(v ? 'magic' : 'click'); toast(t); } else no('Speichern hat nicht geklappt: Der Browser gibt keinen Platz frei. Nutze „Als Datei sichern“.'); saves(); };
       if (d.la != null) return load(auto); if (d.lp != null) { const g = prev.g; if (!G) keep(); return load(g); } if (d.l != null) { if (G || auto) keep(); return load(L[+d.l].g); }
       if (d.so != null) return saves('o' + d.so); if (d.de != null) return saves('d' + d.de); if (d.no != null) return saves();
       if (d.sy != null) return put(+d.sy, { t: Date.now(), g: cur }, 'Gespeichert auf Platz ' + (+d.sy + 1)); if (d.dy != null) return put(+d.dy, null, 'Platz ' + (+d.dy + 1) + ' ist wieder frei');
-      if (d.ex != null) { const g = cur || auto, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ spiel: 'splitterkrone', t: Date.now(), g })], { type: 'application/json' })); a.download = 'Splitterkrone-Runde-' + K.label(g.r) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Die Datei liegt in deinem Download-Ordner.'); }
+      if (d.ex != null) writeBackup();
       if (d.im != null) $('#sfile').click(); if (d.reset != null) return resetAll();
     } });
-    $('#sfile').onchange = (e) => { const f = e.target.files[0]; if (!f || f.size > 2e6) return no('Das ist keine Spielstand-Datei.'); f.text().then((t) => { let j = null; try { j = JSON.parse(t); } catch (x) { /* unten gemeldet */ } if (!j || !valid(j.g)) return no('Das ist keine Spielstand-Datei.'); if (G || auto) keep(); load(j.g); }); };
+    $('#sfile').onchange = (e) => { const f = e.target.files[0]; if (!f || f.size > 2e7) return no('Das ist keine Spielstand-Datei.'); f.text().then((t) => { let j = null; try { j = JSON.parse(t); } catch (x) { /* unten gemeldet */ } const B = readBackup(j); if (B) { if (M.games || M.xp || slots().some(Boolean) || store.get('save', null)) askBackup(B, num(j.t, 0, 1e14)); else takeBackup(B); return; } if (!j || !valid(j.g)) return no('Das ist keine Spielstand-Datei.'); if (G || auto) keep(); load(j.g); }); };
   }
   function profile() {
     const a = AB.accLevel(M.xp);
@@ -4982,7 +5016,9 @@ h1,h2,h3,.head,#phase,.lv,.gold,.btn,.card .nm,.pl .hpn,#rounds b,.tabs button{f
   }
 
   /* ═════════ Start ═════════ */
-  V.init(board); audio(); renderMenu(); requestAnimationFrame(frame); gift();
+  V.init(board); audio(); renderMenu(); requestAnimationFrame(frame);
+  let neu = null; try { neu = sessionStorage.getItem('sk_neu'); sessionStorage.removeItem('sk_neu'); } catch (e) { /* ohne Meldung weiter */ }
+  if (neu) toast('Dein Fortschritt ist da.'); else gift();
   /* Zugriff für Tests in der Browserkonsole */
   AB.debug = { get G() { return G; }, get st() { return st; }, get F() { return F; }, fight, begin, enter: (g) => { G = g; G.log = G.log || {}; enter(); }, render };
 })(globalThis.AB);
