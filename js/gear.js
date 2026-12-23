@@ -136,8 +136,8 @@
   Ge.BOX = [
     { name: 'Holztruhe', from: 12, odds: [80, 19, 1, 0, 0], n: 1, sc: 3 },
     { name: 'Eisentruhe', from: 45, odds: [54, 39.5, 6, 0, 0.5], n: 1, sc: 7 },
-    { name: 'Goldtruhe', from: 95, odds: [25, 54.4, 19, 0.3, 1.3], n: 2, sc: 14 },
-    { name: 'Kronentruhe', from: 170, odds: [7, 55, 35, 1, 2], n: 2, sc: 28 },
+    { name: 'Goldtruhe', from: 95, odds: [25, 54, 19, 0.3, 1.7], n: 2, sc: 14 },
+    { name: 'Kronentruhe', from: 170, odds: [7, 54.4, 35, 1, 2.6], n: 2, sc: 28 },
     { name: 'Erbtruhe', from: Infinity, odds: [0, 0, 0, 0, 1], n: 1, sc: 10 },
   ];
   /* Grundlohn je Platz, Chance je Fundstück und je Truhe, dazu die Regel für die Erbtruhe: die Anzeige im Spiel liest genau diese Werte */
@@ -149,7 +149,7 @@
   Ge.chance = (t, q, L) => 1 - Math.pow(1 - Ge.odds(t, q, L), Ge.BOX[t].n);
   Ge.heir = (cm, cmd, diff) => { const k = (id) => (cm[id] && cm[id].k != null ? cm[id].k : -1); return diff >= 1 && diff > k(cmd) && (diff === 4 || !Object.keys(cm).some((id) => k(id) >= 1)); };
   Ge.boxFor = (gain) => { let t = -1; Ge.BOX.forEach((b, i) => { if (gain >= b.from) t = i; }); return t; };
-  Ge.TWIN = 0.25;
+  Ge.TWIN = 0.2;
   Ge.roll = (r, q, n, cmd, have) => {
     if (q === 4) {
       /* have = Erbstücke im Lager. Fehlende kommen bevorzugt, ab und zu aber ein Doppeltes, das sich noch zum Erwecken lohnt */

@@ -44,7 +44,7 @@ Spielstände (Knopf „Speichern“ oder Taste S) und Fortschritt liegen im Spei
 ## Dauerhafter Fortschritt
 
 - `js/talents.js`: Talentbäume der 11 Kommandanten, Relikte, Kronenlast und die Berechnung des Lohns.
-- `js/gear.js`: Ausrüstung und Truhen (sechs Plätze, Eigenschaften, Eigenarten, Erbstücke der Kommandanten in `Ge.UNI`, Seltenheiten, Aufwerten, Prüfung). Truhenchancen in `Ge.BOX`, Regel für Erbtruhen in `Ge.heir`; Erwecken doppelter Erbstücke in `Ge.awaken` (Werte je Erweckung oben in `V`, Anteil der Doppelten in `Ge.TWIN`); das Fenster „Lohn und Beute“ liest dieselben Werte.
+- `js/gear.js`: Ausrüstung und Truhen (sechs Plätze, Eigenschaften, Eigenarten, Erbstücke der Kommandanten in `Ge.UNI`, Seltenheiten, Aufwerten, Prüfung). Truhenchancen in `Ge.BOX`, Regel für Erbtruhen in `Ge.heir`; Erwecken doppelter Erbstücke in `Ge.awaken` (Werte je Erweckung oben in `V`, Anteil der Doppelten in `Ge.TWIN`), Seelenbindung in `Ge.wear` und `Ge.bind`, Umschmieden in `Ge.reforge`; das Fenster „Lohn und Beute“ liest dieselben Werte.
 - `js/intro.js`: Intro-Video vor dem Start, erwartet `video/intro.mp4`.
 - `js/gear-ui.js`: gezeichnete Teile und Truhen, Fenster für Ausrüstung und zum Öffnen.
 - `js/halle.js`: Fenster für Talente, Kronen, Relikte und Sonderregeln sowie die Abrechnung nach der Partie.

@@ -162,8 +162,8 @@
   /* ───────── Kronenlast: nach einem Sieg auf der Kronenprüfung, jede Stufe enthält alle vorigen ───────── */
   AB.ASC = [
     { d: 'Gegner sind 3 % stärker.', pw: 0.03 }, { d: 'Du beginnst mit 90 Leben.', hp: 90 }, { d: 'Gegner sind weitere 3 % stärker.', pw: 0.03 },
-    { d: 'Niederlagen kosten 1 Leben mehr.', soften: -1 }, { d: 'Gegner erhalten 1 Gold mehr pro Runde.', gold: 1 }, { d: 'Gegner sind weitere 3 % stärker.', pw: 0.03 },
-    { d: 'Du beginnst mit 80 Leben.', hp: 80 }, { d: 'Dein Zinslimit sinkt um 1 Gold.', int: -1 }, { d: 'Gegner beginnen mit einem fertigen Gegenstand.', item: 1 }, { d: 'Gegner sind weitere 6 % stärker.', pw: 0.06 },
+    { d: 'Niederlagen kosten 1 Leben mehr.', soften: -1 }, { d: 'Gegner erhalten 1 Gold mehr pro Runde.', gold: 1 }, { d: 'Gegner sind weitere 5 % stärker.', pw: 0.05 },
+    { d: 'Du beginnst mit 80 Leben.', hp: 80 }, { d: 'Dein Zinslimit sinkt um 1 Gold.', int: -1 }, { d: 'Gegner beginnen mit einem fertigen Gegenstand.', item: 1 }, { d: 'Gegner sind weitere 10 % stärker.', pw: 0.1 },
   ];
   AB.ascSum = (G, k) => { let s = 0; for (let i = 0; i < (G.asc || 0); i++) s += AB.ASC[i][k] || 0; return s; };
 
