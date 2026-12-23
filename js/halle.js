@@ -8,7 +8,7 @@
 
   AB.Halle = (c) => {
     const { M, setup, modal, win, Au } = c, H = {};
-    M.cm = M.cm || {}; M.rel = M.rel || {}; M.seal = M.seal || {}; M.asc = M.asc || 0; M.paid = M.paid || []; M.gear = AB.Gear.cleanBag(M.gear || AB.Gear.welcome(M));
+    M.cm = M.cm || {}; M.rel = M.rel || {}; M.seal = M.seal || {}; M.asc = M.asc || 0; M.paid = M.paid || []; M.gear = AB.Gear.migrate(AB.Gear.cleanBag(M.gear || Object.assign({ v: 1 }, AB.Gear.welcome(M))), M);
     /* Gespeicherte Werte prüfen; ältere Siege aus der Chronik zählen nachträglich */
     if (!M.v2) { M.v2 = 1; M.hist.forEach((h) => { if (h.place === 1 && CMDS[h.cmd]) { const m = (M.cm[h.cmd] = M.cm[h.cmd] || { xp: 0, k: -1, t: {} }); m.k = Math.max(m.k, h.diff); } }); }
     H.cm = (id) => { const m = (M.cm[id] = M.cm[id] || { xp: 0, k: -1, t: {} }); m.t = AB.talClean(id, m.t); return m; };
@@ -79,9 +79,9 @@
       out.gain = out.again ? 0 : Math.round(base * AB.mulTotal(x) * (G.daily ? 1.5 : 1)); if (out.again) return out;
       M.paid.push(G.seed); M.paid = M.paid.slice(-80); m.xp += out.gain; const l1 = AB.master(m.xp).l; out.x = x;
       if (l1 > l0) out.neu.push(['star', CMDS[p.cmd].col, (l1 - l0 === 1 ? 'Ein neuer Talentpunkt' : l1 - l0 + ' neue Talentpunkte') + ' für ' + CMDS[p.cmd].name]);
-      { const t = AB.Gear.boxFor(out.gain); if (t >= 0) { M.gear.box.push([t, Math.floor(Math.random() * 4e9) + 1]); out.box = t; out.neu.push(['chest', AB.Gear.BOXCOL[t], AB.Gear.BOX[t].name + ' mit Ausrüstung']); } }
+      { const t = AB.Gear.boxFor(out.gain); if (t >= 0) { M.gear.box.push([t, Math.floor(Math.random() * 4e9) + 1, p.cmd]); out.box = t; out.neu.push(['chest', AB.Gear.BOXCOL[t], AB.Gear.BOX[t].name + ' mit Ausrüstung']); } }
       if (place === 1) {
-        if (G.diff > m.k) { m.k = G.diff; out.neu.push(['crown', CROWN[G.diff], 'Krone „' + DIFFS[G.diff].name + '“ für ' + CMDS[p.cmd].name]); }
+        if (G.diff > m.k) { if (G.diff >= 1) { M.gear.box.push([4, Math.floor(Math.random() * 4e9) + 1, p.cmd]); out.box = 4; out.neu.push(['chest', AB.Gear.BOXCOL[4], 'Erbtruhe für ' + CMDS[p.cmd].name]); } m.k = G.diff; out.neu.push(['crown', CROWN[G.diff], 'Krone „' + DIFFS[G.diff].name + '“ für ' + CMDS[p.cmd].name]); }
         if (G.diff >= 1) G.muts.forEach((u) => { if (!M.seal[u]) { M.seal[u] = Date.now(); out.neu.push([MUTS[u].icon, '#ffc53a', 'Regelsiegel „' + MUTS[u].name + '“']); } });
         if (G.diff === 4 && M.asc < 10 && (G.asc || 0) >= M.asc) { M.asc = (G.asc || 0) + 1; out.neu.push(['flame', '#ff6a55', 'Kronenlast ' + M.asc + ' steht dir offen']); }
       }

@@ -6,7 +6,7 @@ const path = require('path');
 const AB = globalThis.AB, K = AB.Game, d = +process.argv[2] || 0, N = +process.argv[3] || 40, FULL = +process.argv[4] || 0, ASC = +process.argv[5] || 0, CM = process.argv[6] ? process.argv[6].split(',') : FULL ? Object.keys(AB.CMDS) : ['brannt', 'aurelia', 'orin'], GQ = process.argv[7] ? +process.argv[7] : -1, GL = +process.argv[8] || 0, P = [];
 let end = 0;
 for (let s = 1; s <= N; s++) {
-  const G = K.create({ seed: s * 104729, diff: d, cmd: CM[s % CM.length], asc: ASC, tal: FULL ? Object.fromEntries(AB.TREES[CM[s % CM.length]].filter((x) => !x.pick || x.i % 2 === (s >> 1) % 2).map((x) => [x.i, x.max])) : null, rel: FULL ? 'beutel' : null, gear: GQ >= 0 ? AB.Gear.sample(s, GQ, GL) : null }), me = G.players[0], as = (f) => { const x = G.diff; G.diff = 2; f(); G.diff = x; };
+  const G = K.create({ seed: s * 104729, diff: d, cmd: CM[s % CM.length], asc: ASC, tal: FULL ? Object.fromEntries(AB.TREES[CM[s % CM.length]].filter((x) => !x.pick || x.i % 2 === (s >> 1) % 2).map((x) => [x.i, x.max])) : null, rel: FULL ? 'beutel' : null, gear: GQ >= 0 ? AB.Gear.sample(s, GQ, GL, GQ > 1 ? CM[s % CM.length] : null) : null }), me = G.players[0], as = (f) => { const x = G.diff; G.diff = 2; f(); G.diff = x; };
   for (;;) {
     as(() => {
       if (G.offer) { K.takeAug(G, me, AB.AI.pickAug(G, me, G.offer.list)); G.offer = null; }

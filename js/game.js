@@ -41,6 +41,7 @@
   K.freeHex = (p, rows) => { for (const r of rows || [0, 1, 2, 3]) for (const c of [3, 2, 4, 1, 5, 0, 6]) if (!K.at(p, c, r)) return { c, r }; return null; };
 
   K.gold = (p, n) => { p.gold = Math.max(0, p.gold + n); if (n > 0) p.st.earned += n; if (p.gold > p.st.maxGold) p.st.maxGold = p.gold; };
+  K.note = (p, t) => { (p.notes = p.notes || []).push(t); };
   K.item = (p, id) => { p.items.push(id); };
   K.comps = (G, p, n) => {
     for (let i = 0; i < n; i++) { /* weniger Wiederholungen: Bauteile kommen aus einem gemischten Beutel */
@@ -252,7 +253,7 @@
       p.inc = I;
       if (G.r > 0) K.xp(p, 2 + K.flag(G, p, 'xp') + (CMDS[p.cmd].xp3 && G.r % 3 === 0 ? 1 : 0));
       if (R.sub === 1 && R.stage > 1) { const a = K.flag(G, p, 'act'); if (a) K.gold(p, a); if (R.stage === 4 && K.flag(G, p, 'act4')) K.item(p, 'ks'); }
-      p.free = K.flag(G, p, 'free'); if (p.cd > 0) p.cd--;
+      p.free = K.flag(G, p, 'free'); if (p.cd > 0) p.cd--; K.mods(p).forEach(([x, k]) => x.turn && x.turn(K, G, p, k));
       if (p.human && R.stage > 1 && R.sub === 1) p.leadDue = 1;
       if (!p.lock || !p.shop.length) K.rollShop(G, p); else { p.lock = false; }
     });
@@ -347,7 +348,7 @@
       sides.forEach(([i, T]) => {
         const p = G.players[i], won = S.winner === T, res = { won, draw: S.winner < 0, dmg: 0, gold: S.gold[T], opp: f.b == null ? null : f.a === i ? f.b : f.a, ghost: f.ghost, pve: f.b == null };
         K.gold(p, S.gold[T]);
-        if (won) { K.gold(p, S.winGold[T] + K.flag(G, p, 'win') + (res.pve ? 0 : 1)); res.gold += S.winGold[T] + K.flag(G, p, 'win') + (res.pve ? 0 : 1); const wh = K.flag(G, p, 'winHeal'); if (wh) K.healP(p, wh); }
+        if (won) { K.gold(p, S.winGold[T] + K.flag(G, p, 'win') + (res.pve ? 0 : 1)); res.gold += S.winGold[T] + K.flag(G, p, 'win') + (res.pve ? 0 : 1); const wh = K.flag(G, p, 'winHeal'); if (wh) K.healP(p, wh); K.mods(p).forEach(([x]) => x.won && x.won(K, G, p)); }
         else { K.gold(p, K.flag(G, p, 'lose')); res.gold += K.flag(G, p, 'lose'); }
         if (res.pve) { res.loot = K.loot(G, p, R, won); if (!won) res.dmg = Math.min(10, S.left.length * 2 + (R.stage > 1 ? 2 : 0)); if (won && p.human) { if (R.key === '5') p.st.boss5 = 1; if (R.key === '6') p.st.boss6 = 1; } }
         else {

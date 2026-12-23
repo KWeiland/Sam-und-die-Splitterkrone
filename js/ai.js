@@ -121,7 +121,7 @@
     shopPass(2.3);
     /* Stufe steigern */
     const goal = [0, 3, 4 + (R.sub >= 4 ? 1 : 0), 6, 7, 8, 9, 9, 10, 10, 10][Math.min(10, st)] + (p.style.roll < 0.25 && st >= 3 ? 1 : 0);
-    while (p.lvl < goal && p.gold >= 4 && (p.gold - 4 >= reserve() * 0.6 || (sk > 0.3 && K.need(p) - p.xp <= 4))) K.buyXp(G, p);
+    while (p.lvl < Math.min(goal, K.MAXLVL) && p.gold >= 4 && (p.gold - 4 >= reserve() * 0.6 || (sk > 0.3 && K.need(p) - p.xp <= 4))) K.buyXp(G, p);
     /* Neue Läden */
     let rolls = Math.round((danger ? 14 : st >= 4 ? 7 : 3) * (0.5 + sk * 0.7));
     while (rolls-- > 0 && p.gold - K.rollCost(G, p) >= reserve()) { if (!K.reroll(G, p)) break; shopPass(2.6); }

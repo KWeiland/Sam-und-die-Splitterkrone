@@ -378,6 +378,7 @@
   T('drohne', 'Kampfdrohne', 250, 40, 0.9, 10, 3, { pal: 'uhrwerk', body: 'orb', size: 0.7 });
   T('sterngeist', 'Sterngeist', 280, 42, 0.8, 15, 3, { pal: 'sterne', body: 'orb', size: 0.75 });
   T('tentakel', 'Tentakel', 520, 70, 0.7, 25, 2, { pal: 'gezeiten', body: 'tentacle', size: 0.95 });
+  T('kappe', 'Herrenlose Kappe', 620, 80, 1.05, 30, 1, { pal: 'sam', body: 'kappe', size: 0.95 });
   T('waechter', 'Geisterwächter', 600, 50, 0.7, 30, 1, { pal: 'sterne', body: 'golem', size: 1, ghost: 1 });
 
   /* ───────── Monster der Wildnis ───────── */
