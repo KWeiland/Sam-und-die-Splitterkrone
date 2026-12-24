@@ -1,4 +1,4 @@
-/* Weihnachtsdorf, Entwurf: alle Bilder. Gebäude, Ruinen, Baum, Bewohner und das Tal,
+/* Weihnachtsdorf: alle Bilder. Gebäude, Ruinen, Baum, Bewohner und das Tal,
    gezeichnet mit derselben Tusche wie die Figuren (Art.studio). Fuß jeder Zeichnung liegt bei (0,0). */
 (function (AB) {
   'use strict';

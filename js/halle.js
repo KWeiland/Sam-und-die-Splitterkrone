@@ -98,7 +98,7 @@
     };
     H.click = (d) => { if (d.h) { H[d.h](); return 1; } if (d.as) { setup.asc = Math.max(0, Math.min(M.asc, H.asc() + +d.as)); return 0; } return 0; };
     H.opts = (cmd) => ({ tal: H.cm(cmd).t, rel: M.rel[setup.rel] ? setup.rel : null, gear: AB.Gear.worn(M.gear, cmd) });
-    Object.assign(H, AB.GearUI(c, H)); AB.Schmiede(c, H); AB.Wunsch(c, H);
+    Object.assign(H, AB.GearUI(c, H)); AB.Schmiede(c, H); AB.Wunsch(c, H); AB.Tafelrunde(c, H);
 
     /* ── Abrechnung: verändert M und liefert, was neu ist ── */
     H.settle = (G, p, place, base) => {

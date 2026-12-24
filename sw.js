@@ -1,5 +1,5 @@
 /* Erst das Netz, damit neue Versionen sofort ankommen, ohne Netz aus dem Speicher. */
-const C = 'splitterkrone-12';
+const C = 'splitterkrone-13';
 self.addEventListener('install', (e) => e.waitUntil((async () => {
   const c = await caches.open(C), h = await (await fetch('./', { cache: 'no-cache' })).text();
   const files = [...h.matchAll(/(?:src|href)="([^":]+)"/g)].map((m) => m[1]);

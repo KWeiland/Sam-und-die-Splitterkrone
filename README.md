@@ -45,6 +45,8 @@ Spielstände (Knopf „Speichern“ oder Taste S) und Fortschritt liegen im Spei
 
 - `js/talents.js`: Talentbäume der 11 Kommandanten, Relikte, Kronenlast und die Berechnung des Lohns.
 - `js/schmied.js`, `js/wunsch.js`: Schmiede mit Kim (Bild, Gespräche, Umschmieden) und Feature-Wünsche. Preis und Startstufe der Kronkorken in `AB.WISH` (`js/data-meta.js`).
+- `js/dorf.js`, `js/dorf-kunst.js`: Weihnachtsdorf als Hauptmenü (Karte und Bilder). Die Häuser öffnen nur vorhandene Fenster. `js/tafelrunde.js`: Heldenhalle mit den freigespielten Kommandanten. Das alte Menü steht in `js/ui.js` und lässt sich in den Einstellungen wieder einschalten. `M.esse` merkt sich, ob die Schmiede frei ist (0 im Eis, 1 erster Kampf vorbei, 2 frei).
+- `node tools/vorschau.js Ziel.html` baut eine spielbare Vorschau in einer Datei, mit eigenem Spielstand.
 - `js/gear.js`: Ausrüstung und Truhen (sechs Plätze, Eigenschaften, Eigenarten, Erbstücke der Kommandanten in `Ge.UNI`, Seltenheiten, Aufwerten, Prüfung). Truhenchancen in `Ge.BOX`, Regel für Erbtruhen in `Ge.heir`; Erwecken doppelter Erbstücke in `Ge.awaken` (Werte je Erweckung oben in `V`, Anteil der Doppelten in `Ge.TWIN`), Seelenbindung in `Ge.wear` und `Ge.bind`, Umschmieden in `Ge.reforge`; das Fenster „Lohn und Beute“ liest dieselben Werte.
 - `js/intro.js`: Intro-Video vor dem Start, erwartet `video/intro.mp4`.
 - `js/gear-ui.js`: gezeichnete Teile und Truhen, Fenster für Ausrüstung und zum Öffnen.

@@ -164,6 +164,7 @@
   AB.Schmiede = (c, H) => {
     const { M, modal, Au } = c, may = Ge.may; let met = -1;
     H.forge = (cmd, n) => {
+      if (!c.esse()) { Au.play('no'); return c.toast('Die Schmiede ist noch eingefroren. Nach Deinem ersten Kampf bricht das Eis.'); }
       const b = M.gear, S = { pose: 'ruhe', mood: 0, jolt: 0, hot: 0, src: '' }, own = (cd, g) => (b.eq[cd] || []).includes(g.n), lvl = AB.accLevel(M.xp).l; let sel = n || 0, row = 0, busy = false, res = null, root = null, T = [];
       if (!CMDS[cmd]) cmd = c.setup.cmd;
       const list = () => b.list.filter((g) => may(g, cmd)).sort((x, y) => own(cmd, y) - own(cmd, x) || y.q - x.q || y.l - x.l || x.s - y.s || y.n - x.n), cur = () => b.list.find((g) => g.n === sel), $ = (q) => root.querySelector(q), live = () => root && root.isConnected, later = (ms, f) => T.push(setTimeout(() => { if (live()) f(); }, ms));
