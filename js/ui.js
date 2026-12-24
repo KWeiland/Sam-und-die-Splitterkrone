@@ -226,10 +226,10 @@
   function keep() { const s = store.get('save', null); if (s && s.r > 0) store.set('prev', { t: Date.now(), g: s }); }
   function begin(o) { keep(); store.del('save'); G = K.create(Object.assign({ name: 'Sam' }, o)); G.log = {}; enter(); }
   function enter() {
-    me = K.me(G); G.log = G.log || {}; if (G.pool.sam == null) G.pool.sam = K.POOL[3]; AB.SHOP_UNITS.forEach((d) => { if (G.pool[d.id] == null) G.pool[d.id] = K.POOL[d.cost]; }); F = null; st = fresh(); $('#menu').hidden = true; $('#game').hidden = false; closeModal(); AB.Dorf.aus(); V.reset(); V.resize(); Au.mood(0);
+    me = K.me(G); G.log = G.log || {}; if (G.pool.sam == null) G.pool.sam = K.POOL[3]; AB.SHOP_UNITS.forEach((d) => { if (G.pool[d.id] == null) G.pool[d.id] = K.POOL[d.cost]; }); F = null; st = fresh(); $('#menu').hidden = true; $('#game').hidden = false; closeModal(); AB.Dorf.aus(); $('#sich').hidden = true; V.reset(); V.resize(); Au.mood(0);
     render(); save(); pending(); hint(); $('#board').focus({ preventScroll: true });
   }
-  function toMenu() { G = null; F = null; me = null; st = null; closeModal(); hideTip(); $('#game').hidden = true; $('#menu').hidden = false; $('#banner').className = ''; Au.mood(0); renderMenu(); if (AB.Dorf.auf()) AB.Dorf.heim(); }
+  function toMenu() { G = null; F = null; me = null; st = null; closeModal(); hideTip(); $('#game').hidden = true; $('#menu').hidden = false; $('#banner').className = ''; Au.mood(0); renderMenu(); if (AB.Dorf.auf()) AB.Dorf.heim(); erinnern(); }
   function pending() { if (G.offer) augModal(); else if (G.event && !G.evDone) eventModal(); }
   function fight() {
     if (!plan() || st.modal) return; if (G.offer || (G.event && !G.evDone)) return pending();
@@ -482,7 +482,7 @@
   const isCmd = (k) => own(CMDS, k), isUnit = (k) => own(UNITS, k), isMut = (k) => own(MUTS, k);
   function cleanMeta(m) {
     if (!m || typeof m !== 'object' || Array.isArray(m)) return null; const big = 1e7, z = m.set || {}, vol = (x, d) => (x == null || !(+x >= 0) ? d : Math.min(1, +x));
-    const o = { xp: num(m.xp, 0, big), games: num(m.games, 0, big), wins: num(m.wins, 0, big), top4: num(m.top4, 0, big), best: num(m.best, 0, 8), asc: num(m.asc, 0, 10), esse: m.esse == null ? undefined : num(m.esse, 0, 2), v2: 1, gift: 1, wish: AB.wishClean(m.wish) };
+    const o = { xp: num(m.xp, 0, big), games: num(m.games, 0, big), wins: num(m.wins, 0, big), top4: num(m.top4, 0, big), best: num(m.best, 0, 8), asc: num(m.asc, 0, 10), esse: m.esse == null ? undefined : num(m.esse, 0, 2), sich: Math.min(num(m.sich, 0, big), num(m.games, 0, big)), v2: 1, gift: 1, wish: AB.wishClean(m.wish) };
     o.cmds = pickKeys(m.cmds, isCmd, (v) => num(v, 0, big)); o.seen = pickKeys(m.seen, isUnit, (v) => num(v, 1, big)); o.ach = pickKeys(m.ach, (k) => AB.ACH.some((a) => a.id === k), (v) => num(v, 1, 1e14));
     o.daily = pickKeys(m.daily, (k) => /^\d{4}-\d{1,2}-\d{1,2}$/.test(k), (v) => num(v, 1, 8)); o.rel = pickKeys(m.rel, (k) => own(AB.RELIC, k), (v) => num(v, 1, 1e14)); o.seal = pickKeys(m.seal, isMut, (v) => num(v, 1, 1e14));
     o.cm = pickKeys(m.cm, isCmd, (v, k) => ({ xp: num(v && v.xp, 0, big), k: num(v && v.k != null ? v.k : -1, -1, 4), t: AB.talClean(k, v && v.t) }));
@@ -497,7 +497,13 @@
     if (valid(f.save)) o.save = f.save; if (slot(f.prev)) o.prev = slot(f.prev); return o;
   }
   const PARTS = ['meta', 'setup', 'slots', 'save', 'prev'];
+  /* Alle fünf beendeten Partien ans Sichern erinnern. M.sich ist die Partienzahl bei der letzten Sicherung oder Erinnerung.
+     Wartet noch die Splitter-Animation, kommt der Hinweis erst bei der nächsten Rückkehr */
+  const ERINNERN = 5;
+  function erinnern() { if (M.games - (M.sich || 0) >= ERINNERN && (M.set.alt || M.esse !== 1)) $('#sich').hidden = false; }
+  $('#sich').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $('#sich').hidden = true; if (b.dataset.si != null) return writeBackup(); Au.play('click'); M.sich = M.games; saveMeta(); });
   function writeBackup() {
+    M.sich = M.games; saveMeta(); $('#sich').hidden = true;
     const alles = { meta: M, setup, slots: slots(), save: store.get('save', null), prev: store.get('prev', null) }, d = new Date(), two = (n) => String(n).padStart(2, '0'), a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify({ spiel: 'splitterkrone', t: Date.now(), g: alles.save, alles })], { type: 'application/json' })); a.download = 'Splitterkrone-Sicherung-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Gesichert. Die Datei liegt in deinem Download-Ordner.');
   }

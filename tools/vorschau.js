@@ -9,6 +9,8 @@ const start = `(function () {
   /* Sperrt der Browser den Speicher, hält die Vorschau den Stand nur im Fenster */
   if (!L) { var m = {}; var S = { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; try { Object.defineProperty(window, 'localStorage', { value: S, configurable: true }); L = S; } catch (e) { L = S; } }
   var STAND = ${JSON.stringify(stand ? { meta: stand.meta, setup: stand.setup } : null)}, w = document.getElementById('vorschau'), leer = function () { ['meta', 'setup', 'slots', 'save', 'prev'].forEach(function (k) { L.removeItem('sk_' + k); }); };
+  /* Dateien speichern geht in der Vorschau nicht, das soll sie auch sagen */
+  var klick = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (!this.download) return klick.call(this); setTimeout(function () { var d = document.createElement('div'), t = document.getElementById('toast'); t.textContent = ''; d.textContent = 'In der Vorschau wird keine Datei gespeichert.'; t.append(d); setTimeout(function () { d.remove(); }, 3500); }, 0); };
   var los = function () { w.remove(); L.setItem('sk_intro', '{"seen":true,"skip":true}'); TEILE.forEach(function (f) { f(); }); };
   if (L.getItem('sk_meta')) w.querySelector('[data-w=weiter]').hidden = false; if (!STAND) w.querySelector('[data-w=viel]').hidden = true;
   w.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.w !== 'weiter') leer(); if (b.dataset.w === 'viel') { L.setItem('sk_meta', JSON.stringify(STAND.meta)); L.setItem('sk_setup', JSON.stringify(STAND.setup)); } los(); });
