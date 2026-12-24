@@ -257,6 +257,9 @@
   B.teddy = [130, 130, 62, 116, '#ff8fb0', () => at(0, 0, 1.75, () => { teddy(); line('#fff6e0', 1.4, [[-9, -12], [-3, -6]]); line('#fff6e0', 1.4, [[-9, -6], [-3, -12]]); }), 0];
   B.springteufel = [130, 170, 62, 156, '#ff8fb0', () => { P([[-30, -42], [28, -42], [28, 0], [-30, 0]], '#7a4fc0'); P([[-30, -42], [-46, -70], [6, -78], [28, -42]], '#5a359a'); starP(-1, -21, 14, '#ffe27a'); const pts = [[0, -44]]; for (let i = 1; i < 7; i++) pts.push([i % 2 ? 13 : -11, -44 - i * 8]); line(INKC, 7, pts); line('#dfe8ee', 4, pts); two((s) => { L(s * 9, -98, s * 30, -110, '#d8362a', 7); C(s * 33, -112, 6, '#fff8e8', 1.6); }); P([[-14, -88], [14, -88], [11, -104], [-11, -104]], '#ffc53a'); C(0, -116, 14, '#f4c49c'); eyes(INK, -118); C(7, -112, 4, '#d8362a', 1.2); line(INKC, 2, [[-3, -108], [5, -102, 12, -108]]); P([[-14, -122], [-34, -134, -36, -116], [-20, -140, 0, -132], [20, -148, 34, -126], [22, -128, 13, -121], [0, -128, -14, -122]], '#2f8f6a'); C(-36, -114, 4.6, '#ffe27a', 1.2); C(35, -124, 4.6, '#ffe27a', 1.2); }, 0];
 
+  /* Pinsel für weitere Bilder, siehe ausbau-kunst.js */
+  D.pinsel = { pen, line, F, R, dot, bulb, smoke, fire, win, snow, drift, bricks, stones, beam, garland, wreath, barrel, crate, gift, haus, chimney, door, wood, SNOW, SNOWD, INKC };
+
   /* ───────── Fertige Bilder mit Nachtfärbung und leuchtenden Fenstern ───────── */
   const cache = {};
   D.bild = (name, Q) => {

@@ -482,7 +482,7 @@
   const isCmd = (k) => own(CMDS, k), isUnit = (k) => own(UNITS, k), isMut = (k) => own(MUTS, k);
   function cleanMeta(m) {
     if (!m || typeof m !== 'object' || Array.isArray(m)) return null; const big = 1e7, z = m.set || {}, vol = (x, d) => (x == null || !(+x >= 0) ? d : Math.min(1, +x));
-    const o = { xp: num(m.xp, 0, big), games: num(m.games, 0, big), wins: num(m.wins, 0, big), top4: num(m.top4, 0, big), best: num(m.best, 0, 8), asc: num(m.asc, 0, 10), esse: m.esse == null ? undefined : num(m.esse, 0, 2), sich: Math.min(num(m.sich, 0, big), num(m.games, 0, big)), v2: 1, gift: 1, wish: AB.wishClean(m.wish) };
+    const o = { xp: num(m.xp, 0, big), games: num(m.games, 0, big), wins: num(m.wins, 0, big), top4: num(m.top4, 0, big), best: num(m.best, 0, 8), asc: num(m.asc, 0, 10), esse: m.esse == null ? undefined : num(m.esse, 0, 2), sich: Math.min(num(m.sich, 0, big), num(m.games, 0, big)), bau: AB.Ausbau.clean(m.bau), v2: 1, gift: 1, wish: AB.wishClean(m.wish) };
     o.cmds = pickKeys(m.cmds, isCmd, (v) => num(v, 0, big)); o.seen = pickKeys(m.seen, isUnit, (v) => num(v, 1, big)); o.ach = pickKeys(m.ach, (k) => AB.ACH.some((a) => a.id === k), (v) => num(v, 1, 1e14));
     o.daily = pickKeys(m.daily, (k) => /^\d{4}-\d{1,2}-\d{1,2}$/.test(k), (v) => num(v, 1, 8)); o.rel = pickKeys(m.rel, (k) => own(AB.RELIC, k), (v) => num(v, 1, 1e14)); o.seal = pickKeys(m.seal, isMut, (v) => num(v, 1, 1e14));
     o.cm = pickKeys(m.cm, isCmd, (v, k) => ({ xp: num(v && v.xp, 0, big), k: num(v && v.k != null ? v.k : -1, -1, 4), t: AB.talClean(k, v && v.t) }));
@@ -571,7 +571,7 @@
   });
   /* Das Dorf ist das Hauptmenü, das alte Menü bleibt über die Einstellungen erreichbar */
   const lauf = () => { const g = store.get('save', null); return g ? K.label(g.r) : ''; };
-  AB.Dorf.start({ M, setup, Ha, toast, esse, male: portraits, ruht: () => !G && $('#modal').hidden && !$('#intro'), wartet: () => M.esse === 1, befreit: () => { M.esse = 2; saveMeta(); },
+  AB.Dorf.start({ M, setup, Ha, toast, esse, save: () => saveMeta(), male: portraits, ruht: () => !G && $('#modal').hidden && !$('#intro'), wartet: () => M.esse === 1, befreit: () => { M.esse = 2; saveMeta(); },
     stand: () => ({ lauf: lauf(), slots: slots().filter(Boolean).length, tag: daily(), tagPlatz: M.daily[today()] || 0, neu: { halle: M.gear.box.length || Object.values(CMDS).some((x) => x.lvl <= AB.accLevel(M.xp).l && Ha.can(x.id)), schmiede: AB.caps(M) >= AB.WISH.cost, baum: M.games > 0 && !M.daily[today()] } }) });
   /* Titelbild: Sam vor dem Drachen, darüber Schnee oder Glut der gewählten Arena */
   let key = '', art = null, mt = 0;

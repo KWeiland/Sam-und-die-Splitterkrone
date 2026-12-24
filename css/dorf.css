@@ -39,6 +39,17 @@
 
 #lade{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;pointer-events:none;transition:opacity .5s}#lade.weg{opacity:0}#lade b{font:700 23px var(--head)}#lade div{width:220px;height:8px;background:#1b2f5c}#lade i{display:block;height:100%;width:0;background:var(--gold)}
 
+/* Dorf ausbauen */
+#bau{pointer-events:auto;display:flex;align-items:center;gap:7px;margin-top:12px;background:rgba(19,35,66,.94);outline:2px solid var(--ink);border-radius:4px;padding:9px 12px;font:600 calc(16px*var(--k2,1))/1 var(--head);text-shadow:none;position:relative}#bau:hover{background:var(--panel2)}#bau::after{content:"";position:absolute;inset:-6px}
+.bk #schilder,.bk #leiste{visibility:hidden}.bk #schilder button{visibility:hidden!important}#tafel.ausbau{overflow:hidden}#tafel.ausbau .setup{display:flex;flex-direction:column;gap:12px}#tafel .gsc{display:flex;align-items:center;gap:6px;font:700 20px var(--head)}
+.esse{background:var(--panel2);border-radius:4px;padding:10px 12px 12px;display:grid;gap:9px}.eb{display:flex;align-items:center;gap:12px}.eb canvas{width:112px;height:98px;flex:none}.eb h3{font-size:21px}.eb small{color:var(--dim);display:block}.esse p{line-height:1.4}.esse .btn{font-size:16px}
+.pips{display:flex;gap:4px;margin-top:7px}.pips u{width:24px;height:8px;background:#0f1d3b;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}.pips .an{background:var(--gold)}
+.fehlt,.mehr{display:flex;align-items:center;gap:7px}.fehlt{color:#ffc4ba}.mehr{color:var(--dim)}.ausbau .btn.zu{background:#46547c;color:#c5cfe6}
+.dets{display:grid;gap:7px}.det{background:var(--panel2);border-radius:4px}.det>button:first-child{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:5px 12px 5px 6px;border-radius:4px}.det>button:first-child:hover{background:#2f4b88}.det canvas{width:58px;height:51px;flex:none}.det span{flex:1}.det b{display:block;font:700 calc(17px*var(--k2,1))/1.2 var(--head)}.det small{color:var(--dim);line-height:1.3;display:block}.det em{font:700 17px var(--head);display:flex;align-items:center;gap:5px}
+.det.on{box-shadow:0 0 0 2px var(--gold)}.det>.btn{margin:2px 10px 10px;width:calc(100% - 20px)}.det.da{background:#182c56}.det.da small{color:#bfe6cf}
+.boni h3,.probe h3{font-size:18px;margin-bottom:4px}.boni p{color:#d5e2f8;line-height:1.5}.probe{border-top:2px solid var(--line);padding-top:10px;color:var(--dim)}.probe div{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.probe .btn{color:var(--text);padding:9px 12px}
+.mob #bau{margin-top:7px;padding:8px 10px;font-size:calc(14.5px*var(--k2,1))}.mob .eb canvas{width:86px;height:75px}.mob .eb h3{font-size:18px}.mob .esse p,.mob .boni p,.mob .probe p,.mob .mehr{font-size:max(var(--m,0px),calc(13px*var(--k,1)))}.mob .det small{font-size:max(var(--m,0px),calc(12.5px*var(--k,1)))}.mob #tafel.ausbau .setup{gap:9px}
+
 /* Erinnerung ans Sichern, im Dorf oben, im alten Menü unten */
 #sich{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(640px,calc(100vw - 440px));background:var(--panel);outline:2px solid var(--ink);box-shadow:0 0 0 4px #48659c,7px 7px 0 4px var(--ink);border-radius:3px;padding:10px 12px 10px 16px}
 #sich p{line-height:1.3}#sich p b{display:block;font:700 calc(17px*var(--k2,1))/1.2 var(--head)}#sich .btn{flex:none;white-space:nowrap}
