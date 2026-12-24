@@ -97,14 +97,16 @@
         pay: '<button class="pay" data-h="loot"><span>Lohn je Partie<b>×' + AB.mulTotal(x).toFixed(2).replace('.', ',') + '</b></span>' + strip() + '<u>Chancen</u></button>', crown: H.cm(setup.cmd).k };
     };
     H.click = (d) => { if (d.h) { H[d.h](); return 1; } if (d.as) { setup.asc = Math.max(0, Math.min(M.asc, H.asc() + +d.as)); return 0; } return 0; };
-    H.opts = (cmd) => ({ tal: H.cm(cmd).t, rel: M.rel[setup.rel] ? setup.rel : null, gear: AB.Gear.worn(M.gear, cmd) });
+    H.opts = (cmd) => ({ tal: H.cm(cmd).t, rel: M.rel[setup.rel] ? setup.rel : null, gear: AB.Gear.worn(M.gear, cmd), fund: AB.Ausbau.wirkt(M).fund, rival: AB.Ausbau.wirkt(M).rival });
     Object.assign(H, AB.GearUI(c, H)); AB.Schmiede(c, H); AB.Wunsch(c, H); AB.Tafelrunde(c, H);
 
     /* ── Abrechnung: verändert M und liefert, was neu ist ── */
     H.settle = (G, p, place, base) => {
       const out = { again: M.paid.includes(G.seed), neu: [] }, m = H.cm(p.cmd), x = AB.rewardMul(M, G.diff, G.muts, G.asc), l0 = AB.master(m.xp).l;
       out.gain = out.again ? 0 : Math.round(base * AB.mulTotal(x) * (G.daily ? 1.5 : 1)); if (out.again) return out;
-      M.paid.push(G.seed); M.paid = M.paid.slice(-80); out.x = x; if (!AB.Gear.PLACE[place]) { out.gain = 0; out.none = 1; return out; } m.xp += out.gain; const l1 = AB.master(m.xp).l; out.x = x;
+      M.paid.push(G.seed); M.paid = M.paid.slice(-80); out.x = x; if (!AB.Gear.PLACE[place]) { out.gain = 0; out.none = 1; return out; }
+      /* Dorfausbau: mehr Ruhm zählt nur für die Ruhmstufe. Truhe und Talente richten sich weiter nach dem Lohn ohne Bonus */
+      { const bo = AB.Ausbau.wirkt(M); if (bo.ruhm) out.plus = Math.round(out.gain * bo.ruhm / 100); if (bo.stufe > 3) M.gear.halb = 1; } m.xp += out.gain; const l1 = AB.master(m.xp).l; out.x = x;
       if (l1 > l0) out.neu.push(['star', CMDS[p.cmd].col, (l1 - l0 === 1 ? 'Ein neuer Talentpunkt' : l1 - l0 + ' neue Talentpunkte') + ' für ' + CMDS[p.cmd].name]);
       { const t = AB.Gear.boxFor(out.gain); if (t >= 0) { M.gear.box.push([t, Math.floor(Math.random() * 4e9) + 1, p.cmd, Math.round(AB.Gear.luck(G.diff, G.muts, G.asc) * 100)]); out.box = t; out.neu.push(['chest', AB.Gear.BOXCOL[t], AB.Gear.BOX[t].name + ' mit Ausrüstung']); } }
       if (place === 1) {

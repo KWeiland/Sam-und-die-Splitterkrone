@@ -3,7 +3,7 @@
    node tools/test.js balance 40 – 40 KI-Partien auswerten */
 'use strict';
 const path = require('path');
-['core', 'data-units', 'data-traits', 'data-items', 'data-meta', 'talents', 'gear', 'sim', 'game', 'ai'].forEach((f) => require(path.join(__dirname, '..', 'js', f + '.js')));
+['core', 'data-units', 'data-traits', 'data-items', 'data-meta', 'talents', 'gear', 'ausbau', 'sim', 'game', 'ai'].forEach((f) => require(path.join(__dirname, '..', 'js', f + '.js')));
 const AB = globalThis.AB, K = AB.Game;
 let fails = 0;
 const ok = (c, m) => { if (!c) { fails++; console.log('FEHLER', m); } };
@@ -122,6 +122,15 @@ if (process.argv[2] === 'balance') {
   { const xp = (l) => { let s = 0; for (let i = 1; i < l; i++) s += 100 + (i - 1) * 60; return s; }, w = { t: 5, x: 'Drache mit Kappe' }, k = AB.WISH.cost;
     ok(k === 5 && AB.caps({ xp: xp(10) }) === 0 && AB.caps({ xp: xp(11) }) === 1 && AB.caps({ xp: xp(10 + k) }) === k && AB.caps({ xp: xp(11 + k), wish: [w] }) === 1 && AB.caps({ xp: 0, wish: [w] }) === 0, 'Kronkorken');
     const L = AB.wishClean([w, null, 5, { x: 7 }, { x: '  ' }, { t: 'x', x: 'a'.repeat(999) }]); ok(L.length === 2 && L[0].x === w.x && L[1].t === 0 && L[1].x.length === 280 && !AB.wishClean('x').length, 'Wünsche geprüft'); }
+  /* Dorfausbau: Preise, Sperren, Boni, Ausgleich und keine Splitter aus dem Nichts */
+  { const Ba = AB.Ausbau, Ge = AB.Gear, M = { gear: { sc: 5000, list: [], eq: {}, box: [] }, cm: {} }, leer = Ba.wirkt({});
+    ok(leer.stufe === 1 && !leer.fund && !leer.rival && !leer.truhe, 'Ohne Dorf kein Bonus'); ok(!Ba.kauf(M, 'brunnen') && !Ba.ausbau(M) && M.gear.sc === 5000, 'Dorf gesperrt');
+    let s = 5000; Ba.DET.forEach((q) => { ok(Ba.kauf(M, q.id) && !Ba.kauf(M, q.id), 'Kauf ' + q.id); s -= q.preis; }); for (let n = 2; n <= Ba.MAX; n++) { ok(!Ba.ausbau(M), 'Schmiede ohne Sieg'); M.cm.sam = { k: Ba.ESSE[n].sieg }; ok(Ba.ausbau(M), 'Schmiede ' + n); s -= Ba.ESSE[n].preis; } ok(M.gear.sc === s && Ba.stufe(M) === 5 && !Ba.ausbau(M), 'Dorf bezahlt');
+    const bo = Ba.wirkt(M); ok(bo.fund === 3 && bo.rival === 7 && bo.schmied === 5 && bo.ruhm === 3 && bo.truhe === 2 && bo.zerleg === 2, 'Boni ' + JSON.stringify(bo)); ok(JSON.stringify(Ba.clean(JSON.parse(JSON.stringify(M.bau)))) === JSON.stringify(M.bau) && Ba.clean({ d: ['x', 'burg', 'burg'], s: 99 }).d.length === 1, 'Dorf gesichert');
+    for (let i = 1; i < 200; i++) { const g = Ge.sample(i, i % 4, 0)[i % 5], bag = { sc: 9999, list: [g], eq: {} }; let aus = 0; for (let l = 0; l < 5; l++) { aus += Ge.cost(g); g.l++; } const v = Ge.salvage(g), w = Ge.salvage(Object.assign({}, g, { l: 0 })); ok((v - w) * (1 + bo.zerleg / 100) < aus, 'Kein Kreislauf'); const c = Ge.reforgeCost(g, bo, bag), alt = g.a[0].slice(), R = Ge.reforge(bag, g, 0, AB.mkRng(i), bo), [lo, hi] = Ge.span(g); ok(R && R.c === c && bag.sc + bag.rest <= 9999 - c * 0.949 && R.neu[1] >= lo + (hi - lo) * 0.099, 'Umschmieden mit Dorf'); const vor = bag.sc; ok(Ge.zurueck(bag, g, 0, R.old, R.c) === c && bag.sc === vor - c && g.a[0].join() === alt.join(), 'Alter Wert zurück'); }
+    { const b = { sc: 0 }; for (let i = 0; i < 100; i++) Ge.gut(b, 0.06); ok(b.sc === 6 && !b.rest, 'Bruchteile ' + b.sc + ' ' + b.rest); const z = Ge.cleanBag({ sc: 1, rest: 0.4, halb: 1 }); ok(z.rest === 0.4 && z.halb === 1 && !('rest' in Ge.cleanBag({ sc: 1, rest: 7 })), 'Rest gesichert'); }
+    const g = K.create({ seed: 5, diff: 2, fund: 100, rival: 100 }), h = K.create({ seed: 5, diff: 2 }); ok(g.players.every((p) => p.fund === 100) && h.players.every((p) => !p.fund), 'Zusatzfund gesetzt'); const n0 = g.players[0].items.length, L = K.loot(g, g.players[0], K.round(0), true); ok(L.fund === 1 && g.players[0].items.length > n0 && !K.loot(h, h.players[0], K.round(0), true).fund && !K.loot(g, g.players[0], K.round(0), false).fund, 'Zusatzfund');
+    ok([1, 2, 3, 4, 5, 6, 8, 10].map(Ba.halle).join('') === '11223345', 'Heldenhalle ' + [1, 2, 3, 4, 5, 6, 8, 10].map(Ba.halle).join('')); }
   /* Verschmelzen */
   const H = K.create({ seed: 4, diff: 1 }), q = K.me(H); q.units = []; for (let i = 0; i < 9; i++) K.give(H, q, 'fackel', 1); ok(q.units.length === 1 && q.units[0].star === 3, 'Verschmelzen auf 3 Sterne');
   /* Speichern und Laden ändert den Verlauf nicht */

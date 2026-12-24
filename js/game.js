@@ -233,12 +233,14 @@
       G.muts.forEach((m) => { const M = MUTS[m]; if (M.hp) p.hp = M.hp; if (M.start) M.start(K, G, p); });
       if (CMDS[p.cmd].start) CMDS[p.cmd].start(K, G, p);
       if (i === 0) {
-        if (o.tal) p.tal = AB.talClean(p.cmd, o.tal); if (AB.RELIC[o.rel]) p.rel = o.rel; if (o.gear) { const L = o.gear.map(AB.Gear.clean).filter(Boolean); L.forEach((g) => delete g.neu); if (L.length) p.gear = L; }
+        if (o.tal) p.tal = AB.talClean(p.cmd, o.tal); if (AB.RELIC[o.rel]) p.rel = o.rel;  if (o.gear) { const L = o.gear.map(AB.Gear.clean).filter(Boolean); L.forEach((g) => delete g.neu); if (L.length) p.gear = L; }
         K.mods(p).forEach(([x, r]) => x.start && x.start(K, G, p, r));
         AB.ASC.slice(0, G.asc).forEach((a) => { if (a.hp) p.hp = Math.min(p.hp, a.hp); });
       } else AB.ASC.slice(0, G.asc).forEach((a) => a.item && K.item(p, AB.pick(G.rng, AB.CRAFTED)));
       if (p.human) K.give(G, p, CMDS[p.cmd].lead, 1);
     }
+    /* Zusatzfunde aus dem Dorfausbau: Chance in Prozent je gewonnener Monsterrunde, für den Spieler und für die Gegner */
+    G.players.forEach((p) => { const v = Math.min(100, +(p.i ? o.rival : o.fund) || 0); if (v > 0) p.fund = v; });
     K.nextRound(G);
     return G;
   };
@@ -334,6 +336,8 @@
       for (let i = 0; i < (L.art || 0); i++) K.item(p, AB.pick(G.rng, AB.ARTIFACTS));
       for (let i = 0; i < (L.unit || 0); i++) { const d = AB.pick(G.rng, AB.unitsByCost[AB.rint(G.rng, 2) + 1]); K.give(G, p, d.id, 1); got.units.push(d.id); }
     }
+    /* Zusatzfund aus dem Dorf, mit eigenem Zufall, damit der Rest der Partie gleich bleibt */
+    if (won && p.fund) { const r = AB.mkRng(G.seed * 7 + G.r * 7919 + p.i * 104729 + 13); if (AB.rnd(r) * 100 < p.fund) { K.item(p, AB.pick(r, AB.COMPS)); got.fund = 1; } }
     got.gold = Math.round((L.gold || 0) * h); K.gold(p, got.gold);
     got.items = p.items.slice(n0);
     return got;

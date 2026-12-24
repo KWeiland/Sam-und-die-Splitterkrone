@@ -108,4 +108,28 @@
     else if (n > 2) hammer(2, -156, 0.62, 0.5);
   };
   [2, 3, 4, 5].forEach((n) => (B['schmiede' + n] = [620, 540, 236, 474, '#ff9a3c', stufe(n)]));
+
+  /* ───────── Die Heldenhalle wächst mit den Kommandanten: Seitenhäuser, Sockel, Türme, Krone ───────── */
+  const saal = B.halle[5], GOLD = '#ffc53a';
+  const fluegel = (x, y, k, seed) => at(x, y, k, () => haus({ w: 62, h: 58, g: 52, d: 58, wall: '#6a3a30', roof: '#4a2a44', beam: '#d8a24a', seed, front: () => { [-40, -8, 24].forEach((a) => win(a, -46, 17, 28, { arch: 1 })); garland(-58, -58, 58, -58, 9, 7); } }));
+  const schale = (x, y, k) => at(x, y, k, () => { P([[-5, 0], [-4, -40], [4, -40], [5, 0]], '#8a86a0'); P([[-17, -52], [17, -52], [10, -38], [-10, -38]], GOLD); flammen(0, -50, 0.62); });
+  const fahne = (x, y, h, c, ic) => { L(x, y + 6, x, y - h, '#c8923e', 5); P([[x + 2, y - h], [x + 34, y - h + 3], [x + 34, y - h + 58], [x + 18, y - h + 48], [x + 2, y - h + 60]], c); A.icon2d(X.g(), ic, x + 18, y - h + 26, 21, '#ffe27a'); C(x, y - h - 4, 5, GOLD, 1.4); };
+  const wacht = (x, y, h) => at(x, y, 1, () => { turm(0, h, 32, '#86708a', { f: [-h + 22, -h + 78], dach: 78 }); banner(0, -h + 122, 50); L(4, -h - 78, 4, -h - 100, '#c8923e', 4); starP(4, -h - 104, 8, GOLD); });
+  const recke = (x, y, s) => at(x, y, 1, () => { P([[-20, 0], [-17, -22], [17, -22], [20, 0]], '#8a86a0'); snow(-17, -22, 17, -22, 5, 2); at(0, -22, 1, () => { X.g().scale(s, 1); P([[-10, 0], [-13, -30], [0, -38], [13, -30], [10, 0]], '#e0b050'); C(0, -45, 9, '#ffd76a'); P([[-10, -46], [-9, -58], [0, -62], [9, -58], [10, -46]], '#c8923e', 1.6); L(17, 0, 17, -70, '#fff0b0', 4); P([[11, -68], [17, -86], [23, -68]], '#fff0b0', 1.6); C(-13, -20, 10, '#c8923e', 1.8); starP(-13, -20, 5, '#fff6e0'); }); });
+  const halle = (n) => () => {
+    const o = n > 3 ? -44 : n > 2 ? -26 : 0;
+    if (n > 3) { wacht(-138, -34, 236); wacht(206, -62, 252); }
+    if (n > 2) fluegel(212, -22, 1.02, 93);
+    fluegel(-172, -12, 1.02, 91);
+    /* gemauerter Sockel mit breiter Treppe hebt die Halle an */
+    if (o) { bricks(-132, o - 2, 264, -o + 4, '#8a84a2', 57, 14); F([[132, 2], [226, -28], [226, o - 30], [132, o - 2]], '#4a4668'); line(INKC, 2.4, [[-132, 2], [-132, o - 2], [132, o - 2], [132, 2]]); snow(-134, o - 2, -100, o - 2, 7, 2); snow(100, o - 2, 134, o - 2, 7, 2); for (let i = 0; i < 4; i++) { const w = 82 - i * 6, y = 6 + (i * (o - 4)) / 4, h = -(o - 8) / 4 + 1; F([[-w, y], [w, y], [w, y - h], [-w, y - h]], ['#767c9c', '#868cac', '#969cbc', '#a6accc'][i]); } P([[-15, 8], [15, 8], [11, o - 6], [-11, o - 6]], '#b8382c', 1.6); }
+    at(0, o, 1, saal);
+    two((s) => schale(s * 122, 8, n > 2 ? 1.1 : 0.95));
+    if (n > 2) { fahne(-150, 14, 128, '#b8382c', 'crown'); fahne(150, 14, 128, '#2f5f94', 'sword'); garland(-108, o - 128, 0, o - 196, 10, 8); garland(0, o - 196, 108, o - 128, 10, 8); }
+    if (n > 4) { two((s) => recke(s * 88, 26, s));
+      /* zweite, größere Krone über dem First und goldene Giebel */
+      at(36, o - 346, 1.75, () => { P([[-21, 0], [-28, -30], [-12, -17], [0, -42], [12, -17], [28, -30], [21, 0], [0, 6, -21, 0]], GOLD); P([[-21, 0], [0, 6, 21, 0], [22, -7], [0, -1, -22, -7]], '#fff0b0', 1.2); [[-28, -32], [0, -45], [28, -32]].forEach(([a, b], i) => bulb(a, b, ['#ff5a4a', '#7fd6ff', '#6fe08a'][i], 4.4)); }); fire(36, o - 366, 120);
+      two((s) => { fire(s * 60, o - 70, 50); }); [-96, -48, 48, 96].forEach((x) => bulb(x, o - 34, '#ffe27a', 4)); }
+  };
+  [2, 3, 4, 5].forEach((n) => (B['halle' + n] = [760, 620, 340, 566, '#ffc53a', halle(n)]));
 })(globalThis.AB);

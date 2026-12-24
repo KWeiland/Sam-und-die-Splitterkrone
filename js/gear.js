@@ -166,12 +166,17 @@
   Ge.salvage = (g) => { let s = Ge.SALV[g.q] * (1 + (g.w || 0)); for (let i = 0; i < g.l; i++) s += Math.round(COST[i] * CM[g.q] / 2); return s; };
   /* ───────── Umschmieden: eine Zusatzeigenschaft neu auswürfeln. Art und Wert sind neu, die Spanne entspricht der Seltenheit, jeder Versuch am selben Teil (g.r) kostet mehr ───────── */
   Ge.FORGE = [6, 10, 16, 24, 32];
-  Ge.reforgeCost = (g) => Math.round(Ge.FORGE[g.q] * (1 + 0.5 * (g.r || 0)));
+  /* bo = Boni des Dorfs (Ausbau.wirkt). Der Aufschlag je Versuch sinkt mit dem Hammerturm, mit der Schmelzrinne ist der erste Versuch nach einer Partie (bag.halb) halb so teuer */
+  Ge.reforgeCost = (g, bo, bag) => Math.round(Ge.FORGE[g.q] * (1 + (bo && bo.stufe > 2 ? Ge.MEHR[1] : Ge.MEHR[0]) * (g.r || 0)) * (bo && bo.stufe > 3 && bag && bag.halb ? 0.5 : 1)); Ge.MEHR = [0.5, 0.4]; Ge.MIND = 10;
+  /* Zweite Esse: den alten Wert zurückholen kostet noch einmal den Preis des Versuchs */
+  Ge.ZURUECK = 1; Ge.zurueck = (bag, g, i, old, c) => { const p = Math.round(c * Ge.ZURUECK); if (!bag.list.includes(g) || !g.a[i] || bag.sc < p) return null; bag.sc -= p; g.a[i] = old; return p; };
+  /* Bruchteile von Splittern gehen nicht verloren, sie sammeln sich in bag.rest */
+  Ge.gut = (bag, x) => { const v = Math.round(((bag.rest || 0) + x) * 100) / 100, n = Math.floor(v); bag.rest = Math.round((v - n) * 100) / 100; bag.sc += n; return n; };
   Ge.span = (g) => (g.q === 4 ? [40, 100] : [g.q * 20, g.q * 20 + (g.q === 3 ? 40 : 50)]);
-  Ge.reforge = (bag, g, i, r) => {
-    const c = Ge.reforgeCost(g), old = g.a[i]; if (!old || !bag.list.includes(g) || bag.sc < c) return null;
-    const K = Object.keys(Ge.AFF).filter((k) => Ge.fits(k, g.s) && !g.a.some((x, j) => j !== i && x[0] === k)), [lo, hi] = Ge.span(g), neu = [AB.pick(r, K), lo + AB.rint(r, hi - lo + 1)];
-    bag.sc -= c; g.r = (g.r || 0) + 1; g.a[i] = neu; return { old, neu };
+  Ge.reforge = (bag, g, i, r, bo) => {
+    const c = Ge.reforgeCost(g, bo, bag), old = g.a[i]; if (!old || !bag.list.includes(g) || bag.sc < c) return null;
+    const K = Object.keys(Ge.AFF).filter((k) => Ge.fits(k, g.s) && !g.a.some((x, j) => j !== i && x[0] === k)), [l0, hi] = Ge.span(g), lo = bo && bo.stufe > 4 ? l0 + Math.ceil((hi - l0) * Ge.MIND / 100) : l0, neu = [AB.pick(r, K), lo + AB.rint(r, hi - lo + 1)];
+    bag.sc -= c; if (bo && bo.stufe > 3) delete bag.halb; if (bo && bo.schmied) Ge.gut(bag, c * bo.schmied / 100); g.r = (g.r || 0) + 1; g.a[i] = neu; return { old, neu, c };
   };
   /* ───────── Erwecken: ein doppeltes Erbstück verschmilzt mit dem ersten und verstärkt dessen Spezialeffekt ───────── */
   Ge.pair = (bag, g) => { if (!g || !g.u) return null; const L = bag.list.filter((x) => x.u === g.u).sort((a, b) => (b.w || 0) - (a.w || 0) || b.l - a.l || a.n - b.n); return L.length > 1 && (L[0].w || 0) < Ge.MAXW ? [L[0], L[L.length - 1]] : null; };
@@ -185,7 +190,7 @@
   };
   /* Vorrat des Spielers: Teile, angelegte Nummern je Kommandant, Truhen [Art, Startwert], Splitter */
   Ge.cleanBag = (x) => {
-    x = x && typeof x === 'object' ? x : {}; const o = { v: +x.v === 1 || +x.v === 2 ? +x.v : 3, sc: int(x.sc, 0, 1e6), n: 1, list: [], eq: {}, box: [] }, seen = new Set();
+    x = x && typeof x === 'object' ? x : {}; const o = { v: +x.v === 1 || +x.v === 2 ? +x.v : 3, sc: int(x.sc, 0, 1e6), n: 1, list: [], eq: {}, box: [] }, seen = new Set(); if (+x.rest > 0 && +x.rest < 1) o.rest = Math.round(x.rest * 100) / 100; if (x.halb) o.halb = 1;
     (Array.isArray(x.list) ? x.list : []).slice(0, Ge.CAP + 2).forEach((g) => { const c = Ge.clean(g); if (c && !seen.has(c.n)) { seen.add(c.n); o.list.push(c); } });
     o.n = Math.max(int(x.n, 1, 1e9), ...o.list.map((g) => g.n + 1));
     Object.keys(CMDS).forEach((c) => { const e = x.eq && Array.isArray(x.eq[c]) ? x.eq[c] : []; const L = Ge.SLOTS.map((_, s) => (o.list.some((g) => g.n === e[s] && g.s === s && Ge.may(g, c)) ? e[s] : 0)); if (L.some(Boolean)) o.eq[c] = L; });
@@ -201,10 +206,10 @@
   /* Lager aus der ersten Fassung: für jede Krone ab Krieger eine Erbtruhe nachreichen */
   Ge.migrate = (bag, M) => { if (bag.v > 2) return Ge.bind(bag, M.cm); const alt = bag.v; bag.v = 3; Ge.bind(bag, M.cm); if (alt === 1) Object.keys(CMDS).forEach((c, i) => { if (M.cm && M.cm[c] && M.cm[c].k >= 1) bag.box.push([4, 7001 + i * 101, c]); }); return bag; };
   Ge.worn = (bag, cmd) => (bag.eq[cmd] || []).map((n) => bag.list.find((g) => g.n === n)).filter(Boolean);
-  Ge.open = (bag, i) => {
+  Ge.open = (bag, i, bo) => {
     const b = bag.box[i]; if (!b) return null; const B = Ge.BOX[b[0]]; if (bag.list.length + B.n > Ge.CAP) return 'voll';
     const r = AB.mkRng(b[1]), L = []; bag.box.splice(i, 1); for (let k = 0; k < B.n; k++) { const g = Ge.roll(r, AB.weighted(r, Ge.weights(b[0], b[3] ? b[3] / 100 : 1)), bag.n++, b[2] && (b[0] === 4 ? '!' : '') + b[2], bag.list); L.push(g); bag.list.push(g); }
-    bag.sc += B.sc; return { box: b[0], sc: B.sc, list: L };
+    const sc = B.sc + ((bo && bo.truhe) || 0); bag.sc += sc; return { box: b[0], sc, list: L };
   };
   /* Mustersatz für Messungen: q = Seltenheit, l = Stufe */
   Ge.sample = (seed, q, l, cmd, w) => { const r = AB.mkRng(seed), o = [null, null, null, null, null]; if (cmd) { o.push(Ge.roll(r, 4, 99, '!' + cmd)); o[5].l = l; if (w) o[5].w = w; } for (let i = 1; o.includes(null); i++) { const g = Ge.roll(r, q, i); if (!o[g.s]) { g.l = l; o[g.s] = g; } } return o; };
